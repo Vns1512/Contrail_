@@ -1,0 +1,4560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contrail – Air Racing & Missions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b1a2a;
+  --fg:#eaf4ff;
+  --mut:#8fb0cc;
+  --acc:#ffd166;
+  --cyan:#4cc9f0;
+  --red:#ef476f;
+  --pn:rgba(10,24,40,.84);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{
+  height:100%;margin:0;background:var(--bg);color:var(--fg);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overflow:hidden;touch-action:none;user-select:none;
+}
+canvas{position:fixed;inset:0;display:block}
+.scr{
+  position:fixed;inset:0;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;
+  padding:20px;text-align:center;overflow-y:auto;z-index:10;
+}
+.scr.on{display:flex}
+.dim{background:rgba(5,12,22,.78);backdrop-filter:blur(6px)}
+h1{
+  margin:0;font-size:clamp(44px,11vw,98px);letter-spacing:.12em;font-weight:900;
+  background:linear-gradient(90deg,#4cc9f0,#ffd166,#ef476f);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 10px 30px rgba(76,201,240,.2);
+}
+h2{margin:0;font-size:clamp(24px,5vw,38px);letter-spacing:.03em}
+p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px,2.5vw,16px)}
+.btn{
+  font:inherit;font-weight:700;letter-spacing:.06em;color:var(--fg);
+  background:var(--pn);border:2px solid #3a5f80;border-radius:12px;
+  padding:13px 28px;min-width:220px;cursor:pointer;
+  transition:transform .12s,border-color .15s,background .15s;
+}
+.btn:hover,.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.p{background:var(--acc);color:#1b1500;border-color:var(--acc)}
+.btn.sm{min-width:0;padding:7px 13px;font-size:12px;border-radius:9px}
+.row{
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
+  max-width:1120px;width:100%;max-height:66vh;overflow-y:auto;padding:4px;
+}
+.card{
+  font:inherit;color:var(--fg);text-align:left;width:210px;
+  background:var(--pn);border:2px solid #3a5f80;border-radius:14px;
+  padding:14px;cursor:pointer;transition:transform .12s,border-color .15s;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.card b{display:block;font-size:18px;margin-bottom:5px}
+.card span{display:block;color:var(--mut);font-size:13px;line-height:1.38}
+.card em{display:block;margin-top:9px;color:var(--acc);font-size:12.5px;font-style:normal;font-weight:700}
+.card.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.st{display:flex;align-items:center;gap:6px;margin-top:6px}
+.st span{width:64px;font-size:12px}
+.st i{display:block;height:6px;background:var(--acc);border-radius:3px}
+
+/* HUD */
+#hud{
+  pointer-events:none;justify-content:space-between;align-items:stretch;
+  padding:12px 16px;overflow:hidden;z-index:5;
+}
+.top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  font-weight:800;font-size:clamp(12px,2.3vw,18px);
+  text-shadow:0 2px 6px rgba(0,0,0,.9);
+}
+.hud-box{
+  background:rgba(8,20,34,.66);border:1px solid rgba(127,180,222,.32);
+  border-radius:10px;padding:6px 12px;backdrop-filter:blur(4px);
+}
+.hud-center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mach-badge{
+  font-size:12px;letter-spacing:.1em;padding:2px 8px;border-radius:6px;
+  background:rgba(76,201,240,.2);color:#4cc9f0;border:1px solid rgba(76,201,240,.45);
+}
+.mach-badge.super{
+  background:rgba(255,209,102,.25);color:#ffd166;border-color:#ffd166;
+  box-shadow:0 0 12px rgba(255,209,102,.4);
+}
+.mach-badge.hyper{
+  background:rgba(239,71,111,.3);color:#ff7597;border-color:#ef476f;
+  box-shadow:0 0 16px rgba(239,71,111,.55);
+}
+#objbar{
+  margin-top:3px;font-size:clamp(11px,2vw,14.5px);color:#ffd166;
+  font-weight:700;text-shadow:0 1px 4px #000;
+}
+#freebar{
+  display:none;pointer-events:auto;gap:7px;flex-wrap:wrap;justify-content:center;
+  margin-top:4px;
+}
+#big{
+  position:absolute;left:0;right:0;top:27%;
+  font-size:clamp(38px,10vw,90px);font-weight:900;color:var(--acc);
+  text-shadow:0 4px 18px rgba(0,0,0,.95);pointer-events:none;
+}
+#subbig{
+  position:absolute;left:0;right:0;top:40%;
+  font-size:clamp(15px,3.2vw,24px);font-weight:700;color:#eaf4ff;
+  text-shadow:0 2px 8px #000;pointer-events:none;
+}
+
+
+/* Online PvP Lobby & Feed */
+.pvp-panel{
+  background:var(--pn);border:2px solid #3a5f80;border-radius:16px;
+  padding:20px;max-width:560px;width:100%;display:flex;flex-direction:column;gap:12px;
+}
+.pvp-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.pvp-in{
+  font:inherit;font-weight:700;color:var(--fg);background:#071322;
+  border:2px solid #3a5f80;border-radius:10px;padding:11px 14px;
+  text-align:center;letter-spacing:.08em;min-width:170px;outline:none;
+}
+.pvp-in:focus{border-color:var(--acc)}
+.pvp-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:26px;font-weight:900;letter-spacing:.18em;color:var(--acc);
+  background:#06101d;border:2px dashed #4cc9f0;border-radius:12px;
+  padding:10px 20px;user-select:all;cursor:pointer;
+}
+.pvp-roster{
+  display:flex;flex-direction:column;gap:6px;text-align:left;
+  background:rgba(5,12,22,.6);border-radius:10px;padding:10px 14px;font-size:14px;
+}
+.pvp-tag{
+  display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:800;
+  background:rgba(76,201,240,.2);color:#4cc9f0;margin-left:6px;
+}
+#killfeed{
+  position:fixed;right:16px;top:76px;display:flex;flex-direction:column;gap:5px;
+  align-items:flex-end;pointer-events:none;z-index:6;font-size:12.5px;font-weight:800;
+}
+.kf-item{
+  background:rgba(8,20,34,.82);border-left:3px solid var(--acc);
+  padding:5px 10px;border-radius:6px;text-shadow:0 1px 3px #000;
+}
+#pvp-board{
+  position:fixed;left:16px;top:76px;display:none;flex-direction:column;gap:4px;
+  background:rgba(8,20,34,.72);border:1px solid rgba(127,180,222,.32);
+  border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;
+  pointer-events:none;z-index:6;min-width:175px;text-align:left;
+}
+
+/* Touch Controls */
+#tc{
+  display:none;position:absolute;left:0;right:0;bottom:14px;
+  padding:0 12px;justify-content:space-between;align-items:flex-end;
+}
+#tc div{display:flex;gap:8px;align-items:center}
+#tc button{
+  pointer-events:auto;width:62px;height:62px;border-radius:50%;
+  border:2px solid #7fb4de;background:rgba(10,24,40,.6);
+  color:var(--fg);font-weight:800;font-size:11px;touch-action:none;
+}
+#tc button:active{background:rgba(255,209,102,.35);border-color:var(--acc)}
+#tc button.ab{border-color:#ef476f;color:#ffd166}
+#tc .altcol{flex-direction:column;gap:6px}
+#tc button.alt{
+  width:56px;height:34px;border-radius:10px;font-size:10px;
+  border-color:#4cc9f0;color:#bfe9ff;
+}
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<!-- Home Screen -->
+<div class="scr" id="home">
+  <h1>CONTRAIL</h1>
+  <p>Supersonic air racing, tactical missions, dogfights, and open-world free flight across 14 cities & towns.</p>
+  <button class="btn p" data-go="modes">PLAY</button>
+  <button class="btn" data-go="hangar">HANGAR</button>
+  <button class="btn" data-go="how">HOW TO PLAY</button>
+</div>
+
+<!-- Mode Selection -->
+<div class="scr dim" id="modes">
+  <h2>Choose a Mode</h2>
+  <div class="row" id="mrow"></div>
+  <button class="btn" data-go="home">BACK</button>
+</div>
+
+<!-- Launch Options (Free Flight) -->
+<div class="scr dim" id="launch">
+  <h2>Select Departure Airport or Town</h2>
+  <p>Start airborne or roll out from any of the 10 airports & town airstrips. Land at any runway to refuel, repair hull damage, and restock supplies.</p>
+  <div class="row" id="lrow"></div>
+  <button class="btn" data-go="modes">BACK</button>
+</div>
+
+<!-- Missions Selector -->
+<div class="scr dim" id="missions">
+  <h2>Select Mission</h2>
+  <p>Complete tactical flight objectives to earn up to 3 Stars per mission.</p>
+  <div class="row" id="misrow"></div>
+  <button class="btn" data-go="modes">BACK</button>
+</div>
+
+<!-- Hangar -->
+<div class="scr dim" id="hangar">
+  <h2>Hangar</h2>
+  <p>All aircraft feature twin-stage afterburners capable of breaking Mach 2.</p>
+  <div class="row" id="prow"></div>
+  <button class="btn" data-go="home">BACK</button>
+</div>
+
+<!-- How to Play -->
+<div class="scr dim" id="how">
+  <h2>Flight & Ground Operations</h2>
+  <p>
+    <b>Steer:</b> ◀ ▶ or A / D &nbsp;|&nbsp; <b>Cruise / Boost:</b> Hold ▲ or W<br>
+    <b>Afterburner (Mach 2+):</b> Hold <b>Shift</b> (or double-tap ▲ / W, or tap <b>BURN</b>)<br>
+    <b>Altitude:</b> <b>Q / PageUp</b> climb · <b>E / PageDown</b> descend<br>
+    <b>Airbrake:</b> ▼ or S &nbsp;|&nbsp; <b>Cannons:</b> Space or <b>FIRE</b><br>
+    <b>Takeoff:</b> Hold BOOST / W on any runway, then press Q above 250 kt<br>
+    <b>Landing, Fuel & Supplies:</b> Descend to any city or town runway at low speed to touch down, brake to a stop, and automatically refuel, repair hull, and restock supplies (or press <b>F</b> on ground)<br>
+    <b>Free Flight Hotkeys:</b> <b>B</b> Balloons · <b>R</b> Ring · <b>T</b> Sky · <b>P</b> Plane
+  </p>
+  <button class="btn" data-go="home">BACK</button>
+</div>
+
+<!-- In-Game HUD -->
+<div class="scr" id="hud">
+  <div class="top">
+    <div class="hud-box" id="h1"></div>
+    <div class="hud-center">
+      <div class="hud-box">
+        <span id="h2"></span>
+        <span class="mach-badge" id="mach">MACH 0.8</span>
+      </div>
+      <div id="objbar"></div>
+      <div id="freebar">
+        <button class="btn sm" id="ff-bal">+ BALLOONS (B)</button>
+        <button class="btn sm" id="ff-rng">+ RING (R)</button>
+        <button class="btn sm" id="ff-sky">SKY: DAY (T)</button>
+        <button class="btn sm" id="ff-pln">PLANE (P)</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="hud-box" id="h3"></div>
+      <button class="btn sm" style="pointer-events:auto;padding:8px 14px;font-size:15px" data-go="pause">❚❚</button>
+    </div>
+  </div>
+  <div id="pvp-board"></div>
+  <div id="killfeed"></div>
+  <div id="big"></div>
+  <div id="subbig"></div>
+  <div id="tc">
+    <div>
+      <button data-k="ArrowLeft">◀</button>
+      <button data-k="ArrowRight">▶</button>
+    </div>
+    <div class="altcol">
+      <button data-k="KeyQ" class="alt">ALT ▲</button>
+      <button data-k="KeyE" class="alt">ALT ▼</button>
+    </div>
+    <div>
+      <button data-k="ArrowDown">BRAKE</button>
+      <button data-k="ArrowUp">BOOST</button>
+      <button data-k="ShiftLeft" class="ab">BURN</button>
+      <button data-k="Space" id="fire">FIRE</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Online PvP Lobby Screen -->
+<div class="scr dim" id="pvplobby">
+  <h2>Online PvP Dogfight Arena</h2>
+  <p>Create a live multiplayer room and share your 5-character Room Code, or join a friend's room directly over WebRTC P2P. Optional AI wingmen/bots can fill empty slots.</p>
+  <div class="pvp-panel">
+    <div class="pvp-row">
+      <input class="pvp-in" id="pvp-name" maxlength="14" placeholder="CALLSIGN" value="Viper">
+      <button class="btn sm" id="pvp-copy" style="display:none">COPY CODE</button>
+    </div>
+    <div id="pvp-setup" class="pvp-row">
+      <button class="btn p" id="pvp-host-btn">HOST MATCH</button>
+      <input class="pvp-in" id="pvp-join-code" maxlength="6" placeholder="ROOM CODE" style="text-transform:uppercase;width:150px;min-width:130px">
+      <button class="btn" id="pvp-join-btn">JOIN ROOM</button>
+    </div>
+    <div id="pvp-room-box" style="display:none;flex-direction:column;gap:10px;align-items:center">
+      <div>ROOM CODE: <span class="pvp-code" id="pvp-code-disp">-----</span></div>
+      <div id="pvp-status" style="color:#4cc9f0;font-weight:700;font-size:13.5px">Connecting to signaling relay...</div>
+      <div class="pvp-roster" id="pvp-roster" style="width:100%;box-sizing:border-box"></div>
+      <div class="pvp-row">
+        <label style="font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="pvp-bots" checked> Fill Arena with Rival Bots
+        </label>
+        <select class="pvp-in" id="pvp-goal" style="min-width:140px;padding:7px 10px;font-size:13px">
+          <option value="5">First to 5 Kills</option>
+          <option value="10" selected>First to 10 Kills</option>
+          <option value="15">First to 15 Kills</option>
+        </select>
+      </div>
+      <button class="btn p" id="pvp-start-btn">LAUNCH PVP ARENA</button>
+    </div>
+  </div>
+  <button class="btn" id="pvp-back-btn">BACK</button>
+</div>
+
+<!-- Pause Screen -->
+<div class="scr dim" id="pause">
+  <h2>Flight Paused</h2>
+  <div id="pause-free" style="display:none;flex-wrap:wrap;gap:10px;justify-content:center;max-width:500px">
+    <button class="btn sm" id="pf-sky">CYCLE SKY (DAY / SUNSET / NIGHT)</button>
+    <button class="btn sm" id="pf-pln">SWITCH AIRCRAFT</button>
+    <button class="btn sm" id="pf-bal">SPAWN TARGET BALLOONS</button>
+    <button class="btn sm" id="pf-rng">SPAWN PRACTICE RING</button>
+  </div>
+  <button class="btn p" data-go="resume">RESUME</button>
+  <button class="btn" data-go="retry">RESTART</button>
+  <button class="btn" data-go="quit">QUIT TO MENU</button>
+</div>
+
+<!-- End Screen -->
+<div class="scr dim" id="end">
+  <h2 id="et"></h2>
+  <p id="es"></p>
+  <button class="btn p" id="enext" style="display:none">NEXT MISSION</button>
+  <button class="btn p" data-go="retry">PLAY AGAIN</button>
+  <button class="btn" data-go="quit">MENU</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const cv = $('#c'), g = cv.getContext('2d');
+let W, H, z = .8;
+const rs = () => {
+  W = cv.width = innerWidth;
+  H = cv.height = innerHeight;
+  z = Math.min(W, H) < 600 ? .55 : .8;
+};
+addEventListener('resize', rs);
+rs();
+
+const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+const PL = [
+  { n: 'Falcon', max: 880, ab: 1420, acc: 1.35, turn: 2.55, col: '#4cc9f0', type: 'falcon', d: 'Twin-tail supersonic multirole. Crisp agility and Mach 2 afterburner.' },
+  { n: 'Stunt',  max: 780, ab: 1280, acc: 1.75, turn: 3.35, col: '#ffd166', type: 'stunt',  d: 'Forward-swept aerobatic interceptor. Instant acceleration & razor turns.' },
+  { n: 'Jet',    max: 1150, ab: 1750, acc: 1.15, turn: 2.15, col: '#ef476f', type: 'jet',    d: 'Delta-wing hypersonic dart. Extreme Mach 2.5+ top velocity.' }
+];
+
+const MODES = {
+  missions: { n: 'Missions',    d: '5 tactical campaigns: Canyon Slalom, Balloon Blitz, Ace Intercept, Radar Strike & Gauntlet.' },
+  free:     { n: 'Free Flight', d: 'Explore 14 cities & towns, land at 10 airfields, refuel, repair & resupply.' },
+  race:     { n: 'Air Race',    d: 'Three high-speed laps around the sky circuit against five rival pilots.', gates: 'loop', laps: 3, ai: 5 },
+  trial:    { n: 'Time Trial',  d: 'Fly solo at supersonic speeds and chase your personal best lap record.', gates: 'loop', laps: 3, ai: 0 },
+  sprint:   { n: 'Sprint',      d: 'All-out drag run through 14 gates. Beat three rivals to the finish line.', gates: 'line', laps: 1, ai: 3 },
+  pvp:      { n: 'Online PvP',  d: 'Live WebRTC multiplayer dogfight arena with room codes, killfeed & rival bots.' },
+  dog:      { n: 'Dogfight',    d: 'Endless aerial combat against escalating waves of enemy fighters.' }
+};
+
+const MISSIONS = [
+  { id: 'canyon', n: '1. Canyon Run', type: 'slalom', sky: 'sunset', time: 58, starTimes: [58, 46, 38], d: 'Thread through a tight, twisting slalom of 16 high-speed canyon rings before time expires.' },
+  { id: 'balloons', n: '2. Balloon Blitz', type: 'balloons', sky: 'day', time: 65, starTimes: [65, 50, 38], d: 'Blast 15 giant target balloons scattered across the sky using your twin cannons.' },
+  { id: 'aces', n: '3. Ace Intercept', type: 'aces', sky: 'sunset', time: 90, starTimes: [90, 68, 50], d: 'Hunt down 3 elite red-and-gold Ace fighters with high speed, evasive rolls, and heavy armor.' },
+  { id: 'radars', n: '4. Radar Strike', type: 'radars', sky: 'night', time: 85, starTimes: [85, 65, 50], d: 'Destroy 6 fortified ground radar towers while dodging anti-aircraft flak bursts.' },
+  { id: 'gauntlet', n: '5. Supersonic Gauntlet', type: 'gauntlet', sky: 'night', time: 62, starTimes: [62, 50, 42], d: 'Mach 2 sprint through 18 energy boost gates while rival interceptors try to take you down.' }
+];
+
+// ==========================================
+// EXPANDED WORLD: 14 CITIES & TOWNS + 10 AIRFIELDS
+// ==========================================
+const CITIES = [
+  { x: -7200,  z: -2400,  n: 'Port Aurora',   kind: 'Metropolis',     seed: 9137, blocks: 9, maxH: 450, palette: [0x9bb0c4, 0xc7ced6, 0x8296ab, 0xd8c8b4, 0x708296] },
+  { x:  7600,  z:  3000,  n: 'Vega City',     kind: 'Metropolis',     seed: 4411, blocks: 9, maxH: 460, palette: [0x8ea6be, 0xd0d7e0, 0x76899e, 0xc9b8a3, 0x67798c] },
+  { x:   400,  z: -8600,  n: 'New Solis',     kind: 'Skyscraper Hub', seed: 2207, blocks: 8, maxH: 480, palette: [0xa6bdd4, 0xe0d6c3, 0x8a9eb3, 0xbfa98e, 0x75889c] },
+  { x: -13500, z:  4800,  n: 'Silverbay',     kind: 'Harbor City',    seed: 5581, blocks: 7, maxH: 340, palette: [0x93aec7, 0xcbd5e1, 0x7a95ad, 0xb8c7d4, 0x627c94] },
+  { x:  13200, z: -5200,  n: 'Ironwood',      kind: 'Industrial City',seed: 6719, blocks: 7, maxH: 310, palette: [0x8c96a1, 0xb0bac4, 0x727c87, 0x9e8c7a, 0x5c6670] },
+  { x: -2400,  z:  3800,  n: 'Ashford',       kind: 'Market Town',    seed: 3341, blocks: 5, maxH: 150, palette: [0xc9b79c, 0xd9cbb8, 0xb59e82, 0xa8b5c2, 0x9c8973] },
+  { x:  3800,  z: -2600,  n: 'Meadowbrook',   kind: 'Valley Town',    seed: 7823, blocks: 5, maxH: 135, palette: [0xd4c5ad, 0xc2d1c4, 0xb8a68e, 0x9fb2bf, 0x8f9e8d] },
+  { x: -11800, z: -8800,  n: 'Timberline',    kind: 'Alpine Town',    seed: 8893, blocks: 5, maxH: 145, palette: [0xb89f84, 0xcfd6de, 0x9c8168, 0x8799ab, 0x786552] },
+  { x:  11400, z:  9600,  n: 'Oasis Springs', kind: 'Resort Town',    seed: 1297, blocks: 6, maxH: 220, palette: [0xe3cfa8, 0xf0e2c8, 0xd4b68a, 0xa8c2cf, 0xc7a377] },
+  { x: -6400,  z:  10400, n: 'Harborview',    kind: 'Coastal Town',   seed: 4903, blocks: 5, maxH: 165, palette: [0xb5c6d6, 0xdce4ec, 0x93abc2, 0xc9bca8, 0x7b93ab] },
+  { x:  5200,  z:  11200, n: 'Copper Gulch',  kind: 'Mining Town',    seed: 6151, blocks: 4, maxH: 115, palette: [0xc49a76, 0xd6b494, 0xa87e5b, 0x8c857e, 0x916b4c] },
+  { x: -14600, z: -2200,  n: 'Cliffside',     kind: 'Outpost Town',   seed: 9521, blocks: 4, maxH: 120, palette: [0xadb8c4, 0xcfd6de, 0x8b98a6, 0xbfa992, 0x74818f] },
+  { x:  15200, z:  2200,  n: 'Crestfall',     kind: 'Highland Town',  seed: 3769, blocks: 5, maxH: 155, palette: [0xa3b4c4, 0xd4dce3, 0x8496a8, 0xc2b29b, 0x6c7d8f] },
+  { x:  -5200, z: -13600, n: 'Northwatch',    kind: 'Frontier Town',  seed: 5107, blocks: 4, maxH: 125, palette: [0x9fb0bf, 0xc7d1db, 0x7e91a3, 0xb5a692, 0x67798a] }
+];
+
+const AIRFIELDS = [
+  { n: 'Port Aurora Intl',     city: 'Port Aurora',   x: -7200,  z: -400,   ang: 0,           mil: false, len: 1560 },
+  { n: 'Vega City Intl',       city: 'Vega City',     x:  7600,  z:  4900,  ang: Math.PI,     mil: false, len: 1560 },
+  { n: 'New Solis Metro',      city: 'New Solis',     x:   400,  z: -6800,  ang: 0,           mil: false, len: 1520 },
+  { n: 'Redstone AFB',         city: 'Central Sector',x: -1500,  z:  7800,  ang: Math.PI / 2, mil: true,  len: 1600 },
+  { n: 'Silverbay Regional',   city: 'Silverbay',     x: -13500, z:  6400,  ang: 0,           mil: false, len: 1400 },
+  { n: 'Ironwood Airfield',    city: 'Ironwood',      x:  13200, z: -3600,  ang: Math.PI,     mil: false, len: 1400 },
+  { n: 'Ashford Town Strip',   city: 'Ashford',       x: -2400,  z:  5050,  ang: 0,           mil: false, len: 1220 },
+  { n: 'Meadowbrook Strip',    city: 'Meadowbrook',   x:  3800,  z: -1350,  ang: Math.PI,     mil: false, len: 1220 },
+  { n: 'Timberline Alpine',    city: 'Timberline',    x: -11800, z: -7450,  ang: Math.PI / 4, mil: false, len: 1260 },
+  { n: 'Oasis Springs Field',  city: 'Oasis Springs', x:  11400, z: 11100,  ang: 0,           mil: false, len: 1360 }
+];
+
+const mulberry32 = a => () => {
+  a |= 0; a = a + 0x6D2B79F5 | 0;
+  let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296;
+};
+
+function runwayAt(x, z) {
+  for (const af of AIRFIELDS) {
+    const dx = x - af.x, dz = z - af.z;
+    const ca = Math.cos(af.ang), sa = Math.sin(af.ang);
+    const lx = dx * ca + dz * sa;
+    const lz = -dx * sa + dz * ca;
+    const halfLen = (af.len || 1520) * 0.5 + 40;
+    if (Math.abs(lx) < halfLen && Math.abs(lz) < 88) return { af, lx, lz, halfLen };
+  }
+  return null;
+}
+
+function nearSettlement(x, z, pad = 1600) {
+  for (const c of CITIES) {
+    if (Math.hypot(x - c.x, z - c.z) < pad) return true;
+  }
+  for (const af of AIRFIELDS) {
+    if (Math.hypot(x - af.x, z - af.z) < 1200) return true;
+  }
+  return false;
+}
+
+const COL = ['#a0e060', '#c77dff', '#ff9f1c', '#f8f9fa', '#06d6a0'];
+const NM = ['Ace', 'Viper', 'Nova', 'Ghost', 'Rook'];
+const touch = matchMedia('(pointer:coarse)').matches;
+
+let pi = ld('ct_p', 0);
+let mode = 'attract', state = 'attract', misIdx = 0;
+let course = [], racers = [], me = null, en = [], bl = [], fx = [], balloons = [], radars = [], boostPads = [];
+let t = 0, cd = 0, score = 0, wave = 0, wt = 0, prev = 'run';
+let cam = { x: 0, y: 0, a: -Math.PI / 2, shake: 0, alt: 360 };
+let LAPS = 1, mt, skyPreset = 'day';
+let abDoubleTap = 0, lastUpTap = 0, abToggle = false;
+let machBoomPlayed = false;
+let serviceCooldown = 0;
+
+// Input handling
+const K = {};
+addEventListener('keydown', e => {
+  if (!K[e.code]) {
+    if (e.code === 'ArrowUp' || e.code === 'KeyW') {
+      const now = performance.now();
+      if (now - lastUpTap < 280) abDoubleTap = 1;
+      lastUpTap = now;
+    }
+    if (mode === 'free' && state === 'run') {
+      if (e.code === 'KeyB') spawnFreeBalloons();
+      if (e.code === 'KeyR') spawnFreeRing();
+      if (e.code === 'KeyT') cycleSky();
+      if (e.code === 'KeyP') cyclePlane();
+      if (e.code === 'KeyF' && me && me.onGround) serviceAircraft(true);
+    }
+  }
+  K[e.code] = 1;
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown'].includes(e.code)) e.preventDefault();
+  if (e.code === 'Escape') pause();
+});
+addEventListener('keyup', e => {
+  K[e.code] = 0;
+  if (e.code === 'ArrowUp' || e.code === 'KeyW') abDoubleTap = 0;
+});
+
+document.querySelectorAll('#tc button').forEach(b => {
+  const k = b.dataset.k;
+  b.addEventListener('pointerdown', e => { K[k] = 1; e.preventDefault(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(v => b.addEventListener(v, () => K[k] = 0));
+});
+
+const L = () => K.ArrowLeft || K.KeyA;
+const R = () => K.ArrowRight || K.KeyD;
+const U = () => K.ArrowUp || K.KeyW;
+const D = () => K.ArrowDown || K.KeyS;
+const AB = () => K.ShiftLeft || K.ShiftRight || abDoubleTap || abToggle;
+const F = () => K.Space;
+const CLIMB = () => K.KeyQ || K.PageUp || K.KeyZ;
+const DESC  = () => K.KeyE || K.PageDown || K.KeyX;
+
+const nrm = a => { while (a > Math.PI) a -= 6.283185; while (a < -Math.PI) a += 6.283185; return a; };
+const show = (...a) => document.querySelectorAll('.scr').forEach(e => e.classList.toggle('on', a.includes(e.id)));
+const msg = (s, ms = 0, sub = '') => {
+  $('#big').textContent = s;
+  $('#subbig').textContent = sub;
+  clearTimeout(mt);
+  if (ms) mt = setTimeout(() => { $('#big').textContent = ''; $('#subbig').textContent = ''; }, ms);
+};
+const fmt = s => {
+  const m = Math.floor(Math.max(0, s) / 60);
+  return m + ':' + (Math.max(0, s) % 60).toFixed(2).padStart(5, '0');
+};
+const hs = (x, y) => { const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); };
+
+function gates(k) {
+  const G = [];
+  if (k === 'loop') {
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * 6.283185;
+      const r = 2400 + Math.sin(i * 2.1) * 650 + Math.cos(i * 3.7) * 280;
+      G.push({ x: Math.cos(a) * r * 1.35, y: Math.sin(a) * r, rad: 165 });
+    }
+  } else if (k === 'line') {
+    for (let i = 0; i < 14; i++) {
+      G.push({ x: Math.sin(i * .75) * 850, y: -1600 - i * 1350, rad: 165 });
+    }
+  } else if (k === 'canyon') {
+    let cx = 0, cy = -1200, ang = -Math.PI / 2;
+    for (let i = 0; i < 16; i++) {
+      ang += Math.sin(i * 0.95) * 0.52;
+      cx += Math.cos(ang) * 1150;
+      cy += Math.sin(ang) * 1150;
+      G.push({ x: cx, y: cy, rad: 150 });
+    }
+  } else if (k === 'gauntlet') {
+    for (let i = 0; i < 18; i++) {
+      G.push({
+        x: Math.sin(i * 0.65) * 1100 + Math.cos(i * 1.3) * 400,
+        y: -1500 - i * 1450,
+        rad: 165,
+        boost: i % 3 === 1
+      });
+    }
+  }
+  return G;
+}
+
+function mkr(i, pl, col, name, ai, loop) {
+  let x = 0, y = 0, a = -Math.PI / 2;
+  if (loop && course.length > 1) {
+    const p = course[course.length - 1], n = course[0];
+    x = (p.x + n.x) / 2;
+    y = (p.y + n.y) / 2;
+    a = Math.atan2(n.y - y, n.x - x);
+  }
+  const o = (i % 3 - 1) * 120, b = -Math.floor(i / 3) * 160;
+  x += -Math.sin(a) * o + Math.cos(a) * b;
+  y += Math.cos(a) * o + Math.sin(a) * b;
+  return {
+    x, y, a, v: 0, next: 0, lap: 0, fin: 0,
+    pl, col, name, ai,
+    skill: .86 + Math.random() * .13,
+    tr: [], hp: 100, maxHp: 100, fuel: 100, supplies: 100,
+    cool: 0, s: 0, ab: false, boostTimer: 0,
+    alt: 360, onGround: false, climb: 0
+  };
+}
+
+function clearEntities() {
+  course = []; racers = []; en = []; bl = []; fx = [];
+  balloons = []; radars = []; boostPads = [];
+  abDoubleTap = 0; abToggle = false; machBoomPlayed = false;
+}
+
+function serviceAircraft(forceMsg = false) {
+  if (!me) return;
+  const rw = runwayAt(me.x, me.y);
+  if (!rw) return;
+  const needsService = me.fuel < 99.5 || me.hp < 99.5 || me.supplies < 99.5;
+  me.fuel = 100;
+  me.hp = 100;
+  me.supplies = 100;
+  if (needsService || forceMsg) {
+    spark(me.x, me.y, '#06d6a0', 18, 180);
+    msg('REFUELED & RESUPPLIED', 1900, rw.af.n + ' · Fuel 100% · Hull 100% · Supplies 100%');
+  }
+}
+
+function attract() {
+  mode = 'attract'; state = 'attract'; LAPS = 999;
+  clearEntities();
+  applySky('day');
+  course = gates('loop');
+  for (let i = 0; i < 7; i++) {
+    const r = mkr(i, PL[i % 3], COL[i % 5], '', 1, 1);
+    r.v = 650;
+    racers.push(r);
+  }
+  me = null;
+  $('#freebar').style.display = 'none';
+  $('#objbar').textContent = '';
+  show('home');
+}
+
+function start(k, mIdx = 0, opt = null) {
+  mode = k;
+  misIdx = mIdx;
+  clearEntities();
+  t = 0; score = 0; wave = 0; wt = 0; serviceCooldown = 0;
+  const m = MODES[k];
+  $('#tc').style.display = touch ? 'flex' : 'none';
+  $('#freebar').style.display = k === 'free' ? 'flex' : 'none';
+  $('#pause-free').style.display = k === 'free' ? 'flex' : 'none';
+  $('#enext').style.display = 'none';
+  msg('');
+
+  if (k === 'missions') {
+    startMission(mIdx);
+    return;
+  }
+
+  applySky('day');
+  $('#fire').style.display = (k === 'dog' || k === 'free') ? '' : 'none';
+
+  if (k === 'free') {
+    LAPS = 0;
+    me = mkr(0, PL[pi], PL[pi].col, 'You', 0, 0);
+    racers = [me];
+    state = 'run';
+
+    if (opt && opt.indexOf('af') === 0) {
+      const af = AIRFIELDS[+opt.slice(2)] || AIRFIELDS[0];
+      const ca = Math.cos(af.ang), sa = Math.sin(af.ang);
+      const startOff = (af.len || 1520) * 0.44;
+      me.x = af.x - ca * startOff;
+      me.y = af.z - sa * startOff;
+      me.a = af.ang;
+      me.alt = 0; me.onGround = true; me.v = 0;
+      cam.alt = 0;
+      msg('TAKEOFF · ' + af.n.toUpperCase(), 2600, 'Hold BOOST / W to roll · press Q or ALT ▲ above 250 kt');
+    } else {
+      me.x = -7200 + 3200; me.y = -2400; me.a = Math.PI;
+      me.alt = 900; me.v = PL[pi].max * 0.65;
+      cam.alt = 900;
+      msg('FREE FLIGHT', 2200, '14 Cities & Towns · Land at any runway to refuel, repair & resupply');
+    }
+    spawnFreeBalloons();
+    spawnFreeRing();
+  } else if (k === 'dog') {
+    LAPS = 0;
+    me = mkr(0, PL[pi], PL[pi].col, 'You', 0, 0);
+    me.v = PL[pi].max * 0.7;
+    racers = [];
+    state = 'run';
+    nextWave();
+  } else {
+    const lp = m.gates === 'loop';
+    course = gates(m.gates);
+    LAPS = m.laps;
+    racers = [];
+    me = mkr(0, PL[pi], PL[pi].col, 'You', 0, lp);
+    racers.push(me);
+    for (let i = 0; i < m.ai; i++) {
+      racers.push(mkr(i + 1, PL[(i + 1) % 3], COL[i], NM[i], 1, lp));
+    }
+    state = 'count';
+    cd = 3.99;
+  }
+  cam.x = me.x; cam.y = me.y; cam.a = me.a;
+  cam.alt = me.alt == null ? 360 : me.alt;
+  show('hud');
+}
+
+function startMission(idx) {
+  const mis = MISSIONS[idx];
+  applySky(mis.sky || 'day');
+  t = mis.time;
+  LAPS = 1;
+  me = mkr(0, PL[pi], PL[pi].col, 'You', 0, 0);
+  me.v = PL[pi].max * 0.65;
+  racers = [me];
+  state = 'run';
+  $('#fire').style.display = ['balloons', 'aces', 'radars', 'gauntlet'].includes(mis.type) ? '' : 'none';
+
+  if (mis.type === 'slalom') {
+    course = gates('canyon');
+    msg(mis.n.toUpperCase(), 2000, 'Thread all 16 canyon gates before time runs out!');
+  } else if (mis.type === 'balloons') {
+    for (let i = 0; i < 15; i++) {
+      const ang = (i / 15) * Math.PI * 2 + (Math.random() - 0.5) * 0.3;
+      const dist = 1400 + (i % 3) * 1100 + Math.random() * 500;
+      balloons.push({
+        x: Math.cos(ang) * dist,
+        y: Math.sin(ang) * dist,
+        alt: 140 + Math.random() * 620,
+        r: 72,
+        col: ['#ef476f', '#ffd166', '#06d6a0', '#4cc9f0', '#c77dff'][i % 5],
+        bob: Math.random() * 6.28
+      });
+    }
+    msg(mis.n.toUpperCase(), 2000, 'Shoot down all 15 balloons — climb to their altitude!');
+  } else if (mis.type === 'aces') {
+    const aceNames = ['Baron Crimson', 'Valkyrie Gold', 'Phantom Rex'];
+    for (let i = 0; i < 3; i++) {
+      const a = -Math.PI / 2 + (i - 1) * 0.7;
+      const dist = 2400 + i * 700;
+      en.push({
+        x: Math.cos(a) * dist,
+        y: Math.sin(a) * dist,
+        a: a + Math.PI,
+        v: 680,
+        hp: 10,
+        maxHp: 10,
+        cool: 1 + i * 0.5,
+        tr: [],
+        alt: 360,
+        ace: true,
+        name: aceNames[i],
+        evade: Math.random() * 6.28
+      });
+    }
+    msg(mis.n.toUpperCase(), 2000, 'Intercept and destroy all 3 Elite Ace Fighters!');
+  } else if (mis.type === 'radars') {
+    for (let i = 0; i < 6; i++) {
+      const a = -Math.PI / 2 + ((i - 2.5) / 5) * Math.PI * 1.35;
+      const dist = 2200 + (i % 2) * 1400;
+      radars.push({
+        x: Math.cos(a) * dist,
+        y: Math.sin(a) * dist,
+        hp: 8,
+        maxHp: 8,
+        cool: 1.5 + Math.random() * 2,
+        rot: Math.random() * 6.28
+      });
+    }
+    msg(mis.n.toUpperCase(), 2000, 'Destroy all 6 Ground Radar Stations! Watch for flak!');
+  } else if (mis.type === 'gauntlet') {
+    course = gates('gauntlet');
+    for (let i = 0; i < 5; i++) {
+      en.push({
+        x: (i % 2 === 0 ? -900 : 900),
+        y: -4500 - i * 4200,
+        a: Math.PI / 2,
+        v: 620,
+        hp: 4,
+        maxHp: 4,
+        cool: 1.2,
+        tr: [],
+        alt: 360,
+        ace: false
+      });
+    }
+    msg(mis.n.toUpperCase(), 2000, 'Race through 18 supersonic gates and survive interceptors!');
+  }
+
+  cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
+  show('hud');
+}
+
+function spawnFreeBalloons() {
+  for (let i = 0; i < 8; i++) {
+    const a = me.a + (Math.random() - 0.5) * 1.4;
+    const d = 1200 + Math.random() * 2400;
+    balloons.push({
+      x: me.x + Math.cos(a) * d,
+      y: me.y + Math.sin(a) * d,
+      alt: 200 + Math.random() * 650,
+      r: 72,
+      col: ['#ef476f', '#ffd166', '#06d6a0', '#4cc9f0', '#c77dff'][Math.floor(Math.random() * 5)],
+      bob: Math.random() * 6.28
+    });
+  }
+  msg('8 BALLOONS SPAWNED', 1100);
+}
+
+function spawnFreeRing() {
+  const d = 1600;
+  course.push({
+    x: me.x + Math.cos(me.a) * d,
+    y: me.y + Math.sin(me.a) * d,
+    rad: 175
+  });
+  if (course.length > 12) course.shift();
+  msg('PRACTICE RING AHEAD', 1000);
+}
+
+function cycleSky() {
+  const order = ['day', 'sunset', 'night'];
+  const nxt = order[(order.indexOf(skyPreset) + 1) % order.length];
+  applySky(nxt);
+  $('#ff-sky').textContent = 'SKY: ' + nxt.toUpperCase() + ' (T)';
+}
+
+function cyclePlane() {
+  pi = (pi + 1) % PL.length;
+  sv('ct_p', pi);
+  if (me) {
+    me.pl = PL[pi];
+    me.col = PL[pi].col;
+    spark(me.x, me.y, me.col, 16);
+    msg('AIRCRAFT: ' + PL[pi].n.toUpperCase(), 1100);
+  }
+  menus();
+}
+
+$('#ff-bal').addEventListener('click', spawnFreeBalloons);
+$('#ff-rng').addEventListener('click', spawnFreeRing);
+$('#ff-sky').addEventListener('click', cycleSky);
+$('#ff-pln').addEventListener('click', cyclePlane);
+$('#pf-sky').addEventListener('click', cycleSky);
+$('#pf-pln').addEventListener('click', cyclePlane);
+$('#pf-bal').addEventListener('click', () => { spawnFreeBalloons(); pause(); });
+$('#pf-rng').addEventListener('click', () => { spawnFreeRing(); pause(); });
+
+function nextWave() {
+  wave++;
+  for (let i = 0; i < 2 + wave; i++) {
+    const a = Math.random() * 6.283185;
+    en.push({
+      x: me.x + Math.cos(a) * 1600,
+      y: me.y + Math.sin(a) * 1600,
+      a: a + Math.PI,
+      v: 520 + wave * 25,
+      hp: 3,
+      maxHp: 3,
+      cool: 1 + Math.random() * 2,
+      tr: [],
+      alt: me.alt == null ? 360 : me.alt
+    });
+  }
+  me.hp = Math.min(100, me.hp + 20);
+  msg('WAVE ' + wave, 1400);
+}
+
+function spark(x, y, c, n, spd = 280) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.283185;
+    const s = 70 + Math.random() * spd;
+    fx.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: .55 + Math.random() * .25, c });
+  }
+}
+
+const boom = (x, y, big = false) => {
+  spark(x, y, '#ff9f1c', big ? 36 : 22, big ? 420 : 280);
+  spark(x, y, '#fff3a0', big ? 20 : 12, big ? 320 : 220);
+  spark(x, y, '#555555', big ? 16 : 8, 160);
+  if (me && Math.hypot(me.x - x, me.y - y) < 1600) cam.shake = Math.max(cam.shake, big ? 18 : 10);
+};
+
+function crashAircraft(reason) {
+  if (!me || state === 'done') return;
+  me.hp = 0;
+  me.v = 0;
+  me.onGround = false;
+  boom(me.x, me.y, true);
+  cam.shake = 24;
+  if (mode === 'dog') return; // dogfight update handles the game-over screen
+  state = 'done';
+  end('AIRCRAFT CRASHED', reason || 'You collided with the terrain. Restart to fly again.');
+}
+
+function step(r, dt) {
+  const p = r.pl;
+  let s, tg;
+  const hasFuel = r !== me || mode !== 'free' || r.fuel > 0;
+  const isAB = (r === me) && hasFuel && (AB() || r.boostTimer > 0);
+  r.ab = isAB;
+  if (r.boostTimer > 0) r.boostTimer -= dt;
+
+  if (r === me) {
+    s = (R() ? 1 : 0) - (L() ? 1 : 0);
+    if (!hasFuel) {
+      tg = r.onGround ? 0 : p.max * 0.42;
+    } else if (r.onGround) {
+      s *= 0.35;
+      tg = isAB ? p.ab * 0.42 : (U() ? p.max : 0);
+    } else if (isAB) tg = p.ab * (r.boostTimer > 0 ? 1.15 : 1.0);
+    else if (U()) tg = p.max;
+    else if (D()) tg = p.max * 0.32;
+    else tg = p.max * 0.68;
+
+    // Fuel consumption in Free Flight
+    if (mode === 'free' && !r.onGround) {
+      const burnRate = isAB ? 1.45 : (U() ? 0.55 : 0.30);
+      r.fuel = Math.max(0, r.fuel - burnRate * dt);
+      if (r.fuel <= 0 && !r.fuelWarned) {
+        r.fuelWarned = true;
+        msg('FUEL DEPLETED!', 2400, 'Glide to the nearest airport or town runway to refuel');
+      } else if (r.fuel > 15) {
+        r.fuelWarned = false;
+      }
+    }
+  } else {
+    const G = course[r.next];
+    if (G) {
+      const d = nrm(Math.atan2(G.y - r.y, G.x - r.x) - r.a);
+      s = Math.max(-1, Math.min(1, d * 3.2));
+      tg = p.max * r.skill * 0.94;
+    } else {
+      s = 0; tg = p.max * 0.7;
+    }
+  }
+
+  r.s = s;
+  const speedRatio = Math.min(1.2, r.v / p.max);
+  const turnAuthority = p.turn * (1.18 - speedRatio * 0.28);
+  r.a += s * turnAuthority * dt;
+
+  const accelRate = isAB ? p.acc * 2.4 : p.acc * 1.85;
+  r.v += (tg - r.v) * Math.min(1, dt * accelRate);
+  if (r.onGround && !U() && !isAB) r.v = Math.max(0, r.v - 220 * dt);
+
+  if (r === me) {
+    if (r.onGround) {
+      r.alt = 0; r.climb = 0;
+    } else {
+      let c = 0;
+      if (CLIMB() && hasFuel) c = 1;
+      else if (DESC() || !hasFuel) c = -1;
+      r.climb = c;
+      r.alt += c * (hasFuel ? 330 : 140) * dt;
+      if (r.alt < 12) r.alt = 12;
+      if (r.alt > 2600) r.alt = 2600;
+    }
+  }
+
+  if (r === me) {
+    if (r.v > 960 && !machBoomPlayed) {
+      machBoomPlayed = true;
+      cam.shake = Math.max(cam.shake, 9);
+      spark(r.x, r.y, '#ffffff', 18, 220);
+    } else if (r.v < 880) {
+      machBoomPlayed = false;
+    }
+  }
+
+  r.x += Math.cos(r.a) * r.v * dt;
+  r.y += Math.sin(r.a) * r.v * dt;
+  r.tr.push({ x: r.x, y: r.y, ab: isAB, alt: r.alt == null ? 360 : r.alt });
+  if (r.tr.length > 75) r.tr.shift();
+
+  // Takeoff, Landing & Automatic Ground Service
+  if (r === me) {
+    const rw = runwayAt(r.x, r.y);
+    if (r.onGround) {
+      if (r.v > 245 && hasFuel && (CLIMB() || !rw || rw.lx > rw.halfLen - 70)) {
+        r.onGround = false;
+        r.climb = 1;
+        r.alt = Math.max(r.alt, 16);
+        msg('AIRBORNE', 1300, 'Q / E (or ALT ▲ ▼) to change altitude');
+      } else if (rw && r.v < 85) {
+        if (r.fuel < 99.5 || r.hp < 99.5 || r.supplies < 99.5) {
+          r.fuel = Math.min(100, r.fuel + 38 * dt);
+          r.hp = Math.min(100, r.hp + 38 * dt);
+          r.supplies = Math.min(100, r.supplies + 45 * dt);
+          if (serviceCooldown <= 0 && r.fuel >= 99.5 && r.hp >= 99.5 && r.supplies >= 99.5) {
+            serviceCooldown = 4;
+            spark(r.x, r.y, '#06d6a0', 16, 160);
+            msg('SERVICE COMPLETE', 1800, rw.af.n + ' · Fuel, Hull & Supplies 100%');
+          }
+        }
+      }
+    } else if (r.alt < 26 && r.v < 580 && rw && (r.climb < 0 || !hasFuel)) {
+      r.onGround = true;
+      r.alt = 0;
+      r.v = Math.min(r.v, 260);
+      msg('TOUCHDOWN · ' + rw.af.n.toUpperCase(), 2000, 'Hold BRAKE / S to slow down for fuel, hull repair & supplies');
+    }
+  }
+
+  // Low-altitude terrain and urban collisions. Runway ground operations are safe.
+  if (r === me && !r.onGround) {
+    const groundY = terrainHeight(r.x, r.y);
+    if (r.alt <= groundY + 14) {
+      crashAircraft('Terrain impact · Avoid hills and maintain safe altitude.');
+      return;
+    }
+    for (const city of CITIES) {
+      const dx = r.x - city.x, dz = r.y - city.z;
+      const cityRadius = (city.blocks || 7) * 172;
+      if (Math.abs(dx) < cityRadius && Math.abs(dz) < cityRadius && r.alt < 82) {
+        crashAircraft('Urban collision · You flew into buildings. Keep clear of rooftops.');
+        return;
+      }
+    }
+  }
+
+  if (mode === 'dog' || !course.length) return;
+
+  const G = course[r.next];
+  const hitRad = (G && G.rad ? G.rad : 165) + (r === me ? 35 : 20);
+  if (G && Math.hypot(G.x - r.x, G.y - r.y) < hitRad) {
+    if (G.boost && r === me) {
+      r.boostTimer = 1.6;
+      spark(G.x, G.y, '#4cc9f0', 20, 300);
+    }
+    if (mode === 'free') {
+      spark(G.x, G.y, '#ffd166', 18, 260);
+      course.splice(r.next, 1);
+      if (!course.length) spawnFreeRing();
+      return;
+    }
+    r.next++;
+    if (r.next >= course.length) {
+      r.next = 0;
+      r.lap++;
+      if (r.lap >= LAPS && !r.fin) {
+        r.fin = t || 1;
+        if (r === me) finish();
+      }
+    }
+  }
+}
+
+const key = r => r.fin ? 1e12 - r.fin : (r.lap * course.length + r.next) * 1e6 - Math.hypot(course[r.next].x - r.x, course[r.next].y - r.y);
+const rank = () => 1 + racers.filter(o => o !== me && key(o) > key(me)).length;
+
+function end(a, b, showNext = false) {
+  $('#et').textContent = a;
+  $('#es').textContent = b;
+  $('#enext').style.display = showNext ? '' : 'none';
+  show('hud', 'end');
+}
+
+function finish() {
+  state = 'done';
+  if (mode === 'missions') {
+    const mis = MISSIONS[misIdx];
+    const elapsed = mis.time - t;
+    const stars = elapsed <= mis.starTimes[2] ? 3 : (elapsed <= mis.starTimes[1] ? 2 : 1);
+    const prevStars = ld('ct_mis_' + mis.id, 0);
+    sv('ct_mis_' + mis.id, Math.max(prevStars, stars));
+    const starStr = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+    end(
+      'MISSION COMPLETE! ' + starStr,
+      mis.n + ' cleared in ' + fmt(elapsed) + ' · Best: ' + Math.max(prevStars, stars) + ' Stars',
+      misIdx < MISSIONS.length - 1
+    );
+    return;
+  }
+
+  const p = rank();
+  const nb = Math.min(ld('ct_b_' + mode, 1e9), t);
+  sv('ct_b_' + mode, nb);
+  end(
+    mode === 'trial' ? 'Finished' : ['', '1st', '2nd', '3rd', '4th', '5th', '6th'][p] + (p === 1 ? ' – You Win!' : ' Place'),
+    'Time ' + fmt(t) + ' · Best ' + fmt(nb)
+  );
+}
+
+function handleWeaponsAndCombat(dt) {
+  me.cool -= dt;
+  const canShoot = mode === 'dog' || mode === 'free' ||
+    (mode === 'missions' && ['balloons', 'aces', 'radars', 'gauntlet'].includes(MISSIONS[misIdx].type));
+
+  if (canShoot && F() && me.cool <= 0) {
+    if (mode === 'free' && me.supplies <= 0) {
+      me.cool = 0.4;
+      msg('OUT OF SUPPLIES', 1100, 'Land at any airport or town strip to restock');
+    } else {
+      me.cool = 0.095;
+      if (mode === 'free') me.supplies = Math.max(0, me.supplies - 0.6);
+      const bulletSpd = 1850 + me.v * 0.85;
+      for (const s of [-11, 11]) {
+        bl.push({
+          x: me.x - Math.sin(me.a) * s,
+          y: me.y + Math.cos(me.a) * s,
+          vx: Math.cos(me.a) * bulletSpd,
+          vy: Math.sin(me.a) * bulletSpd,
+          alt: me.alt == null ? 360 : me.alt,
+          l: 0.95,
+          o: 0
+        });
+      }
+    }
+  }
+
+  for (const e of en) {
+    const dist = Math.hypot(me.x - e.x, me.y - e.y);
+    let targetAngle = Math.atan2(me.y - e.y, me.x - e.x);
+    if (e.ace) {
+      e.evade += dt * 2.6;
+      if (dist < 650) targetAngle += Math.sin(e.evade) * 0.85;
+    }
+    const d = nrm(targetAngle - e.a);
+    const turnSpd = e.ace ? 2.3 : 1.7;
+    e.a += Math.max(-turnSpd * dt, Math.min(turnSpd * dt, d));
+    e.x += Math.cos(e.a) * e.v * dt;
+    e.y += Math.sin(e.a) * e.v * dt;
+    const ea = e.alt == null ? 360 : e.alt;
+    const ma = me.alt == null ? 360 : me.alt;
+    e.alt = ea + (ma - ea) * Math.min(1, dt * 0.9);
+    e.tr.push({ x: e.x, y: e.y, ab: e.ace, alt: e.alt });
+    if (e.tr.length > 35) e.tr.shift();
+    e.cool -= dt;
+
+    if (Math.abs(d) < 0.16 && dist < 950 && e.cool <= 0) {
+      e.cool = e.ace ? 0.85 : 1.35;
+      const bSpd = 1250 + e.v * 0.4;
+      bl.push({
+        x: e.x, y: e.y,
+        vx: Math.cos(e.a) * bSpd,
+        vy: Math.sin(e.a) * bSpd,
+        alt: e.alt,
+        l: 1.1, o: 1
+      });
+    }
+    if (dist < 46) {
+      e.hp = 0;
+      me.hp -= 20;
+    }
+  }
+
+  for (const rad of radars) {
+    rad.rot += dt * 1.8;
+    rad.cool -= dt;
+    const dist = Math.hypot(me.x - rad.x, me.y - rad.y);
+    if (dist < 1800 && rad.cool <= 0) {
+      rad.cool = 1.6 + Math.random() * 0.8;
+      const leadX = me.x + Math.cos(me.a) * me.v * 0.45;
+      const leadY = me.y + Math.sin(me.a) * me.v * 0.45;
+      const ang = Math.atan2(leadY - rad.y, leadX - rad.x) + (Math.random() - 0.5) * 0.18;
+      bl.push({
+        x: rad.x, y: rad.y,
+        vx: Math.cos(ang) * 1050,
+        vy: Math.sin(ang) * 1050,
+        alt: 0, tAlt: me.alt == null ? 360 : me.alt,
+        l: 1.5, o: 1
+      });
+    }
+  }
+
+  for (const b of bl) {
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    b.l -= dt;
+    if (b.tAlt !== undefined) b.alt += (b.tAlt - b.alt) * Math.min(1, dt * 1.6);
+    if (b.o) {
+      if (Math.hypot(b.x - me.x, b.y - me.y) < 30 && mode !== 'free') {
+        me.hp -= 8;
+        b.l = 0;
+        spark(b.x, b.y, '#ff6b6b', 6);
+        cam.shake = Math.max(cam.shake, 5);
+      }
+    } else {
+      for (const e of en) {
+        if (e.hp > 0 && Math.hypot(b.x - e.x, b.y - e.y) < 38) {
+          e.hp--;
+          b.l = 0;
+          spark(b.x, b.y, '#ffd166', 6);
+        }
+      }
+      for (const bal of balloons) {
+        if (!bal.pop && Math.hypot(b.x - bal.x, b.y - bal.y) < bal.r + 18 &&
+            Math.abs((b.alt == null ? 360 : b.alt) - (bal.alt == null ? 360 : bal.alt)) < 200) {
+          bal.pop = 1;
+          b.l = 0;
+          score += 50;
+          boom(bal.x, bal.y, false);
+        }
+      }
+      for (const rad of radars) {
+        if (rad.hp > 0 && Math.hypot(b.x - rad.x, b.y - rad.y) < 75) {
+          rad.hp--;
+          b.l = 0;
+          spark(b.x, b.y, '#4cc9f0', 7);
+          if (rad.hp <= 0) {
+            score += 200;
+            boom(rad.x, rad.y, true);
+          }
+        }
+      }
+    }
+  }
+
+  for (const e of en) {
+    if (e.hp <= 0 && !e.dead) {
+      e.dead = 1;
+      score += e.ace ? 300 : 100;
+      boom(e.x, e.y, e.ace);
+    }
+  }
+
+  en = en.filter(e => !e.dead);
+  balloons = balloons.filter(b => !b.pop);
+  radars = radars.filter(r => r.hp > 0);
+  bl = bl.filter(b => b.l > 0);
+}
+
+function getNearestLocation() {
+  if (!me) return null;
+  let best = null, bd = 1e9;
+  for (const c of CITIES) {
+    const d = Math.hypot(c.x - me.x, c.z - me.y);
+    if (d < bd) { bd = d; best = { n: c.n, kind: c.kind, d }; }
+  }
+  for (const af of AIRFIELDS) {
+    const d = Math.hypot(af.x - me.x, af.z - me.y);
+    if (d < bd) { bd = d; best = { n: af.n, kind: 'Runway', d }; }
+  }
+  return best;
+}
+
+function hud() {
+  if (!me || state === 'attract') return;
+  const machNum = (me.v / 620).toFixed(2);
+  const kmh = Math.round(me.v * 1.45);
+  const altTxt = Math.round(me.alt == null ? 360 : me.alt);
+  const badge = $('#mach');
+  badge.textContent = 'MACH ' + machNum;
+  badge.className = 'mach-badge' + (machNum >= 2.0 ? ' hyper' : (machNum >= 1.0 ? ' super' : ''));
+
+  if (mode === 'pvp') return;
+
+  if (mode === 'dog') {
+    $('#h1').textContent = 'DOGFIGHT · WAVE ' + wave;
+    $('#h2').textContent = 'SCORE ' + score + ' · ' + kmh + ' KM/H · ALT ' + altTxt;
+    $('#h3').textContent = 'HULL ' + Math.max(0, Math.ceil(me.hp)) + '%';
+    $('#objbar').textContent = en.length + ' HOSTILES AIRBORNE';
+    return;
+  }
+
+  if (mode === 'free') {
+    const near = getNearestLocation();
+    const nearTxt = near ? ' · NEAR ' + near.n.toUpperCase() + ' (' + (near.d / 1000).toFixed(1) + ' KM)' : '';
+    $('#h1').textContent = me.pl.n.toUpperCase() + ' · FUEL ' + Math.ceil(me.fuel) + '%';
+    $('#h2').textContent = kmh + ' KM/H · ALT ' + altTxt + 'M' + nearTxt;
+    $('#h3').textContent = 'HULL ' + Math.ceil(me.hp) + '% · SUP ' + Math.ceil(me.supplies) + '%';
+    const rw = runwayAt(me.x, me.y);
+    if (me.onGround && rw) {
+      $('#objbar').textContent = '🛬 ' + rw.af.n.toUpperCase() + ' · BRAKE TO REFUEL/REPAIR (F) · BOOST + Q TO TAKE OFF';
+    } else if (me.fuel < 25) {
+      $('#objbar').textContent = '⚠️ LOW FUEL — LAND AT ANY CITY OR TOWN RUNWAY TO REFUEL & RESUPPLY';
+    } else {
+      $('#objbar').textContent = '14 CITIES & TOWNS · 10 RUNWAYS · LAND ANYWHERE TO REFUEL & RESUPPLY';
+    }
+    return;
+  }
+
+  if (mode === 'missions') {
+    const mis = MISSIONS[misIdx];
+    $('#h1').textContent = mis.n.toUpperCase();
+    $('#h2').textContent = kmh + ' KM/H · ALT ' + altTxt + ' · HULL ' + Math.max(0, Math.ceil(me.hp)) + '%';
+    $('#h3').textContent = 'TIME ' + fmt(t);
+    if (mis.type === 'slalom') $('#objbar').textContent = 'CANYON GATES: ' + me.next + ' / ' + course.length;
+    else if (mis.type === 'balloons') $('#objbar').textContent = 'BALLOONS REMAINING: ' + balloons.length + ' / 15';
+    else if (mis.type === 'aces') $('#objbar').textContent = 'ELITE ACES REMAINING: ' + en.length + ' / 3';
+    else if (mis.type === 'radars') $('#objbar').textContent = 'RADAR TOWERS REMAINING: ' + radars.length + ' / 6';
+    else if (mis.type === 'gauntlet') $('#objbar').textContent = 'GAUNTLET GATES: ' + me.next + ' / ' + course.length;
+    return;
+  }
+
+  const m = MODES[mode];
+  const lp = mode === 'sprint' ? 'GATE ' + Math.min(me.next + 1, 14) + '/14' : 'LAP ' + Math.min(me.lap + 1, LAPS) + '/' + LAPS;
+  $('#h1').textContent = m.n.toUpperCase() + ' · ' + lp;
+  $('#h2').textContent = (racers.length > 1 ? 'P' + rank() + '/' + racers.length + ' · ' : '') + kmh + ' KM/H · ALT ' + altTxt;
+  $('#h3').textContent = fmt(t);
+  $('#objbar').textContent = me.ab ? '🔥 AFTERBURNER ENGAGED 🔥' : '';
+}
+
+function upd(dt) {
+  if (serviceCooldown > 0) serviceCooldown -= dt;
+  updateCivs(dt);
+
+  for (const p of fx) { p.x += p.vx * dt; p.y += p.vy * dt; p.l -= dt; }
+  fx = fx.filter(p => p.l > 0);
+  for (const bal of balloons) bal.bob += dt * 2.5;
+
+  if (mode === 'pvp') { updatePvp(dt); return; }
+
+  if (mode === 'dog') {
+    if (state === 'run') {
+      step(me, dt);
+      handleWeaponsAndCombat(dt);
+      if (!en.length && !wt && me.hp > 0) { wt = 1.6; msg('WAVE CLEARED', 1400); }
+      if (wt && (wt -= dt) <= 0) { wt = 0; nextWave(); }
+      if (me.hp <= 0) {
+        state = 'done';
+        boom(me.x, me.y, true);
+        const b = Math.max(ld('ct_b_dog', 0), score);
+        sv('ct_b_dog', b);
+        end('Shot Down', 'Wave ' + wave + ' · Score ' + score + ' · Best ' + b);
+      }
+    }
+    hud();
+    return;
+  }
+
+  if (mode === 'free') {
+    if (state === 'run') {
+      step(me, dt);
+      handleWeaponsAndCombat(dt);
+    }
+    hud();
+    return;
+  }
+
+  if (mode === 'missions') {
+    if (state === 'run') {
+      t -= dt;
+      step(me, dt);
+      handleWeaponsAndCombat(dt);
+      const mis = MISSIONS[misIdx];
+      if (mis.type === 'balloons' && balloons.length === 0) finish();
+      else if (mis.type === 'aces' && en.length === 0) finish();
+      else if (mis.type === 'radars' && radars.length === 0) finish();
+
+      if (state === 'run' && (t <= 0 || me.hp <= 0)) {
+        state = 'done';
+        if (me.hp <= 0) boom(me.x, me.y, true);
+        end(me.hp <= 0 ? 'Aircraft Destroyed' : 'Time Expired', mis.n + ' Failed. Try again!');
+      }
+    }
+    hud();
+    return;
+  }
+
+  if (state === 'count') {
+    cd -= dt;
+    if (cd <= 1) { state = 'run'; t = 0; msg('GO!', 900); }
+    else msg(Math.ceil(cd - 1));
+  }
+  if (state !== 'count') {
+    if (state === 'run') t += dt;
+    racers.forEach(r => step(r, dt));
+  }
+  hud();
+}
+
+// ==========================================
+// THREE.JS 3D GRAPHICS & CITY/GROUND ENGINE
+// ==========================================
+const ALT = 360;
+const sc = new THREE.Scene();
+const cam3 = new THREE.PerspectiveCamera(65, 1, 2, 16000);
+const rd = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+rd.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.insertBefore(rd.domElement, cv);
+rd.domElement.style.cssText = 'position:fixed;inset:0;z-index:1';
+cv.style.zIndex = '2';
+cv.style.pointerEvents = 'none';
+
+const fit = () => {
+  rd.setSize(W, H);
+  cam3.aspect = W / H;
+  cam3.updateProjectionMatrix();
+};
+addEventListener('resize', fit);
+fit();
+
+const stex = f => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const x = c.getContext('2d'), gd = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  f(gd);
+  x.fillStyle = gd;
+  x.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+};
+
+const pf = stex(gd => {
+  gd.addColorStop(0, 'rgba(255,255,255,1)');
+  gd.addColorStop(.45, 'rgba(255,255,255,.55)');
+  gd.addColorStop(1, 'rgba(255,255,255,0)');
+});
+const sunT = stex(gd => {
+  gd.addColorStop(0, 'rgba(255,255,255,1)');
+  gd.addColorStop(.14, 'rgba(255,244,200,.95)');
+  gd.addColorStop(.45, 'rgba(255,214,150,.3)');
+  gd.addColorStop(1, 'rgba(255,200,120,0)');
+});
+
+const cmat = new THREE.SpriteMaterial({ map: pf, transparent: true, opacity: .9, depthWrite: false });
+const pT = []; let tn = 0;
+
+// Procedural building facades: glass curtain wall, stone office, low-rise shopfront
+const cityBuildingMaterials = [];
+const streetLampMaterials = [];
+
+function makeFacade(kind) {
+  const S = 256;
+  const dc = document.createElement('canvas'); dc.width = dc.height = S;
+  const nc = document.createElement('canvas'); nc.width = nc.height = S;
+  const d = dc.getContext('2d'), n = nc.getContext('2d');
+  const R = mulberry32(kind === 'glass' ? 9021 : kind === 'office' ? 4471 : 3319);
+  n.fillStyle = '#000'; n.fillRect(0, 0, S, S);
+
+  const floors = kind === 'glass' ? 12 : kind === 'office' ? 8 : 5;
+  const cols = kind === 'glass' ? 10 : kind === 'office' ? 7 : 4;
+  const fh = S / floors, cw = S / cols;
+  const groundRow = kind === 'glass' ? 0 : 1;   // how many bottom floors are storefront
+
+  // ---- wall base
+  if (kind === 'glass') {
+    const g = d.createLinearGradient(0, 0, S, S);
+    g.addColorStop(0, '#647282'); g.addColorStop(.5, '#4a5866'); g.addColorStop(1, '#37434f');
+    d.fillStyle = g; d.fillRect(0, 0, S, S);
+  } else if (kind === 'office') {
+    d.fillStyle = '#b0ada4'; d.fillRect(0, 0, S, S);
+    for (let y = 0; y < S; y += 3) {
+      d.fillStyle = 'rgba(255,255,255,' + (R() * .05) + ')';
+      d.fillRect(0, y, S, 1);
+    }
+  } else {
+    d.fillStyle = '#c1bbb0'; d.fillRect(0, 0, S, S);
+    for (let y = 0; y < S; y += 6) {
+      d.fillStyle = 'rgba(120,104,90,.10)'; d.fillRect(0, y, S, 2);
+      d.fillStyle = 'rgba(255,255,255,.10)'; d.fillRect(0, y + 2, S, 1);
+    }
+  }
+
+  // ---- floor bands / structure
+  for (let f = 0; f < floors; f++) {
+    const y = f * fh;
+    if (kind === 'glass') {
+      d.fillStyle = 'rgba(28,40,54,.45)';
+      d.fillRect(0, y + fh - 5, S, 5);
+      d.fillStyle = 'rgba(210,232,248,.28)';
+      d.fillRect(0, y + 2, S, 1.5);
+    } else {
+      d.fillStyle = 'rgba(0,0,0,.10)';
+      d.fillRect(0, y + fh - 4, S, 4);
+      d.fillStyle = 'rgba(255,255,255,.16)';
+      d.fillRect(0, y + fh - 6, S, 2);
+    }
+  }
+  for (let c = 0; c <= cols; c++) {
+    if (kind === 'glass') {
+      d.fillStyle = 'rgba(190,210,226,.34)'; d.fillRect(c * cw - 1, 0, 2, S);
+    } else if (kind === 'office') {
+      d.fillStyle = 'rgba(0,0,0,.07)'; d.fillRect(c * cw - 1, 0, 2, S);
+    }
+  }
+
+  // ---- windows
+  for (let f = 0; f < floors; f++) {
+    const y = f * fh;
+    const isGround = kind !== 'glass' && f >= floors - groundRow;
+    if (isGround) {
+      // shopfront / lobby glazing
+      d.fillStyle = '#202b37';
+      d.fillRect(0, y + 6, S, fh - 10);
+      d.fillStyle = 'rgba(150,200,230,.35)';
+      d.fillRect(0, y + 6, S, fh * .34);
+      const aw = ['#c94f4f', '#2f7d5c', '#2b5f8f', '#c99b3f', '#7a4f8f'];
+      for (let c = 0; c < cols; c++) {
+        d.fillStyle = 'rgba(255,255,255,.10)';
+        d.fillRect(c * cw + 4, y + 6, cw - 8, fh - 10);
+        if (R() < .55) {  // awning
+          d.fillStyle = aw[Math.floor(R() * aw.length)];
+          d.fillRect(c * cw + 2, y + 2, cw - 4, 8);
+          d.fillStyle = 'rgba(0,0,0,.18)';
+          d.fillRect(c * cw + 2, y + 9, cw - 4, 2);
+        }
+      }
+      n.fillStyle = '#ffd08a'; n.fillRect(0, y + 10, S, fh - 16);
+      for (let c = 0; c < cols; c++) {
+        n.fillStyle = 'rgba(0,0,0,.45)';
+        n.fillRect(c * cw + cw * .45, y + 10, 3, fh - 16);
+      }
+      continue;
+    }
+    for (let c = 0; c < cols; c++) {
+      if (kind === 'glass') {
+        const gp = d.createLinearGradient(c * cw, y, c * cw + cw, y + fh);
+        const sky = R() < .30;
+        gp.addColorStop(0, sky ? 'rgba(196,226,244,.92)' : 'rgba(120,155,180,.92)');
+        gp.addColorStop(.55, sky ? 'rgba(142,180,206,.92)' : 'rgba(58,80,100,.94)');
+        gp.addColorStop(1, 'rgba(38,54,70,.96)');
+        d.fillStyle = gp;
+        d.fillRect(c * cw + 2, y + 3, cw - 4, fh - 8);
+        d.fillStyle = 'rgba(255,255,255,.10)';
+        d.fillRect(c * cw + 2, y + 3, (cw - 4) * .4, fh - 8);
+        if (R() < .35) {
+          n.fillStyle = R() < .75 ? 'rgba(255,214,150,' + (.5 + R() * .5) + ')' : 'rgba(170,220,255,' + (.4 + R() * .4) + ')';
+          n.fillRect(c * cw + 2, y + 3, cw - 4, fh - 8);
+        }
+      } else {
+        const wx = c * cw + cw * .18, wy = y + fh * .22, ww = cw * .64, wh = fh * .50;
+        // frame + reveal shadow
+        d.fillStyle = 'rgba(30,34,38,.55)'; d.fillRect(wx - 1.5, wy - 1.5, ww + 3, wh + 3);
+        d.fillStyle = kind === 'office' ? '#2b3a48' : '#3a4a58';
+        d.fillRect(wx, wy, ww, wh);
+        const gp = d.createLinearGradient(wx, wy, wx + ww, wy + wh);
+        gp.addColorStop(0, 'rgba(170,205,230,.85)');
+        gp.addColorStop(.6, 'rgba(74,102,124,.9)');
+        gp.addColorStop(1, 'rgba(40,58,74,.95)');
+        d.fillStyle = gp; d.fillRect(wx, wy, ww, wh);
+        d.fillStyle = 'rgba(235,240,246,.55)'; d.fillRect(wx + ww * .48, wy, 1.5, wh);
+        // sill
+        d.fillStyle = 'rgba(255,255,255,.30)'; d.fillRect(wx - 2, wy + wh, ww + 4, 2);
+        // blinds
+        if (R() < .3) {
+          d.fillStyle = 'rgba(226,226,214,.82)';
+          const bh = wh * (.2 + R() * .45);
+          d.fillRect(wx, wy, ww, bh);
+          d.fillStyle = 'rgba(120,120,110,.25)';
+          for (let b = 0; b < bh; b += 3) d.fillRect(wx, wy + b, ww, 1);
+        }
+        if (kind === 'house' && R() < .5) {  // shutters
+          d.fillStyle = R() < .5 ? 'rgba(58,84,96,.9)' : 'rgba(112,74,52,.9)';
+          d.fillRect(wx - ww * .32, wy, ww * .28, wh);
+          d.fillRect(wx + ww * 1.04, wy, ww * .28, wh);
+        }
+        if (R() < .42) {
+          n.fillStyle = R() < .82 ? 'rgba(255,205,130,' + (.55 + R() * .45) + ')' : 'rgba(160,210,255,.6)';
+          n.fillRect(wx, wy, ww, wh);
+        }
+      }
+    }
+  }
+
+  // ---- grime streaks + corner shading
+  for (let i = 0; i < 26; i++) {
+    const gx = R() * S, gw = 4 + R() * 18;
+    d.fillStyle = 'rgba(32,38,44,' + (R() * .05) + ')';
+    d.fillRect(gx, R() * S * .4, gw, S * (.2 + R() * .6));
+  }
+  const vg = d.createLinearGradient(0, 0, S, 0);
+  vg.addColorStop(0, 'rgba(0,0,0,.22)');
+  vg.addColorStop(.12, 'rgba(0,0,0,0)');
+  vg.addColorStop(.88, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,.26)');
+  d.fillStyle = vg; d.fillRect(0, 0, S, S);
+
+  const map = new THREE.CanvasTexture(dc);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.anisotropy = rd.capabilities.getMaxAnisotropy();
+
+  const emissiveMap = new THREE.CanvasTexture(nc);
+  emissiveMap.wrapS = emissiveMap.wrapT = THREE.RepeatWrapping;
+
+  return { map, emissiveMap };
+}
+
+function makeBuildingMaterial(kind, rx, ry, shininess, specular) {
+  const t = makeFacade(kind);
+  t.map.repeat.set(rx, ry);
+  t.emissiveMap.repeat.set(rx, ry);
+  const m = new THREE.MeshPhongMaterial({
+    color: 0xffffff,
+    map: t.map,
+    emissiveMap: t.emissiveMap,
+    emissive: new THREE.Color(0x000000),
+    emissiveIntensity: 0,
+    shininess: shininess,
+    specular: new THREE.Color(specular)
+  });
+  cityBuildingMaterials.push(m);
+  return m;
+}
+
+const bTex = {
+  glass: makeBuildingMaterial('glass', 2, 5, 70, 0x7ea6c0),
+  office: makeBuildingMaterial('office', 2, 3, 45, 0x6a7f92),
+  house: makeBuildingMaterial('house', 1, 1.4, 18, 0x3a3a38)
+};
+
+// Dynamic Sky Dome & Lighting System
+const skyTexCache = {};
+function makeSkyTex(stops) {
+  const kc = document.createElement('canvas');
+  kc.width = 8; kc.height = 512;
+  const x = kc.getContext('2d'), gd = x.createLinearGradient(0, 0, 0, 512);
+  stops.forEach(s => gd.addColorStop(s[0], s[1]));
+  x.fillStyle = gd;
+  x.fillRect(0, 0, 8, 512);
+  return new THREE.CanvasTexture(kc);
+}
+
+const SKY_THEMES = {
+  day: {
+    stops: [[0, '#1449a8'], [.28, '#3889de'], [.46, '#9cd0f8'], [.52, '#dcf0ff'], [1, '#dcf0ff']],
+    fog: '#d7ecfa', hemiSky: 0xd8ecff, hemiGnd: 0x5b7a3f, sunCol: 0xfff4e0, sunInt: 1.08, cloudOp: .9, winEmissive: 0x000000, winInt: 0
+  },
+  sunset: {
+    stops: [[0, '#181d48'], [.24, '#6b2d5c'], [.41, '#d95d39'], [.49, '#f7b267'], [.55, '#ffd699'], [1, '#ffd699']],
+    fog: '#f4a261', hemiSky: 0xffb784, hemiGnd: 0x3d2c3e, sunCol: 0xff9e5e, sunInt: 1.28, cloudOp: .85, winEmissive: 0xffc864, winInt: 0.55
+  },
+  night: {
+    stops: [[0, '#020611'], [.3, '#071329'], [.47, '#10284b'], [.52, '#1a3a63'], [1, '#1a3a63']],
+    fog: '#0c1f3a', hemiSky: 0x3a6ea5, hemiGnd: 0x0b1522, sunCol: 0x99c2ff, sunInt: 0.68, cloudOp: .42, winEmissive: 0xffd178, winInt: 1.15
+  }
+};
+
+const skyMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, depthWrite: false });
+const sky = new THREE.Mesh(new THREE.SphereGeometry(14000, 28, 18), skyMat);
+sky.renderOrder = -2;
+sc.add(sky);
+
+const sunD = new THREE.Vector3(.55, .22, -.8).normalize();
+const sunS = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: sunT, fog: false, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+}));
+sunS.scale.setScalar(3400);
+sc.add(sunS);
+
+sc.fog = new THREE.Fog('#d7ecfa', 2800, 15500);
+const hemi = new THREE.HemisphereLight(0xd8ecff, 0x5b7a3f, 0.88);
+sc.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff4e0, 1.08);
+sun.position.copy(sunD).multiplyScalar(1500);
+sc.add(sun);
+
+function applySky(preset) {
+  skyPreset = preset;
+  const th = SKY_THEMES[preset] || SKY_THEMES.day;
+  if (!skyTexCache[preset]) skyTexCache[preset] = makeSkyTex(th.stops);
+  skyMat.map = skyTexCache[preset];
+  skyMat.needsUpdate = true;
+  sc.fog.color.set(th.fog);
+  hemi.color.setHex(th.hemiSky);
+  hemi.groundColor.setHex(th.hemiGnd);
+  sun.color.setHex(th.sunCol);
+  sun.intensity = th.sunInt;
+  cmat.opacity = th.cloudOp;
+  for (const bmMat of cityBuildingMaterials) {
+    bmMat.emissive.setHex(th.winEmissive);
+    bmMat.emissiveIntensity = th.winInt;
+  }
+  for (const lm of streetLampMaterials) {
+    lm.color.setHex(preset === 'day' ? 0xfff3b0 : 0xffbe4f);
+  }
+  if ($('#ff-sky')) $('#ff-sky').textContent = 'SKY: ' + preset.toUpperCase() + ' (T)';
+}
+applySky('day');
+
+// Procedural terrain height: broad valleys, rolling hills and mountain foothills.
+// Settlements and airfields are kept level so runways and streets remain usable.
+function jungleBiome(x, z) {
+  return Math.sin(x / 6900) + Math.cos(z / 6100) > 1.05;
+}
+function desertBiome(x, z) {
+  return Math.sin(x / 8200) - Math.cos(z / 7100) > 1.28;
+}
+function terrainHeight(x, z) {
+  if (nearSettlement(x, z, 1850)) return 0;
+  const broad = Math.sin(x / 4300 + Math.sin(z / 5200) * .65) * 72;
+  const rolling = Math.cos(z / 2450 + Math.sin(x / 3100)) * 48;
+  const ridges = Math.sin((x + z) / 1650) * Math.cos((x - z) / 2150) * 52;
+  const local = Math.sin(x / 790) * Math.cos(z / 930) * 18;
+  return Math.max(0, 58 + broad + rolling + ridges + local);
+}
+
+// ================== RICH PROCEDURAL GROUND ==================
+// One large world-map texture carries the geography (field belts, woods,
+// rivers, lakes, towns, highways, rock and snow). A fine tiling texture is
+// multiplied over it so the surface never reads as a repeated tile.
+
+function _hv(ix, iy, seed) {
+  let h = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(seed, 1442695041);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+function vn(x, y, seed = 0) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = _hv(xi, yi, seed), b = _hv(xi + 1, yi, seed), c = _hv(xi, yi + 1, seed), e = _hv(xi + 1, yi + 1, seed);
+  return a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + e * u * v;
+}
+function fbm(x, y, oct = 4, seed = 0) {
+  let sum = 0, amp = .5, f = 1, tot = 0;
+  for (let i = 0; i < oct; i++) { sum += vn(x * f, y * f, seed + i * 71) * amp; tot += amp; amp *= .5; f *= 2.03; }
+  return sum / tot;
+}
+const W2C = 36000, WORLDMAP = 2048;
+
+const worldCanvas = document.createElement('canvas');
+worldCanvas.width = worldCanvas.height = WORLDMAP;
+{
+  const S = WORLDMAP, x = worldCanvas.getContext('2d'), R = mulberry32(20260609);
+  const px = wx => (wx + W2C / 2) / W2C * S;
+  const py = wz => (wz + W2C / 2) / W2C * S;
+  const crops = ['#a6bb72', '#93aa5c', '#bdae6c', '#c9b87f', '#9c7d4c', '#88a05c', '#b8c483', '#7b9452', '#c6a969', '#76914c'];
+
+  // ---- base meadow with soft regional shifts
+  x.fillStyle = '#93ae62'; x.fillRect(0, 0, S, S);
+  for (let i = 0; i < 260; i++) {
+    const cx = R() * S, cy = R() * S, r = 70 + R() * 420, k = R();
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+    const col = k < .28 ? '116,144,74' : k < .54 ? '152,168,92' : k < .76 ? '104,136,74' : '176,162,104';
+    g.addColorStop(0, 'rgba(' + col + ',' + (.12 + R() * .2) + ')');
+    g.addColorStop(1, 'rgba(' + col + ',0)');
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 6.283); x.fill();
+  }
+
+  // ---- coherent farm belts: clusters of fields sharing an orientation
+  for (let belt = 0; belt < 210; belt++) {
+    const bx = R() * S, by = R() * S, br = 40 + R() * 210;
+    const base = R() * Math.PI, drift = (R() - .5) * .5;
+    const count = 16 + Math.floor(br * .5);
+    for (let i = 0; i < count; i++) {
+      const a = R() * 6.283, d = Math.sqrt(R()) * br;
+      const fx = bx + Math.cos(a) * d, fy = by + Math.sin(a) * d;
+      const fw = 7 + R() * 26, fh = 5 + R() * 18;
+      const ang = base + drift * (d / br) + (R() - .5) * .08;
+      if (nearSettlement((fx / S - .5) * W2C, (fy / S - .5) * W2C, 620)) continue;
+      x.save(); x.translate(fx, fy); x.rotate(ang);
+      x.fillStyle = crops[Math.floor(R() * crops.length)];
+      x.fillRect(-fw / 2, -fh / 2, fw, fh);
+      // crop rows / plough lines
+      if (R() < .55) {
+        x.strokeStyle = 'rgba(52,62,30,.16)'; x.lineWidth = .7;
+        for (let s = -fh / 2 + 1.6; s < fh / 2; s += 1.8) {
+          x.beginPath(); x.moveTo(-fw / 2 + .6, s); x.lineTo(fw / 2 - .6, s); x.stroke();
+        }
+      }
+      // hedgerow edge
+      x.strokeStyle = 'rgba(52,74,40,.22)'; x.lineWidth = 1.0;
+      x.strokeRect(-fw / 2, -fh / 2, fw, fh);
+      x.restore();
+    }
+  }
+
+  // ---- pasture patches and scrub
+  for (let i = 0; i < 260; i++) {
+    const cx = R() * S, cy = R() * S, rx = 12 + R() * 60, ry = rx * (.45 + R() * .8);
+    x.save(); x.translate(cx, cy); x.rotate(R() * 3.14);
+    x.fillStyle = 'rgba(' + (104 + R() * 40 | 0) + ',' + (136 + R() * 32 | 0) + ',' + (70 + R() * 26 | 0) + ',' + (.28 + R() * .30) + ')';
+    x.beginPath(); x.ellipse(0, 0, rx, ry, 0, 0, 6.283); x.fill();
+    x.restore();
+  }
+
+  // ---- woodland: dark base patch plus canopy speckle
+  for (let i = 0; i < 700; i++) {
+    const cx = R() * S, cy = R() * S, r = 3 + R() * 17;
+    if (nearSettlement((cx / S - .5) * W2C, (cy / S - .5) * W2C, 700)) continue;
+    x.fillStyle = 'rgba(40,66,36,.5)';
+    x.beginPath(); x.arc(cx, cy, r, 0, 6.283); x.fill();
+    const n = 8 + Math.floor(r * 2.4);
+    for (let k = 0; k < n; k++) {
+      const a = R() * 6.283, d = Math.sqrt(R()) * r * 1.05;
+      x.fillStyle = 'rgba(' + (38 + R() * 30 | 0) + ',' + (72 + R() * 34 | 0) + ',' + (38 + R() * 20 | 0) + ',' + (.5 + R() * .4) + ')';
+      x.beginPath(); x.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 1 + R() * r * .22, 0, 6.283); x.fill();
+    }
+  }
+
+  // ---- rock and snow from the coarse height field
+  {
+    const G = 384, hc = document.createElement('canvas'); hc.width = hc.height = G;
+    const hx = hc.getContext('2d'), img = hx.createImageData(G, G);
+    for (let j = 0; j < G; j++) {
+      for (let i = 0; i < G; i++) {
+        const wx = (i / G - .5) * W2C, wz = (j / G - .5) * W2C;
+        const h = terrainHeight(wx, wz);
+        const n = fbm(wx / 2600, wz / 2600, 3, 5);
+        let c = null;
+        if (h > 218 + n * 20) c = [236, 240, 246, 190];
+        else if (h > 158 + n * 24) c = [124, 120, 110, 120];
+        else if (desertBiome(wx, wz)) c = [198, 172, 116, 95];
+        else if (h > 112 + n * 28) c = [150, 158, 108, 55];
+        if (c) {
+          const o = (j * G + i) * 4;
+          img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = c[3];
+        }
+      }
+    }
+    hx.putImageData(img, 0, 0);
+    x.imageSmoothingEnabled = true;
+    x.globalAlpha = .8;
+    x.drawImage(hc, 0, 0, S, S);
+    x.globalAlpha = 1;
+  }
+
+  // ---- rivers (meandering, varied directions) and lakes
+  const river = (pts, wid) => {
+    x.lineJoin = x.lineCap = 'round';
+    const stroke = (w, c) => {
+      x.strokeStyle = c; x.lineWidth = w; x.beginPath();
+      x.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+        x.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+      }
+      x.stroke();
+    };
+    stroke(wid * 2.8, 'rgba(126,128,96,.42)');
+    stroke(wid * 1.7, 'rgba(46,98,106,.85)');
+    stroke(wid, '#2f7f96');
+    stroke(wid * .4, '#63b8c8');
+  };
+  const riverSpecs = [
+    [[0, .18], [.12, .30], [.28, .22], [.44, .38], [.60, .30], [.78, .44], [1, .36]],
+    [[0, .74], [.14, .66], [.26, .78], [.42, .70], [.55, .84], [.72, .72], [1, .86]],
+    [[.34, 0], [.42, .16], [.30, .32], [.38, .52], [.26, .72], [.34, 1]]
+  ];
+  for (const spec of riverSpecs) {
+    const pts = spec.map(([u, v]) => [u * S, v * S]);
+    river(pts, 3 + R() * 1.6);
+  }
+  for (let i = 0; i < 22; i++) {
+    const cx = R() * S, cy = R() * S, rx = 8 + R() * 32, ry = rx * (.5 + R() * .6), a = R() * 3;
+    if (nearSettlement((cx / S - .5) * W2C, (cy / S - .5) * W2C, 900)) continue;
+    const g = x.createRadialGradient(cx, cy, 1, cx, cy, rx);
+    g.addColorStop(0, '#3f92a8'); g.addColorStop(.82, '#2f7c93'); g.addColorStop(1, 'rgba(96,124,98,.5)');
+    x.save(); x.translate(cx, cy); x.rotate(a); x.fillStyle = g;
+    x.beginPath(); x.ellipse(0, 0, rx, ry, 0, 0, 6.283); x.fill(); x.restore();
+  }
+
+  // ---- highway network linking the settlements
+  const used = new Set();
+  const link = (a, b, w) => {
+    const key = [a.x, a.z, b.x, b.z].join();
+    if (used.has(key)) return; used.add(key);
+    const ax = px(a.x), ay = py(a.z), bx2 = px(b.x), by2 = py(b.z);
+    const mx = (ax + bx2) / 2 + (R() - .5) * 70, my = (ay + by2) / 2 + (R() - .5) * 70;
+    const path = () => { x.beginPath(); x.moveTo(ax, ay); x.quadraticCurveTo(mx, my, bx2, by2); };
+    x.lineCap = 'round';
+    path(); x.strokeStyle = 'rgba(204,198,172,.5)'; x.lineWidth = w * 3.4; x.stroke();
+    path(); x.strokeStyle = '#6a6860'; x.lineWidth = w; x.stroke();
+    path(); x.strokeStyle = 'rgba(246,240,210,.45)'; x.lineWidth = .8; x.stroke();
+  };
+  for (const c of CITIES) {
+    let best = null, bd = 1e9;
+    for (const o of CITIES) {
+      if (o === c) continue;
+      const d = Math.hypot(o.x - c.x, o.z - c.z);
+      if (d < bd) { bd = d; best = o; }
+    }
+    if (best && bd < 13000) link(c, best, 2.2);
+  }
+  for (let i = 0; i < CITIES.length - 1; i++) {
+    if (i % 2 === 0) link(CITIES[i], CITIES[(i + 2) % CITIES.length], 3.4);
+  }
+  for (const af of AIRFIELDS) {
+    const city = CITIES.find(c => c.n === af.city) || CITIES[0];
+    link({ x: af.x, z: af.z }, city, 1.6);
+  }
+
+  // ---- hamlets strung along the roads
+  for (const c of CITIES) {
+    for (let k = 0; k < 4; k++) {
+      const a = R() * 6.283, d = 1500 + R() * 3600;
+      const hx2 = c.x + Math.cos(a) * d, hz2 = c.z + Math.sin(a) * d;
+      if (Math.abs(hx2) > 17000 || Math.abs(hz2) > 17000) continue;
+      for (let b = 0; b < 9; b++) {
+        const cxp = px(hx2 + (R() - .5) * 420), cyp = py(hz2 + (R() - .5) * 420);
+        x.fillStyle = 'rgba(' + (150 + R() * 40 | 0) + ',' + (132 + R() * 30 | 0) + ',' + (110 + R() * 26 | 0) + ',.85)';
+        x.fillRect(cxp - 1, cyp - 1, 2.2, 2.2);
+      }
+    }
+  }
+
+  // ---- urban footprints and airfields read as man-made from the air
+  for (const c of CITIES) {
+    const N = c.blocks || 6;
+    const cityW = N * (N >= 7 ? 312 : 276) + 220;
+    const half = cityW / 2 / W2C * S;
+    const cx = px(c.x), cy = py(c.z);
+    // soft built-up halo so the city edge reads as sprawl rather than a disc
+    x.save();
+    x.shadowColor = 'rgba(122,124,116,.85)';
+    x.shadowBlur = 26;
+    x.fillStyle = 'rgba(126,128,120,.72)';
+    x.fillRect(cx - half, cy - half, half * 2, half * 2);
+    x.restore();
+    // faint suburban street lattice
+    x.strokeStyle = 'rgba(104,106,100,.32)'; x.lineWidth = .8;
+    for (let i = -half * 1.1; i <= half * 1.1; i += 5) {
+      x.beginPath(); x.moveTo(cx + i, cy - half * 1.05); x.lineTo(cx + i, cy + half * 1.05); x.stroke();
+      x.beginPath(); x.moveTo(cx - half * 1.05, cy + i); x.lineTo(cx + half * 1.05, cy + i); x.stroke();
+    }
+  }
+  for (const af of AIRFIELDS) {
+    x.save();
+    x.translate(px(af.x), py(af.z));
+    x.rotate(af.ang);
+    const wpx = af.len / W2C * S, hpx = Math.max(6, 520 / W2C * S);
+    x.fillStyle = 'rgba(122,124,120,.9)';
+    x.fillRect(-wpx / 2 - 2, -hpx / 2, wpx + 4, hpx);
+    x.fillStyle = 'rgba(70,72,74,.95)';
+    x.fillRect(-wpx / 2, -1.6, wpx, 3.2);
+    x.restore();
+  }
+
+  // ---- fine grain so the map never looks like flat vector art
+  {
+    const g2 = document.createElement('canvas'); g2.width = g2.height = 256;
+    const gx = g2.getContext('2d'), id = gx.createImageData(256, 256);
+    for (let i = 0; i < 256 * 256; i++) {
+      const v = 116 + (_hv(i % 256, i >> 8, 7) * 70 | 0);
+      id.data[i * 4] = v; id.data[i * 4 + 1] = v + 8; id.data[i * 4 + 2] = v - 10; id.data[i * 4 + 3] = 34;
+    }
+    gx.putImageData(id, 0, 0);
+    x.globalAlpha = .45;
+    x.globalCompositeOperation = 'overlay';
+    x.drawImage(g2, 0, 0, S, S);
+    x.globalCompositeOperation = 'source-over';
+    x.globalAlpha = 1;
+  }
+}
+
+const worldMapTex = new THREE.CanvasTexture(worldCanvas);
+worldMapTex.anisotropy = rd.capabilities.getMaxAnisotropy();
+worldMapTex.wrapS = worldMapTex.wrapT = THREE.ClampToEdgeWrapping;
+
+// ---- fine tiled detail, multiplied over the world map
+const dcan = document.createElement('canvas');
+dcan.width = dcan.height = 1024;
+const dtex = new THREE.CanvasTexture(dcan);
+{
+  const S = 1024, x = dcan.getContext('2d'), R = mulberry32(77123);
+  const id = x.createImageData(S, S);
+  for (let j = 0; j < S; j++) {
+    for (let i = 0; i < S; i++) {
+      const n = fbm(i / 60, j / 60, 4, 11) * .5 + fbm(i / 13, j / 13, 3, 23) * .5;
+      const v = 204 + n * 51;
+      const o = (j * S + i) * 4;
+      id.data[o] = v; id.data[o + 1] = v + 3; id.data[o + 2] = v - 10; id.data[o + 3] = 255;
+    }
+  }
+  x.putImageData(id, 0, 0);
+  // field parcels with crop rows: gives close-up ground real structure
+  for (let i = 0; i < 70; i++) {
+    const cx = R() * S, cy = R() * S, w = 40 + R() * 190, h = 30 + R() * 140, a = R() * 3.14;
+    x.save(); x.translate(cx, cy); x.rotate(a);
+    const tone = 196 + Math.floor(R() * 56);
+    x.fillStyle = 'rgba(' + tone + ',' + (tone + 4) + ',' + (tone - 16) + ',.55)';
+    x.fillRect(-w / 2, -h / 2, w, h);
+    x.strokeStyle = 'rgba(96,110,72,.16)'; x.lineWidth = 1.4;
+    for (let s = -h / 2 + 4; s < h / 2; s += 7) {
+      x.beginPath(); x.moveTo(-w / 2 + 2, s); x.lineTo(w / 2 - 2, s); x.stroke();
+    }
+    x.strokeStyle = 'rgba(78,94,58,.26)'; x.lineWidth = 2.0;
+    x.strokeRect(-w / 2, -h / 2, w, h);
+    x.restore();
+  }
+  for (let i = 0; i < 18000; i++) {
+    x.fillStyle = 'rgba(' + (R() < .5 ? '255,255,255' : '40,50,30') + ',' + (R() * .10) + ')';
+    x.fillRect(R() * S, R() * S, 1 + R() * 2, 1 + R() * 2);
+  }
+}
+dtex.wrapS = dtex.wrapT = THREE.RepeatWrapping;
+dtex.repeat.set(19, 19);
+dtex.anisotropy = rd.capabilities.getMaxAnisotropy();
+
+// ---- terrain mesh: finer sampling for smoother silhouettes and colour blend
+const terrainGeo = new THREE.PlaneGeometry(36000, 36000, 220, 220);
+const terrainPos = terrainGeo.attributes.position;
+const terrainCols = [];
+const cTmp = new THREE.Color();
+for (let i = 0; i < terrainPos.count; i++) {
+  const wx = terrainPos.getX(i), wz = -terrainPos.getY(i);
+  const h = terrainHeight(wx, wz);
+  terrainPos.setZ(i, h);
+  const n1 = fbm(wx / 5200, wz / 5200, 3, 3);
+  const n2 = fbm(wx / 900, wz / 900, 3, 9);
+  let r, g, b;
+  if (desertBiome(wx, wz)) { r = .96 + n1 * .06; g = .88 + n1 * .06; b = .70 + n2 * .05; }
+  else if (jungleBiome(wx, wz)) { r = .74 + n2 * .08; g = .88 + n1 * .07; b = .70 + n2 * .05; }
+  else { r = .84 + n1 * .12; g = .90 + n1 * .08; b = .74 + n2 * .08; }
+  const rock = THREE.MathUtils.clamp((h - 140) / 70, 0, 1);
+  r = r * (1 - rock) + .78 * rock;
+  g = g * (1 - rock) + .76 * rock;
+  b = b * (1 - rock) + .72 * rock;
+  const snow = THREE.MathUtils.clamp((h - 198) / 32, 0, 1);
+  r = r * (1 - snow) + 1.06 * snow;
+  g = g * (1 - snow) + 1.07 * snow;
+  b = b * (1 - snow) + 1.10 * snow;
+  cTmp.setRGB(Math.min(1, r), Math.min(1, g), Math.min(1, b));
+  terrainCols.push(cTmp.r, cTmp.g, cTmp.b);
+}
+terrainGeo.setAttribute('color', new THREE.Float32BufferAttribute(terrainCols, 3));
+terrainGeo.computeVertexNormals();
+const gr = new THREE.Mesh(
+  terrainGeo,
+  new THREE.MeshPhongMaterial({
+    map: worldMapTex, bumpMap: dtex, bumpScale: .8,
+    shininess: 6, specular: 0x1b2a1e, vertexColors: true
+  })
+);
+gr.rotation.x = -Math.PI / 2;
+gr.position.set(0, 0, 0);
+gr.receiveShadow = true;
+sc.add(gr);
+
+// Multiplied detail layer: keeps close-up ground from looking like one tile.
+const grDetail = new THREE.Mesh(
+  terrainGeo,
+  new THREE.MeshBasicMaterial({
+    map: dtex, transparent: true, opacity: .55, depthWrite: false,
+    blending: THREE.MultiplyBlending, fog: true
+  })
+);
+grDetail.rotation.x = -Math.PI / 2;
+grDetail.position.y = 1.2;
+grDetail.renderOrder = 1;
+sc.add(grDetail);
+
+
+// 3D Terrain Landmarks (Multi-band Mountains, Wind Turbines, Woodland Trees)
+const mtnMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+const towerMat = new THREE.MeshPhongMaterial({ color: 0xe2eaf2, shininess: 65 });
+const redBeaconMat = new THREE.MeshBasicMaterial({ color: 0xff2a4b });
+const pineMat = new THREE.MeshLambertMaterial({ color: 0x2b5e2a });
+const trunkMat = new THREE.MeshLambertMaterial({ color: 0x5c4028 });
+
+const pMtns = [], pTurbines = [], pTrees = [];
+
+function mergeGeos(list) {
+  let total = 0;
+  for (const g of list) total += g.attributes.position.count;
+  const pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), col = new Float32Array(total * 3);
+  let o = 0;
+  for (const g of list) {
+    const p = g.attributes.position, n = g.attributes.normal, c = g.attributes.color;
+    pos.set(p.array, o * 3); nor.set(n.array, o * 3); col.set(c.array, o * 3);
+    o += p.count;
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  return out;
+}
+
+// A single eroded peak with grass, rock and snow bands
+function peakGeo(rad, hgt, seed) {
+  const g = new THREE.ConeGeometry(rad, hgt, 16, 6, false).toNonIndexed();
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i);
+    const a = Math.atan2(vz, vx);
+    const t = (vy + hgt / 2) / hgt;
+    const n = fbm(Math.cos(a) * 2.4 + seed * .7, Math.sin(a) * 2.4 + seed * .7, 3, seed) - .5;
+    const k = 1 + n * .5 * (1 - t * .55);
+    p.setX(i, vx * k); p.setZ(i, vz * k);
+    p.setY(i, vy + Math.sin(a * 3 + seed) * hgt * .06 * t + n * hgt * .05 * (1 - t));
+  }
+  p.needsUpdate = true;
+  g.computeVertexNormals();
+  const cols = new Float32Array(p.count * 3);
+  const grass = new THREE.Color(0x465c35), rock = new THREE.Color(0x6d6b62), snow = new THREE.Color(0xeef4fb);
+  const c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const t = (p.getY(i) + hgt / 2) / hgt;
+    const wob = (fbm(p.getX(i) * 3 + seed, p.getZ(i) * 3 - seed, 2, seed + 3) - .5) * .12;
+    const sBand = .70 + wob, rBand = .42 + wob;
+    if (t > sBand) c.copy(rock).lerp(snow, Math.min(1, (t - sBand) / .18));
+    else if (t > rBand) c.copy(grass).lerp(rock, Math.min(1, (t - rBand) / .16));
+    else c.copy(grass).multiplyScalar(.82 + t * .5);
+    cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b;
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+  g.translate(0, hgt / 2, 0);
+  return g;
+}
+
+function massifGeo(seed) {
+  const R = mulberry32(seed * 7717);
+  const list = [peakGeo(.62, 1, seed)];
+  const n = 5 + Math.floor(R() * 3);
+  for (let i = 0; i < n; i++) {
+    const a = R() * 6.283, d = .22 + R() * .62;
+    const rad = .20 + R() * .30, hg = .38 + R() * .56;
+    const g = peakGeo(rad, hg, seed + i * 13 + 1);
+    g.translate(Math.cos(a) * d, 0, Math.sin(a) * d);
+    list.push(g);
+  }
+  return mergeGeos(list);
+}
+
+const mtnGeos = [massifGeo(3), massifGeo(11), massifGeo(29)];
+let mtnPick = 0;
+
+const poleGeo = new THREE.CylinderGeometry(3, 5, 160, 6);
+const bladeGeo = new THREE.BoxGeometry(4, 65, 1.5);
+const pineCrownGeo = new THREE.ConeGeometry(16, 48, 7);
+pineCrownGeo.translate(0, 32, 0);
+const pineTrunkGeo = new THREE.CylinderGeometry(3, 4.5, 14, 5);
+pineTrunkGeo.translate(0, 7, 0);
+
+function buildMountain() {
+  const m = new THREE.Mesh(mtnGeos[mtnPick++ % mtnGeos.length], mtnMat);
+  m.rotation.y = Math.random() * 6.283;
+  m.position.y = 0.5;
+  return m;
+}
+
+function buildTurbine() {
+  const grp = new THREE.Group();
+  const pole = new THREE.Mesh(poleGeo, towerMat);
+  pole.position.y = 80;
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(5, 6, 6), redBeaconMat);
+  beacon.position.y = 164;
+  const rotor = new THREE.Group();
+  rotor.position.set(0, 155, 6);
+  for (let k = 0; k < 3; k++) {
+    const b = new THREE.Mesh(bladeGeo, towerMat);
+    b.position.y = 30;
+    const piv = new THREE.Group();
+    piv.rotation.z = k * (Math.PI * 2 / 3);
+    piv.add(b);
+    rotor.add(piv);
+  }
+  grp.add(pole, beacon, rotor);
+  grp.userData.rotor = rotor;
+  return grp;
+}
+
+function buildTree() {
+  const grp = new THREE.Group();
+  grp.add(new THREE.Mesh(pineTrunkGeo, trunkMat), new THREE.Mesh(pineCrownGeo, pineMat));
+  return grp;
+}
+function buildJungleTree() {
+  const grp = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(5, 8, 62, 7), trunkMat);
+  trunk.position.y = 31;
+  grp.add(trunk);
+  const leafMat = new THREE.MeshLambertMaterial({ color: 0x174d2b });
+  const leafMat2 = new THREE.MeshLambertMaterial({ color: 0x28743a });
+  for (let i = 0; i < 5; i++) {
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(27 + (i % 2) * 8, 8, 7), i % 2 ? leafMat : leafMat2);
+    const a = i / 5 * Math.PI * 2;
+    crown.position.set(Math.cos(a) * 18, 58 + (i % 3) * 13, Math.sin(a) * 18);
+    crown.scale.set(1.1, .8, 1.0);
+    grp.add(crown);
+  }
+  return grp;
+}
+
+// ==========================================
+// SLEEK 3D FIGHTER JET MODELS PER AIRCRAFT
+// ==========================================
+const ph = (c, s = 85) => new THREE.MeshPhongMaterial({ color: c, shininess: s, specular: 0x99aabb });
+const sx = (p, d) => {
+  const s = new THREE.Shape();
+  p.forEach((q, i) => i ? s.lineTo(q[0], q[1]) : s.moveTo(q[0], q[1]));
+  return new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false });
+};
+
+const fG = new THREE.LatheGeometry(
+  [[.3, -38], [2.8, -32], [5.2, -14], [6.2, 0], [5.5, 16], [3.6, 28], [1.2, 36], [0, 41]].map(q => new THREE.Vector2(q[0], q[1])), 20
+).rotateZ(-Math.PI / 2);
+
+const wFalcon = sx([[14, 0], [-6, 40], [-16, 40], [-20, 10], [-24, 0], [-20, -10], [-16, -40], [-6, -40]], 1.8).rotateX(-Math.PI / 2).translate(0, -.9, 0);
+const wStunt = sx([[6, 0], [16, 38], [6, 40], [-12, 10], [-16, 0], [-12, -10], [6, -40], [16, -38]], 1.8).rotateX(-Math.PI / 2).translate(0, -.9, 0);
+const canardG = sx([[24, 0], [16, 14], [11, 14], [14, 0], [11, -14], [16, -14]], 1.1).rotateX(-Math.PI / 2);
+const wJet = sx([[20, 0], [-24, 38], [-32, 38], [-32, 0], [-32, -38], [-24, -38]], 1.8).rotateX(-Math.PI / 2).translate(0, -.9, 0);
+
+const tG = sx([[-26, 0], [-35, 16], [-40, 16], [-38, 0], [-40, -16], [-35, -16]], 1.2).rotateX(-Math.PI / 2).translate(0, -.6, 0);
+const finG = sx([[-16, 4], [-32, 27], [-39, 27], [-36, 4]], 1.5).translate(0, 0, -.75);
+const flGeo = new THREE.ConeGeometry(2.8, 16, 10).rotateZ(Math.PI / 2);
+const shockGeo = new THREE.RingGeometry(18, 28, 28);
+
+function mkp(col, type = 'falcon') {
+  const root = new THREE.Object3D();
+  const m = new THREE.Group();
+  const mat = ph(col, 115);
+  const metal = ph('#aebdca', 105);
+  const darkMetal = ph('#303b49', 75);
+  const canopyMat = new THREE.MeshPhongMaterial({ color: '#163c60', shininess: 190, specular: 0xd8f4ff, transparent: true, opacity: .94 });
+  const intakeMat = ph('#111923', 35);
+  const A = (geo, material, x, y, z, parent = m) => {
+    const q = new THREE.Mesh(geo, material);
+    q.position.set(x, y, z); parent.add(q); return q;
+  };
+  const cylX = (radiusTop, radiusBottom, length, material, x, y, z) => {
+    const geo = new THREE.CylinderGeometry(radiusTop, radiusBottom, length, 16);
+    geo.rotateZ(-Math.PI / 2);
+    return A(geo, material, x, y, z);
+  };
+  const box = (w, h, d, material, x, y, z, rz = 0) => {
+    const q = A(new THREE.BoxGeometry(w, h, d), material, x, y, z); q.rotation.y = rz; return q;
+  };
+
+  A(fG, mat, 0, 0, 0);
+  A(new THREE.ConeGeometry(3.7, 17, 16).rotateZ(-Math.PI / 2), metal, 39, 0, 0);
+  A(new THREE.SphereGeometry(1, 18, 12).scale(12.2, 4.5, 4.1), darkMetal, 10, 4.0, 0);
+  A(new THREE.SphereGeometry(1, 20, 14).scale(10.8, 4.2, 3.65), canopyMat, 11, 5.0, 0);
+  box(1.1, 1.1, 7.5, metal, 3.2, 7.5, 0, -.08);
+  A(new THREE.BoxGeometry(16, .55, .65), darkMetal, 10, 8.35, 0);
+
+  const wingGeo = type === 'stunt' ? wStunt : (type === 'jet' ? wJet : wFalcon);
+  A(wingGeo, metal, 2, -1, 0);
+  const wingStripe = ph('#657789', 65);
+  if (type === 'falcon') {
+    for (const side of [-1, 1]) {
+      box(22, .38, 1.0, wingStripe, -8, -.02, side * 25, side * .18);
+      box(10, .5, 3.0, mat, -13, .2, side * 9, side * .12);
+      const fin = A(finG, mat, -2, 2, side * 7); fin.rotation.x = side * .36;
+      cylX(3.0, 3.8, 24, darkMetal, -27, -1, side * 7.2);
+      cylX(2.8, 3.0, 3, metal, -39, -1, side * 7.2);
+      cylX(2.1, 2.1, 1.5, intakeMat, -41, -1, side * 7.2);
+      box(12, .55, 1.1, wingStripe, -10, -.1, side * 25, side * .18);
+    }
+    A(tG, metal, 0, 0, 0);
+  } else if (type === 'stunt') {
+    A(canardG, mat, 0, .3, 0);
+    A(finG, mat, -1, 1.5, 0);
+    for (const side of [-1, 1]) {
+      box(13, .45, 1.1, wingStripe, 8, -.1, side * 27, -side * .24);
+      box(8, .5, 2.0, mat, 22, -.1, side * 10, -side * .2);
+      box(2, 5, 1.2, mat, -10, -.1, side * 37, side * .08);
+    }
+    cylX(3.0, 3.5, 18, darkMetal, -28, -.5, 0);
+    cylX(2.7, 2.9, 3, metal, -38, -.5, 0);
+    box(15, 1.2, 1.4, darkMetal, -12, -2.5, 0);
+  } else {
+    for (const side of [-1, 1]) {
+      const fin = A(finG, mat, -7, 1.5, side * 5.2); fin.rotation.x = side * .22;
+      box(26, .42, 1.0, wingStripe, -12, -.02, side * 25, side * .06);
+      cylX(2.7, 3.2, 21, darkMetal, -29, -.2, side * 4.5);
+      cylX(2.5, 2.7, 3, metal, -40, -.2, side * 4.5);
+      cylX(1.9, 1.9, 1.2, intakeMat, -42, -.2, side * 4.5);
+    }
+    box(15, 2.0, 8, darkMetal, -8, -3.2, 0);
+    box(24, 1.5, 2.4, metal, -9, 3.8, 0);
+  }
+
+  const redLight = new THREE.MeshBasicMaterial({ color: 0xff3030 });
+  const greenLight = new THREE.MeshBasicMaterial({ color: 0x30ff60 });
+  A(new THREE.SphereGeometry(1.7, 8, 6), redLight, -13, -.3, -(type === 'jet' ? 37 : 39));
+  A(new THREE.SphereGeometry(1.7, 8, 6), greenLight, -13, -.3, (type === 'jet' ? 37 : 39));
+  if (type !== 'stunt') {
+    for (const side of [-1, 1]) {
+      box(2, 2, 1.5, darkMetal, -8, -2.0, side * 17);
+      box(13, 1.0, 2.0, metal, -9, -3.0, side * 17);
+    }
+  }
+
+  const flameMat = new THREE.MeshBasicMaterial({ color: 0xffa640, transparent: true, opacity: .9 });
+  const flame = A(flGeo, flameMat, -48, 0, 0);
+  const shockMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+  const shock = A(shockGeo, shockMat, -6, 0, 0);
+  shock.rotation.y = Math.PI / 2;
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(30, 18), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .3 }));
+  sh.rotation.x = -Math.PI / 2;
+  sh.position.y = 2;
+  sh.scale.set(1.4, 1, 1);
+  m.position.y = 0;
+  root.add(m, sh);
+  root.userData = { m, mat, flame, flameMat, shock, shockMat, sh, type };
+  return root;
+}
+
+function mkRadar() {
+  const grp = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.BoxGeometry(55, 45, 55), ph('#4a5568', 40));
+  base.position.y = 22.5;
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(8, 16, 120, 8), ph('#cbd5e1', 70));
+  mast.position.y = 100;
+  const dish = new THREE.Mesh(new THREE.SphereGeometry(34, 14, 10, 0, Math.PI), ph('#ffd166', 90));
+  dish.position.set(0, 168, 0);
+  const glow = new THREE.Mesh(new THREE.SphereGeometry(14, 10, 10), new THREE.MeshBasicMaterial({ color: 0xff3b30 }));
+  glow.position.set(0, 175, 0);
+  grp.add(base, mast, dish, glow);
+  grp.userData = { dish };
+  return grp;
+}
+
+function mkBalloon(col) {
+  const grp = new THREE.Group();
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(62, 18, 14), ph(col, 80));
+  sphere.scale.set(1, 1.18, 1);
+  const basket = new THREE.Mesh(new THREE.BoxGeometry(22, 18, 22), ph('#8d6e63', 20));
+  basket.position.y = -88;
+  grp.add(sphere, basket);
+  return grp;
+}
+
+// ==========================================
+// BUILD ALL 14 CITIES & TOWNS + 10 AIRFIELDS
+// ==========================================
+// ==========================================
+// CITIES: street grid, perimeter blocks, towers, pitched roofs, landmarks
+// ==========================================
+const civSets = [];
+const trafficSets = [];
+const civM = new THREE.Matrix4();
+
+const CITY_STYLE = {
+  'Metropolis': { office: .42, glass: .34, house: .24, tower: 1.0, pitch: .05, landmark: 'tower' },
+  'Skyscraper Hub': { office: .40, glass: .46, house: .14, tower: 1.15, pitch: .03, landmark: 'spire' },
+  'Harbor City': { office: .30, glass: .18, house: .52, tower: .70, pitch: .18, landmark: 'harbor' },
+  'Industrial City': { office: .26, glass: .10, house: .64, tower: .55, pitch: .25, landmark: 'industry' },
+  'Market Town': { office: .16, glass: .04, house: .80, tower: .30, pitch: .82, landmark: 'church' },
+  'Valley Town': { office: .14, glass: .03, house: .83, tower: .28, pitch: .86, landmark: 'watertower' },
+  'Alpine Town': { office: .14, glass: .03, house: .83, tower: .30, pitch: .90, landmark: 'church' },
+  'Resort Town': { office: .22, glass: .12, house: .66, tower: .55, pitch: .55, landmark: 'resort' },
+  'Coastal Town': { office: .18, glass: .05, house: .77, tower: .35, pitch: .78, landmark: 'lighthouse' },
+  'Mining Town': { office: .14, glass: .03, house: .83, tower: .26, pitch: .72, landmark: 'mine' },
+  'Outpost Town': { office: .16, glass: .04, house: .80, tower: .30, pitch: .74, landmark: 'watertower' },
+  'Highland Town': { office: .16, glass: .04, house: .80, tower: .32, pitch: .80, landmark: 'church' }
+};
+
+const gableShape = new THREE.Shape();
+gableShape.moveTo(-.5, 0); gableShape.lineTo(.5, 0); gableShape.lineTo(0, 1); gableShape.lineTo(-.5, 0);
+const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: 1, bevelEnabled: false });
+gableGeo.translate(0, 0, -.5);
+
+const roofMatInst = new THREE.MeshLambertMaterial({ color: 0xffffff });
+const detailMatInst = new THREE.MeshLambertMaterial({ color: 0xffffff });
+const roofPropMat = new THREE.MeshLambertMaterial({ color: 0x6a7078 });
+
+// -- street surface baked into one texture per grid size
+const streetTexCache = {};
+function streetTexture(N, BS, ST, PITCH, seed) {
+  const key = N + '_' + BS + '_' + ST;
+  if (streetTexCache[key]) return streetTexCache[key];
+  const S = 1024, cityW = N * PITCH + 200;
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const x = c.getContext('2d'), R = mulberry32(seed);
+  const u = v => (v + cityW / 2) / cityW * S;
+
+  x.fillStyle = '#2c3037'; x.fillRect(0, 0, S, S);
+  for (let i = 0; i < 26000; i++) {
+    x.fillStyle = 'rgba(' + (R() < .5 ? '255,255,255' : '0,0,0') + ',' + (R() * .05) + ')';
+    x.fillRect(R() * S, R() * S, 1 + R() * 2, 1 + R() * 2);
+  }
+  // asphalt patches & repairs
+  for (let i = 0; i < 90; i++) {
+    x.fillStyle = 'rgba(' + (R() < .5 ? '70,74,80' : '18,20,24') + ',' + (.06 + R() * .1) + ')';
+    x.fillRect(R() * S, R() * S, 10 + R() * 60, 8 + R() * 40);
+  }
+
+  const streetsPx = ST / cityW * S;
+  const pitchPx = PITCH / cityW * S;
+  const halfBlock = BS / cityW * S;
+  const centre = S / 2;
+
+  // sidewalk aprons around every block
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const bx = centre + (i - (N - 1) / 2) * pitchPx;
+    const bz = centre + (j - (N - 1) / 2) * pitchPx;
+    x.fillStyle = '#8f949a';
+    x.fillRect(bx - halfBlock / 2 - streetsPx * .22, bz - halfBlock / 2 - streetsPx * .22,
+      halfBlock + streetsPx * .44, halfBlock + streetsPx * .44);
+    x.fillStyle = 'rgba(255,255,255,.10)';
+    x.fillRect(bx - halfBlock / 2 - streetsPx * .22, bz - halfBlock / 2 - streetsPx * .22,
+      halfBlock + streetsPx * .44, 2);
+  }
+
+  // perimeter boulevard
+  {
+    const ringR = (N * PITCH / 2 + 58) / cityW * S, rw = 40 / cityW * S;
+    x.strokeStyle = '#33373d'; x.lineWidth = rw;
+    x.strokeRect(centre - ringR, centre - ringR, ringR * 2, ringR * 2);
+    x.strokeStyle = 'rgba(240,208,106,.6)'; x.lineWidth = 1.6; x.setLineDash([10, 12]);
+    x.strokeRect(centre - ringR, centre - ringR, ringR * 2, ringR * 2);
+    x.setLineDash([]);
+    x.strokeStyle = 'rgba(232,236,240,.28)'; x.lineWidth = 1.1;
+    x.strokeRect(centre - ringR + rw / 2, centre - ringR + rw / 2, (ringR - rw / 2) * 2, (ringR - rw / 2) * 2);
+  }
+
+  // avenue markings every other street + crosswalks
+  for (let k = 0; k < N - 1; k++) {
+    const pos = centre + (k + .5 - (N - 1) / 2) * pitchPx;
+    const avenue = k % 2 === 0;
+    const wpx = streetsPx;
+    x.fillStyle = avenue ? '#f0d06a' : 'rgba(238,240,244,.55)';
+    // dashed centre lines (skip through intersections)
+    for (let t = 0; t < S; t += avenue ? 26 : 34) {
+      x.fillRect(pos - 1.4, t, 2.8, avenue ? 16 : 12);
+      x.fillRect(t, pos - 1.4, avenue ? 16 : 12, 2.8);
+    }
+    // lane edge lines
+    x.fillStyle = 'rgba(240,242,246,.30)';
+    x.fillRect(pos - wpx * .42, 0, 1.6, S);
+    x.fillRect(pos + wpx * .42 - 1.6, 0, 1.6, S);
+    x.fillRect(0, pos - wpx * .42, S, 1.6);
+    x.fillRect(0, pos + wpx * .42 - 1.6, S, 1.6);
+
+    // crosswalks on both sides of each intersection
+    for (let m = 0; m < N - 1; m++) {
+      const pos2 = centre + (m + .5 - (N - 1) / 2) * pitchPx;
+      for (const o of [-1, 1]) {
+        x.fillStyle = 'rgba(240,242,246,.62)';
+        const cx = pos + o * wpx * .52;
+        for (let b = 0; b < 6; b++) x.fillRect(cx - wpx * .17 + b * (wpx * .34 / 5), pos2 - wpx * .40, wpx * .34 / 9, wpx * .80);
+        const cz = pos2 + o * wpx * .52;
+        for (let b = 0; b < 6; b++) x.fillRect(pos - wpx * .40, cz - wpx * .17 + b * (wpx * .34 / 5), wpx * .80, wpx * .34 / 9);
+      }
+    }
+  }
+  // manholes
+  for (let i = 0; i < 220; i++) {
+    x.fillStyle = 'rgba(20,22,26,.55)';
+    x.beginPath(); x.arc(R() * S, R() * S, 2.2 + R() * 1.6, 0, 6.283); x.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = rd.capabilities.getMaxAnisotropy();
+  streetTexCache[key] = t;
+  return t;
+}
+
+function buildCity(city) {
+  const grp = new THREE.Group();
+  grp.position.set(city.x, 0, city.z);
+  sc.add(grp);
+
+  const R = mulberry32(city.seed);
+  const N = city.blocks || 7;
+  const BS = N >= 7 ? 232 : 208;
+  const ST = N >= 7 ? 80 : 68;
+  const PITCH = BS + ST;
+  const cityW = N * PITCH + 300;
+  const style = CITY_STYLE[city.kind] || CITY_STYLE['Valley Town'];
+  const pal = (city.palette || [0x9bb0c4, 0xc7ced6, 0x8296ab, 0xd8c8b4, 0x708296])
+    .map(hex => new THREE.Color(hex).multiplyScalar(.86).getHex());
+  const maxH = city.maxH || 360;
+  const PAD = 3.4, BASE_Y = 1.4;
+
+  // ---- ground plane with baked street grid
+  const st = streetTexture(N, BS, ST, PITCH, city.seed + 11);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(cityW, cityW),
+    new THREE.MeshLambertMaterial({ map: st }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = BASE_Y;
+  grp.add(ground);
+
+
+  const lists = { glass: [], office: [], house: [] };
+  const roofs = [], props = [], lamps = [], trees = [], antennas = [], signs = [];
+
+  const blockPadMat = new THREE.MeshLambertMaterial({ color: 0x94999e });
+  const parkPadMat = new THREE.MeshLambertMaterial({ color: 0x537a38 });
+
+  const pushTier = (type, x, z, w, d, h, y0, tint) => {
+    lists[type].push({ x, z, w, d, h, y0, tint });
+  };
+
+  const makeBuilding = (type, x, z, w, d, h, tint, opts = {}) => {
+    const y0 = PAD + BASE_Y;
+    if (type === 'glass' || (type === 'office' && h > 190)) {
+      // stepped massing: podium, shaft, crown
+      const tiers = h > 240 ? 3 : (h > 140 ? 2 : 1);
+      let cw = w, cd = d, cy = y0;
+      const podium = Math.min(h * .18, 34);
+      pushTier(type, x, z, cw, cd, podium, cy, tint);
+      cy += podium;
+      let remain = h - podium;
+      for (let t = 0; t < tiers; t++) {
+        const frac = t === tiers - 1 ? 1 : (t === 0 ? .58 : .78);
+        const th = remain * (t === tiers - 1 ? 1 : .58);
+        pushTier(type, x, z, cw * (t ? .82 : 1), cd * (t ? .82 : 1), th, cy, tint);
+        cy += th;
+        cw *= .82; cd *= .82;
+        if (t < tiers - 1) remain -= th;
+      }
+      // crown / mast
+      if (h > 200) antennas.push({ x, z, y: cy, h: 24 + R() * 54 });
+      // rooftop plant on the top tier
+      props.push({ x: x + (R() - .5) * cw * .4, z: z + (R() - .5) * cd * .4, w: cw * .22, h: 6 + R() * 6, d: cd * .22, y: cy + 2, c: 0x7d858d });
+      return;
+    }
+    pushTier(type, x, z, w, d, h, y0, tint);
+    if (opts.pitched) {
+      const rh = Math.min(w, d) * (.28 + R() * .16);
+      roofs.push({ x, z, w: w * 1.05, d: d * 1.05, h: rh, y: y0 + h, tint: R() < .55 ? 0xa8503c : (R() < .5 ? 0x6b4a3a : 0x5a6470), ry: opts.ry || 0 });
+    } else {
+      // flat roof clutter
+      if (h > 24) {
+        props.push({ x: x + (R() - .5) * w * .45, z: z + (R() - .5) * d * .45, w: w * .26, h: 4 + R() * 5, d: d * .22, y: y0 + h + 2, c: 0x727a82 });
+        if (R() < .35) props.push({ x: x + (R() - .5) * w * .5, z: z + (R() - .5) * d * .5, w: 9, h: 12 + R() * 12, d: 9, y: y0 + h + 8, c: 0x9aa2a8 });
+      }
+      if (h > 90 && R() < .3) antennas.push({ x, z, y: y0 + h, h: 16 + R() * 30 });
+    }
+    if (opts.shops && R() < .6) signs.push({ x, z, y: y0 + 9, c: pal[Math.floor(R() * pal.length)] });
+  };
+
+  const maxDist = N * PITCH * .62;
+
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const bx = (i - (N - 1) / 2) * PITCH;
+    const bz = (j - (N - 1) / 2) * PITCH;
+    const dist = Math.hypot(bx, bz) / maxDist;
+    const df = Math.max(0, 1 - dist);
+
+    // ---- block pad
+    const park = R() < (N >= 7 ? .13 : .18);
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(BS, PAD, BS), park ? parkPadMat : blockPadMat);
+    pad.position.set(bx, BASE_Y + PAD / 2, bz);
+    grp.add(pad);
+
+    if (park) {
+      // paths + pond + trees
+      const path = new THREE.Mesh(new THREE.PlaneGeometry(BS * .16, BS * .92),
+        new THREE.MeshLambertMaterial({ color: 0xb9b09a }));
+      path.rotation.x = -Math.PI / 2; path.position.set(bx, PAD + BASE_Y + .12, bz); grp.add(path);
+      if (R() < .55) {
+        const pond = new THREE.Mesh(new THREE.CircleGeometry(BS * .16, 16),
+          new THREE.MeshPhongMaterial({ color: 0x2f7f96, shininess: 140, specular: 0xbfe9ff }));
+        pond.rotation.x = -Math.PI / 2; pond.position.set(bx + BS * .18, PAD + BASE_Y + .14, bz - BS * .18);
+        grp.add(pond);
+      }
+      const nt = 9 + Math.floor(R() * 9);
+      for (let k = 0; k < nt; k++) trees.push({
+        x: bx + (R() - .5) * BS * .82, z: bz + (R() - .5) * BS * .82,
+        s: .8 + R() * .7, y: PAD + BASE_Y
+      });
+      continue;
+    }
+
+    // ---- perimeter development
+    const depthMax = BS * .32;
+    const sides = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+    for (const [ax, az] of sides) {
+      if (R() < .10 && N >= 7) continue;           // gap / forecourt
+      const segs = 1 + Math.floor(R() * (N >= 7 ? 3 : 2));
+      const run = BS * (ax ? 1 : 1);
+      let cursor = -run / 2;
+      for (let s = 0; s < segs; s++) {
+        const segW = run / segs * (.86 + R() * .14);
+        const cd = depthMax * (.55 + R() * .8);
+        const w = ax ? cd : segW, d = ax ? segW : cd;
+        const cx = bx + (ax ? ax * (BS / 2 - cd / 2) : cursor + segW / 2);
+        const cz = bz + (az ? az * (BS / 2 - cd / 2) : cursor + segW / 2);
+        cursor += segW;
+
+        let type = 'house';
+        const r = R();
+        const glassBias = style.glass * (0.5 + df * 1.5);
+        if (r < glassBias) type = 'glass';
+        else if (r < glassBias + style.office * (.6 + df * .9)) type = 'office';
+
+        const tallness = type === 'glass' ? 1 : (type === 'office' ? .78 : .28);
+        const h = 22 + Math.pow(R(), 1.55) * maxH * tallness * style.tower * (.30 + df * 1.25);
+        const tint = pal[Math.floor(R() * pal.length)];
+        makeBuilding(type, cx, cz, w, d, Math.max(22, h), tint, {
+          pitched: type === 'house' && R() < style.pitch,
+          ry: ax ? 0 : Math.PI / 2,
+          shops: true
+        });
+      }
+    }
+
+    // ---- interior courtyard / annex / parking
+    if (R() < .55) {
+      const iw = BS * (.34 + R() * .18), id = BS * (.34 + R() * .18);
+      const h = 20 + R() * 34;
+      makeBuilding(R() < .5 ? 'office' : 'house', bx + (R() - .5) * BS * .18, bz + (R() - .5) * BS * .18,
+        iw, id, h, pal[Math.floor(R() * pal.length)], { pitched: R() < .5, ry: R() < .5 ? 0 : Math.PI / 2 });
+    } else {
+      const lot = new THREE.Mesh(new THREE.PlaneGeometry(BS * .5, BS * .5),
+        new THREE.MeshLambertMaterial({ color: 0x3a3f46 }));
+      lot.rotation.x = -Math.PI / 2;
+      lot.position.set(bx, PAD + BASE_Y + .1, bz);
+      grp.add(lot);
+      for (let k = 0; k < 8; k++)
+        props.push({ x: bx - BS * .22 + (k % 4) * BS * .14, z: bz - BS * .16 + Math.floor(k / 4) * BS * .32, w: 14, h: 7, d: 7, y: PAD + BASE_Y + 3, c: [0xc94f4f, 0x2f5f8f, 0xd8d8d4, 0x2f3a42][k % 4] });
+    }
+  }
+
+  // ---- street lamps (poles + glowing globes)
+  for (let k = 0; k < N - 1; k++) {
+    const pos = (k + .5 - (N - 1) / 2) * PITCH;
+    const stepCount = Math.max(2, Math.floor(N * PITCH / 150));
+    for (let s = 0; s < stepCount; s++) {
+      const along = -N * PITCH / 2 + (s + .5) * (N * PITCH / stepCount);
+      for (const off of [-ST * .46, ST * .46]) {
+        lamps.push([pos + off, along]);
+        lamps.push([along, pos + off]);
+      }
+    }
+  }
+  // avenue trees
+  for (let k = 0; k < N - 1; k += 2) {
+    const pos = (k + .5 - (N - 1) / 2) * PITCH;
+    for (let s = 0; s < N * 2; s++) {
+      const along = -N * PITCH / 2 + (s + .5) * (N * PITCH / (N * 2));
+      trees.push({ x: pos + ST * .62, z: along, s: .55 + R() * .35, y: PAD + BASE_Y });
+      trees.push({ x: along, z: pos + ST * .62, s: .55 + R() * .35, y: PAD + BASE_Y });
+    }
+  }
+
+  // ---- build instanced meshes
+  const mkInst = (geo, mat, arr, place, colorize) => {
+    if (!arr.length) return null;
+    const inst = new THREE.InstancedMesh(geo, mat, arr.length);
+    inst.frustumCulled = false;
+    const m4 = new THREE.Matrix4(), cc = new THREE.Color();
+    arr.forEach((a, i) => {
+      place(a, m4);
+      inst.setMatrixAt(i, m4);
+      if (colorize) inst.setColorAt(i, cc.setHex(a.tint != null ? a.tint : (a.c != null ? a.c : 0xffffff)));
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+    grp.add(inst);
+    return inst;
+  };
+
+  const unitBox = new THREE.BoxGeometry(1, 1, 1);
+  for (const [type, mat] of [['glass', bTex.glass], ['office', bTex.office], ['house', bTex.house]]) {
+    mkInst(unitBox, mat, lists[type], (b, m4) => {
+      m4.makeScale(b.w, b.h, b.d);
+      m4.setPosition(b.x, b.y0 + b.h / 2, b.z);
+    }, true);
+  }
+  mkInst(gableGeo, roofMatInst, roofs, (r, m4) => {
+    m4.makeScale(r.w, r.h, r.d);
+    m4.setPosition(r.x, r.y, r.z);
+  }, true);
+  mkInst(unitBox, detailMatInst, props, (p, m4) => {
+    m4.makeScale(p.w, p.h, p.d);
+    m4.setPosition(p.x, p.y, p.z);
+  }, true);
+  mkInst(new THREE.CylinderGeometry(.35, .35, 1, 5), roofPropMat, antennas, (a, m4) => {
+    m4.makeScale(1, a.h, 1);
+    m4.setPosition(a.x, a.y + a.h / 2, a.z);
+  }, false);
+
+  if (lamps.length) {
+    const poleGeo = new THREE.CylinderGeometry(1.1, 1.5, 26, 5);
+    poleGeo.translate(0, 13, 0);
+    mkInst(poleGeo, new THREE.MeshLambertMaterial({ color: 0x5a6169 }), lamps,
+      (l, m4) => m4.makeTranslation(l[0], PAD + BASE_Y, l[1]), false);
+    const lampGeo = new THREE.SphereGeometry(3.4, 6, 5);
+    const lampMat = new THREE.MeshBasicMaterial({ color: 0xfff3b0 });
+    streetLampMaterials.push(lampMat);
+    mkInst(lampGeo, lampMat, lamps, (l, m4) => m4.makeTranslation(l[0], PAD + BASE_Y + 27, l[1]), false);
+  }
+
+  if (trees.length) {
+    const tg = new THREE.ConeGeometry(1, 1, 7);
+    tg.translate(0, .5, 0);
+    mkInst(tg, new THREE.MeshLambertMaterial({ color: 0x2f6b31 }), trees, (t, m4) => {
+      m4.makeScale(13 * t.s, 34 * t.s, 13 * t.s);
+      m4.setPosition(t.x, t.y || 2, t.z);
+    }, false);
+  }
+
+  if (signs.length) {
+    const sg = new THREE.BoxGeometry(1, 1, 1);
+    mkInst(sg, new THREE.MeshBasicMaterial({ color: 0xffffff }), signs, (s, m4) => {
+      m4.makeScale(16, 5, 2);
+      m4.setPosition(s.x, s.y, s.z + 0);
+    }, true);
+  }
+
+  // ---- landmark
+  const lx = 0, lz = 0;
+  const kind = style.landmark;
+  if (kind === 'spire') {
+    const h = maxH * 1.5;
+    const t1 = new THREE.Mesh(new THREE.BoxGeometry(74, h * .7, 74), bTex.glass === undefined ? detailMatInst : detailMatInst);
+    t1.position.set(lx, h * .35, lz); t1.material = new THREE.MeshPhongMaterial({ color: 0xb9c9d6, shininess: 130, specular: 0xe8f6ff });
+    grp.add(t1);
+    const t2 = new THREE.Mesh(new THREE.BoxGeometry(52, h * .2, 52), t1.material);
+    t2.position.set(lx, h * .78, lz); grp.add(t2);
+    const spire = new THREE.Mesh(new THREE.ConeGeometry(15, h * .34, 8), new THREE.MeshPhongMaterial({ color: 0xd8e4ee, shininess: 150 }));
+    spire.position.set(lx, h * 1.05, lz); grp.add(spire);
+    const glow = new THREE.Mesh(new THREE.SphereGeometry(4, 8, 6), APM.redLight);
+    glow.position.set(lx, h * 1.24, lz); grp.add(glow);
+  } else if (kind === 'tower') {
+    const h = maxH * .9;
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(9, 15, h, 10), new THREE.MeshPhongMaterial({ color: 0xcfd8e0, shininess: 90 }));
+    shaft.position.set(lx, h / 2, lz); grp.add(shaft);
+    const deck = new THREE.Mesh(new THREE.CylinderGeometry(30, 26, 14, 18), new THREE.MeshPhongMaterial({ color: 0xa9b6c2, shininess: 100 }));
+    deck.position.set(lx, h * .72, lz); grp.add(deck);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(12, 30, 16, 18), new THREE.MeshPhongMaterial({ color: 0x8fa0ae, shininess: 110 }));
+    cap.position.set(lx, h * .84, lz); grp.add(cap);
+    const ant = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, h * .3, 6), APM.metal);
+    ant.position.set(lx, h * .95, lz); grp.add(ant);
+  } else if (kind === 'church') {
+    const h = 96;
+    const nave = new THREE.Mesh(new THREE.BoxGeometry(58, 34, 92), new THREE.MeshLambertMaterial({ color: 0xcfc3ac }));
+    nave.position.set(lx, 17 + PAD, lz); grp.add(nave);
+    const nr = new THREE.Mesh(gableGeo, new THREE.MeshLambertMaterial({ color: 0x6d5a4c }));
+    nr.scale.set(58 * 1.05, 24, 92); nr.position.set(lx, 34 + PAD, lz); grp.add(nr);
+    const tw = new THREE.Mesh(new THREE.BoxGeometry(26, h, 26), new THREE.MeshLambertMaterial({ color: 0xd6cbb4 }));
+    tw.position.set(lx + 16, h / 2 + PAD, lz + 48); grp.add(tw);
+    const sp = new THREE.Mesh(new THREE.ConeGeometry(16, 54, 4), new THREE.MeshLambertMaterial({ color: 0x5c6b57 }));
+    sp.rotation.y = Math.PI / 4;
+    sp.position.set(lx + 16, h + 27 + PAD, lz + 48); grp.add(sp);
+    const clock = new THREE.Mesh(new THREE.CircleGeometry(6, 16), new THREE.MeshBasicMaterial({ color: 0xf6f0dc }));
+    clock.position.set(lx + 16, h * .82, lz + 61); grp.add(clock);
+  } else if (kind === 'watertower') {
+    const h = 74, legMat = new THREE.MeshLambertMaterial({ color: 0x8b9299 });
+    for (let k = 0; k < 4; k++) {
+      const a = k / 4 * Math.PI * 2 + .4;
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 3.2, h, 6), legMat);
+      leg.position.set(lx + Math.cos(a) * 17, h / 2, lz + Math.sin(a) * 17);
+      leg.rotation.z = Math.cos(a) * .07; leg.rotation.x = -Math.sin(a) * .07;
+      grp.add(leg);
+    }
+    const tank = new THREE.Mesh(new THREE.CylinderGeometry(26, 26, 30, 16), new THREE.MeshPhongMaterial({ color: 0xdcd7c6, shininess: 55 }));
+    tank.position.set(lx, h + 12, lz); grp.add(tank);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(27, 12, 16), new THREE.MeshLambertMaterial({ color: 0x77807f }));
+    cap.position.set(lx, h + 33, lz); grp.add(cap);
+  } else if (kind === 'stadium') {
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(150, 128, 54, 26, 1, true),
+      new THREE.MeshPhongMaterial({ color: 0xb9c2ca, shininess: 40, side: THREE.DoubleSide }));
+    bowl.position.set(lx, 27, lz); grp.add(bowl);
+    const pitch = new THREE.Mesh(new THREE.CircleGeometry(112, 24), new THREE.MeshLambertMaterial({ color: 0x3e7a3a }));
+    pitch.rotation.x = -Math.PI / 2; pitch.position.set(lx, 3, lz); grp.add(pitch);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(112, 128, 26), new THREE.MeshLambertMaterial({ color: 0xa47c5a }));
+    ring.rotation.x = -Math.PI / 2; ring.position.set(lx, 3.2, lz); grp.add(ring);
+    for (let k = 0; k < 4; k++) {
+      const a = k / 4 * Math.PI * 2 + .6;
+      const mast = new THREE.Mesh(new THREE.CylinderGeometry(2, 3, 120, 6), APM.metal);
+      mast.position.set(lx + Math.cos(a) * 150, 60, lz + Math.sin(a) * 150); grp.add(mast);
+      const lampB = new THREE.Mesh(new THREE.BoxGeometry(26, 12, 6), APM.whiteLine);
+      lampB.position.set(lx + Math.cos(a) * 150, 122, lz + Math.sin(a) * 150); grp.add(lampB);
+    }
+  } else if (kind === 'harbor') {
+    for (let k = 0; k < 4; k++) {
+      const cx = -240 + k * 150, cz = 210;
+      const legMat = new THREE.MeshLambertMaterial({ color: 0x9a4a3a });
+      for (const o of [-26, 26]) for (const o2 of [-16, 16]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(5, 110, 5), legMat);
+        leg.position.set(cx + o, 55, cz + o2); grp.add(leg);
+      }
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(62, 6, 42), legMat);
+      beam.position.set(cx, 108, cz); grp.add(beam);
+      const boom = new THREE.Mesh(new THREE.BoxGeometry(150, 5, 6), legMat);
+      boom.position.set(cx + 40, 116, cz); boom.rotation.z = .12; grp.add(boom);
+    }
+    for (let k = 0; k < 14; k++) {
+      const cw = 42, ch = 20;
+      const cc = new THREE.Mesh(new THREE.BoxGeometry(cw, ch, 26), new THREE.MeshLambertMaterial({ color: APM.container[k % 5] }));
+      cc.position.set(-260 + (k % 7) * 48, ch / 2 + PAD + (k > 6 ? ch : 0), 320 + (k > 6 ? 12 : 0));
+      grp.add(cc);
+    }
+    const shed = new THREE.Mesh(new THREE.BoxGeometry(240, 30, 90), new THREE.MeshLambertMaterial({ color: 0xb0b6b8 }));
+    shed.position.set(180, 15 + PAD, 330); grp.add(shed);
+  } else if (kind === 'industry') {
+    const chim = new THREE.Mesh(new THREE.CylinderGeometry(9, 14, 210, 12), new THREE.MeshLambertMaterial({ color: 0xb9b4a8 }));
+    chim.position.set(-140, 105, -120); grp.add(chim);
+    for (let k = 0; k < 3; k++) {
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 10.5, 6, 12), APM.redLight);
+      band.position.set(-140, 160 + k * 22, -120); grp.add(band);
+    }
+    for (let k = 0; k < 4; k++) {
+      const silo = new THREE.Mesh(new THREE.CylinderGeometry(18, 18, 62, 14), new THREE.MeshPhongMaterial({ color: 0xd2d4cc, shininess: 45 }));
+      silo.position.set(120 + k * 42, 31 + PAD, -140); grp.add(silo);
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(18, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0xc2c6c0 }));
+      dome.position.set(120 + k * 42, 62 + PAD, -140); grp.add(dome);
+    }
+    const shed = new THREE.Mesh(new THREE.BoxGeometry(300, 42, 110), new THREE.MeshLambertMaterial({ color: 0x9aa1a3 }));
+    shed.position.set(0, 21 + PAD, -300); grp.add(shed);
+    const roofS = new THREE.Mesh(new THREE.BoxGeometry(306, 6, 116), new THREE.MeshLambertMaterial({ color: 0x6f7a7c }));
+    roofS.position.set(0, 44 + PAD, -300); grp.add(roofS);
+  } else if (kind === 'mine') {
+    const head = new THREE.Group();
+    const m = new THREE.MeshLambertMaterial({ color: 0x8a6a4a });
+    for (const s of [-1, 1]) {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(2, 3, 70, 6), m);
+      leg.position.set(s * 14, 35, 0); leg.rotation.z = s * -.18; head.add(leg);
+    }
+    const sheave = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 8, 14), APM.metal);
+    sheave.rotation.x = Math.PI / 2; sheave.position.set(0, 72, 0); head.add(sheave);
+    const house = new THREE.Mesh(new THREE.BoxGeometry(40, 22, 30), new THREE.MeshLambertMaterial({ color: 0x8d9298 }));
+    house.position.set(0, 11, -26); head.add(house);
+    head.position.set(-120, PAD, 130); grp.add(head);
+    const spoil = new THREE.Mesh(new THREE.ConeGeometry(96, 50, 9), new THREE.MeshLambertMaterial({ color: 0x8a7a63 }));
+    spoil.position.set(190, 25 + PAD, 160); grp.add(spoil);
+  } else if (kind === 'lighthouse') {
+    const rock = new THREE.Mesh(new THREE.CylinderGeometry(46, 60, 12, 12), new THREE.MeshLambertMaterial({ color: 0x847d6d }));
+    rock.position.set(0, 6, 0); grp.add(rock);
+    const twh = new THREE.Mesh(new THREE.CylinderGeometry(10, 17, 90, 12), new THREE.MeshLambertMaterial({ color: 0xe8e4d8 }));
+    twh.position.set(0, 51, 0); grp.add(twh);
+    for (let k = 0; k < 3; k++) {
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(12.6 - k * 1.2, 14.4 - k * 1.2, 10, 12), new THREE.MeshLambertMaterial({ color: 0xc0402f }));
+      band.position.set(0, 38 + k * 22, 0); grp.add(band);
+    }
+    const lan = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffe9a0 }));
+    lan.position.set(0, 102, 0); grp.add(lan);
+    const lr = new THREE.Mesh(new THREE.ConeGeometry(11, 12, 10), new THREE.MeshLambertMaterial({ color: 0x8c3a2e }));
+    lr.position.set(0, 114, 0); grp.add(lr);
+  } else if (kind === 'resort') {
+    const hotel = new THREE.Mesh(new THREE.BoxGeometry(210, 96, 52), bTex.office === undefined ? detailMatInst : detailMatInst);
+    hotel.material = new THREE.MeshPhongMaterial({ color: 0xe6ddc9, shininess: 60 });
+    hotel.position.set(-40, 48 + PAD, -150); grp.add(hotel);
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(120, 70), new THREE.MeshPhongMaterial({ color: 0x35a1c0, shininess: 160, specular: 0xd8f5ff }));
+    pool.rotation.x = -Math.PI / 2; pool.position.set(-40, PAD + .6, 60); grp.add(pool);
+    for (let k = 0; k < 10; k++) {
+      const px = -200 + k * 40, pz = 130 + (k % 2) * 40;
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.6, 30, 6), new THREE.MeshLambertMaterial({ color: 0x6b5136 }));
+      trunk.position.set(px, 15 + PAD, pz); grp.add(trunk);
+      for (let f = 0; f < 5; f++) {
+        const frond = new THREE.Mesh(new THREE.BoxGeometry(30, 1.2, 6), new THREE.MeshLambertMaterial({ color: 0x2f6b31 }));
+        frond.position.set(px, 31 + PAD, pz);
+        frond.rotation.y = f / 5 * Math.PI * 2; frond.rotation.z = .3;
+        frond.translateX(12); grp.add(frond);
+      }
+    }
+  }
+
+  // hide the landmark zeros for towns without one
+  // ---- moving traffic
+  const VN = N >= 7 ? 46 : 24;
+  const vg = new THREE.BoxGeometry(13, 7, 7);
+  vg.translate(0, 3.5, 0);
+  const vm = new THREE.MeshLambertMaterial({ color: 0xffffff });
+  const vinst = new THREE.InstancedMesh(vg, vm, VN);
+  vinst.frustumCulled = false;
+  vinst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  const vlist = [], vc = new THREE.Color();
+  for (let i = 0; i < VN; i++) {
+    const k = Math.floor(R() * Math.max(1, N - 1));
+    const lane = (k + 0.5 - (N - 1) / 2) * PITCH;
+    const onZ = R() < 0.5;
+    vlist.push({
+      lane, onZ,
+      pos: (R() - 0.5) * N * PITCH * 0.9,
+      dir: R() < 0.5 ? 1 : -1,
+      spd: 50 + R() * 70,
+      bound: N * PITCH * 0.48
+    });
+    vinst.setColorAt(i, vc.setHex([0xff595e, 0xffca3a, 0x8ac926, 0x1982c4, 0xf8f9fa, 0x4a4f56][Math.floor(R() * 6)]));
+  }
+  if (vinst.instanceColor) vinst.instanceColor.needsUpdate = true;
+  grp.add(vinst);
+  trafficSets.push({ inst: vinst, list: vlist, x: city.x, z: city.z });
+
+  // ---- pedestrians
+  const CN = N >= 7 ? 80 : 36;
+  const cg = new THREE.BoxGeometry(4.5, 13, 4.5);
+  cg.translate(0, 6.5, 0);
+  const cmatP = new THREE.MeshLambertMaterial({ color: 0xffffff });
+  const cinst = new THREE.InstancedMesh(cg, cmatP, CN);
+  cinst.frustumCulled = false;
+  cinst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  const list = [], cc2 = new THREE.Color();
+  for (let i = 0; i < CN; i++) {
+    const k = Math.floor(R() * Math.max(1, N - 1));
+    const street = (k + 0.5 - (N - 1) / 2) * PITCH;
+    const along = (R() - .5) * N * PITCH * 0.9;
+    const onZ = R() < 0.5;
+    list.push({
+      x0: onZ ? street + (R() < .5 ? -1 : 1) * ST * .12 : along,
+      z0: onZ ? along : street + (R() < .5 ? -1 : 1) * ST * .12,
+      dx: onZ ? 0 : 1, dz: onZ ? 1 : 0,
+      ph: R() * 6.283, sp: 0.6 + R() * 0.9, rg: 20 + R() * 90
+    });
+    cinst.setColorAt(i, cc2.setHex([0xf4a261, 0xe76f51, 0x2a9d8f, 0xe9c46a, 0x8ecae6][Math.floor(R() * 5)]));
+  }
+  if (cinst.instanceColor) cinst.instanceColor.needsUpdate = true;
+  grp.add(cinst);
+  civSets.push({ inst: cinst, list, x: city.x, z: city.z });
+}
+
+const carDummy = new THREE.Object3D();
+
+function updateCivs(dt) {
+  for (const s of civSets) {
+    if (Math.hypot(s.x - cam.x, s.z - cam.y) > 6500) continue;
+    const { inst, list } = s;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i];
+      c.ph += dt * c.sp;
+      const off = Math.sin(c.ph) * c.rg;
+      civM.makeTranslation(c.x0 + c.dx * off, 3.5, c.z0 + c.dz * off);
+      inst.setMatrixAt(i, civM);
+    }
+    inst.instanceMatrix.needsUpdate = true;
+  }
+
+  for (const ts of trafficSets) {
+    if (Math.hypot(ts.x - cam.x, ts.z - cam.y) > 6500) continue;
+    const { inst, list } = ts;
+    for (let i = 0; i < list.length; i++) {
+      const v = list[i];
+      v.pos += v.dir * v.spd * dt;
+      if (v.pos > v.bound) v.pos = -v.bound;
+      if (v.pos < -v.bound) v.pos = v.bound;
+      if (v.onZ) {
+        carDummy.position.set(v.lane + v.dir * 10, 2.2, v.pos);
+        carDummy.rotation.set(0, v.dir > 0 ? -Math.PI / 2 : Math.PI / 2, 0);
+      } else {
+        carDummy.position.set(v.pos, 2.2, v.lane + v.dir * 10);
+        carDummy.rotation.set(0, v.dir > 0 ? 0 : Math.PI, 0);
+      }
+      carDummy.updateMatrix();
+      inst.setMatrixAt(i, carDummy.matrix);
+    }
+    inst.instanceMatrix.needsUpdate = true;
+  }
+}
+
+// ==========================================
+// AIRFIELDS: runway markings, terminal, apron, tower, hangars, lighting
+// ==========================================
+const APM = {
+  asphalt: new THREE.MeshLambertMaterial({ color: 0x2f3339 }),
+  shoulder: new THREE.MeshLambertMaterial({ color: 0x6b6a63 }),
+  concrete: new THREE.MeshLambertMaterial({ color: 0xa3a49e }),
+  grass: new THREE.MeshLambertMaterial({ color: 0x63814a }),
+  wall: new THREE.MeshLambertMaterial({ color: 0xd7d9d5 }),
+  roof: new THREE.MeshLambertMaterial({ color: 0x8d99a6 }),
+  milWall: new THREE.MeshLambertMaterial({ color: 0x6f7c62 }),
+  milRoof: new THREE.MeshLambertMaterial({ color: 0x4a5544 }),
+  dark: new THREE.MeshLambertMaterial({ color: 0x3b4149 }),
+  metal: new THREE.MeshPhongMaterial({ color: 0xb9c3cc, shininess: 80, specular: 0x9fb4c8 }),
+  glass: new THREE.MeshPhongMaterial({ color: 0x4a93b5, transparent: true, opacity: .82, shininess: 160, specular: 0xd8f5ff }),
+  glassDark: new THREE.MeshPhongMaterial({ color: 0x24455c, shininess: 140, specular: 0xa8d8f0 }),
+  yellow: new THREE.MeshBasicMaterial({ color: 0xf2c14e }),
+  whiteLine: new THREE.MeshBasicMaterial({ color: 0xe8eef4 }),
+  amber: new THREE.MeshBasicMaterial({ color: 0xffc861 }),
+  redLight: new THREE.MeshBasicMaterial({ color: 0xff3b30 }),
+  greenLight: new THREE.MeshBasicMaterial({ color: 0x35e07a }),
+  blueLight: new THREE.MeshBasicMaterial({ color: 0x69c8ff }),
+  fence: new THREE.MeshBasicMaterial({ color: 0x8a949e, transparent: true, opacity: .38 }),
+  container: [0xb5493f, 0x2f6f8f, 0x3f7f4f, 0xc08a2e, 0x8a8f96]
+};
+
+let sharedRunwayTex = null, sharedApronTex = null, sharedGrassTex = null;
+
+function makeRunwayTexture() {
+  if (sharedRunwayTex) return sharedRunwayTex;
+  const W = 2048, H = 168;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), R = mulberry32(5150);
+
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#34383e'); g.addColorStop(.5, '#3a3f46'); g.addColorStop(1, '#33373d');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 9000; i++) {
+    x.fillStyle = 'rgba(' + (R() < .5 ? '255,255,255' : '0,0,0') + ',' + (R() * .05) + ')';
+    x.fillRect(R() * W, R() * H, 1 + R() * 3, 1 + R() * 2);
+  }
+  // longitudinal paving joints
+  for (let k = 1; k < 6; k++) {
+    x.fillStyle = 'rgba(20,22,26,.35)'; x.fillRect(0, H / 6 * k, W, 1.4);
+  }
+  for (let i = 0; i < W; i += 84) { x.fillStyle = 'rgba(20,22,26,.22)'; x.fillRect(i, 0, 1.2, H); }
+  // tyre rubber at both touchdown zones
+  for (const end of [0, 1]) {
+    for (let i = 0; i < 90; i++) {
+      const bx = end ? W - (120 + R() * 420) : (120 + R() * 420);
+      x.fillStyle = 'rgba(12,12,14,' + (.05 + R() * .13) + ')';
+      x.fillRect(bx, H * (.18 + R() * .64), 12 + R() * 26, 2 + R() * 6);
+    }
+  }
+
+  const line = '#e6ecf2';
+  // edge lines
+  x.fillStyle = line; x.fillRect(0, 7, W, 3.5); x.fillRect(0, H - 10.5, W, 3.5);
+  // centreline dashes (30 m dash / 20 m gap scaled)
+  for (let i = 40; i < W - 40; i += 54) x.fillRect(i, H / 2 - 2, 34, 4);
+  // threshold piano keys both ends
+  for (const end of [0, 1]) {
+    for (let i = 0; i < 8; i++) {
+      const bw = 9, gap = 7;
+      const off = 26 + i * (bw + gap);
+      const bx = end ? W - off - bw : off;
+      const hgt = H * .46;
+      x.fillRect(bx, H * .5 - hgt / 2 - H * .02, bw, hgt * .46);
+      x.fillRect(bx, H * .5 + hgt / 2 - hgt * .46 + H * .02, bw, hgt * .46);
+    }
+  }
+  // touchdown zone bar triplets + aiming blocks
+  for (const end of [0, 1]) {
+    for (let t = 0; t < 4; t++) {
+      const dist = 150 + t * 170;
+      const i = end ? W - dist : dist;
+      for (const side of [-1, 1]) {
+        for (let k = 0; k < 3; k++) {
+          const y = H / 2 + side * (H * .16 + k * 7);
+          x.fillRect(i - 20, y - 1.6, 40, 3.2);
+        }
+      }
+    }
+    // aiming point block
+    const aim = end ? W - 400 : 400;
+    for (const side of [-1, 1]) {
+      x.fillRect(aim - 34, H / 2 + side * H * .30 - 7, 68, 14);
+    }
+    // displaced threshold arrows
+    for (let a = 0; a < 4; a++) {
+      const ax = end ? W - 120 - a * 40 : 120 + a * 40;
+      x.fillStyle = line;
+      x.beginPath();
+      if (end) { x.moveTo(ax + 14, H / 2); x.lineTo(ax - 10, H / 2 - 26); x.lineTo(ax - 10, H / 2 - 14); x.lineTo(ax + 14, H / 2 - 6); }
+      else { x.moveTo(ax - 14, H / 2); x.lineTo(ax + 10, H / 2 - 26); x.lineTo(ax + 10, H / 2 - 14); x.lineTo(ax - 14, H / 2 - 6); }
+      x.fill();
+      x.beginPath();
+      if (end) { x.moveTo(ax + 14, H / 2); x.lineTo(ax - 10, H / 2 + 26); x.lineTo(ax - 10, H / 2 + 14); x.lineTo(ax + 14, H / 2 + 6); }
+      else { x.moveTo(ax - 14, H / 2); x.lineTo(ax + 10, H / 2 + 26); x.lineTo(ax + 10, H / 2 + 14); x.lineTo(ax - 14, H / 2 + 6); }
+      x.fill();
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = rd.capabilities.getMaxAnisotropy();
+  sharedRunwayTex = t;
+  return t;
+}
+
+function makeApronTexture() {
+  if (sharedApronTex) return sharedApronTex;
+  const S = 512;
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const x = c.getContext('2d'), R = mulberry32(8123);
+  x.fillStyle = '#a7a8a2'; x.fillRect(0, 0, S, S);
+  for (let i = 0; i < 14000; i++) {
+    x.fillStyle = 'rgba(' + (R() < .5 ? '255,255,255' : '40,42,44') + ',' + (R() * .05) + ')';
+    x.fillRect(R() * S, R() * S, 1 + R() * 2, 1 + R() * 2);
+  }
+  x.strokeStyle = 'rgba(70,72,72,.5)'; x.lineWidth = 1.6;
+  for (let i = 0; i <= S; i += 64) {
+    x.beginPath(); x.moveTo(i, 0); x.lineTo(i, S); x.stroke();
+    x.beginPath(); x.moveTo(0, i); x.lineTo(S, i); x.stroke();
+  }
+  for (let i = 0; i < 26; i++) {
+    const cx = R() * S, cy = R() * S, r = 8 + R() * 38;
+    const g = x.createRadialGradient(cx, cy, 1, cx, cy, r);
+    g.addColorStop(0, 'rgba(50,52,50,.16)'); g.addColorStop(1, 'rgba(50,52,50,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 6.283); x.fill();
+  }
+  x.fillStyle = 'rgba(240,240,225,.55)';
+  for (let i = 32; i < S; i += 64) for (let j = 0; j < S; j += 64) x.fillRect(i, j + 22, 16, 3);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = rd.capabilities.getMaxAnisotropy();
+  sharedApronTex = t;
+  return t;
+}
+
+function makeGrassStripTexture() {
+  if (sharedGrassTex) return sharedGrassTex;
+  const S = 256;
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const x = c.getContext('2d'), R = mulberry32(4242);
+  x.fillStyle = '#728c4c'; x.fillRect(0, 0, S, S);
+  for (let i = 0; i < 40; i++) {
+    x.fillStyle = 'rgba(' + (100 + R() * 30 | 0) + ',' + (130 + R() * 30 | 0) + ',70,' + (.05 + R() * .1) + ')';
+    x.fillRect(0, i * 6.4, S, 3.2);
+  }
+  for (let i = 0; i < 9000; i++) {
+    x.fillStyle = 'rgba(' + (R() < .5 ? '210,225,180' : '40,60,30') + ',' + (R() * .12) + ')';
+    x.fillRect(R() * S, R() * S, 1, 1 + R() * 2);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  sharedGrassTex = t;
+  return t;
+}
+
+function makeNumberTexture(label) {
+  const S = 256;
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const x = c.getContext('2d');
+  x.clearRect(0, 0, S, S);
+  x.fillStyle = '#eef2f7';
+  x.font = 'bold 190px Arial, Helvetica, sans-serif';
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText(label, S / 2, S / 2 + 6);
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = rd.capabilities.getMaxAnisotropy();
+  return t;
+}
+
+function buildAirfield(af) {
+  const grp = new THREE.Group();
+  grp.position.set(af.x, 0, af.z);
+  grp.rotation.y = -af.ang;
+  sc.add(grp);
+
+  const len = af.len || 1520;
+  const small = !af.mil && len <= 1300;
+  const RW = af.mil ? 118 : (small ? 76 : 106);
+  const halfLen = len / 2;
+  const halfW = RW / 2;
+
+  const box = (w, h, d, mat, x, y, z, ry) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); if (ry) m.rotation.y = ry; grp.add(m); return m;
+  };
+  const slab = (w, d, mat, x, y, z, ry) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
+    m.rotation.x = -Math.PI / 2; if (ry) m.rotation.z = ry;
+    m.position.set(x, y, z); grp.add(m); return m;
+  };
+  const cyl = (rt, rb, h, seg, mat, x, y, z, rx, rz) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+    m.position.set(x, y, z);
+    if (rx) m.rotation.x = rx; if (rz) m.rotation.z = rz;
+    grp.add(m); return m;
+  };
+
+  // ---------- airfield grass pad with mown stripes ----------
+  const gt = makeGrassStripTexture();
+  gt.repeat.set(6, 3);
+  const airfieldGrass = slab(len + 760, 1180, new THREE.MeshLambertMaterial({ map: gt }), 0, 1.1, -430);
+
+  const zTaxi = -(halfW + 66);
+  const taxiW = small ? 26 : 38;
+  const zApronNear = zTaxi - taxiW / 2 - 16;
+  const apronD = small ? 130 : (af.mil ? 230 : 210);
+  const zApronC = zApronNear - apronD / 2;
+  const zTerm = zApronNear - apronD - (small ? 46 : 74);
+  const apronW = small ? len * .34 : Math.min(len * .78, 900);
+
+  // ---------- runway ----------
+  const rwTex = makeRunwayTexture();
+  const runway = slab(len, RW, new THREE.MeshLambertMaterial({ map: rwTex }), 0, 2.6, 0);
+  slab(len, RW + 22, APM.shoulder, 0, 2.2, 0);
+  slab(len + 120, 44, APM.asphalt, -len * .34, 2.05, -halfW - 18);
+  // blast pads
+  for (const s of [-1, 1]) slab(120, RW + 30, APM.asphalt, s * (halfLen + 40), 2.3, 0);
+
+  // runway designators
+  const hdgA = ((-af.ang * 180 / Math.PI) % 360 + 360) % 360;
+  const designA = Math.max(1, Math.round(hdgA / 10) % 36) || 36;
+  const designB = designA > 18 ? designA - 18 : designA + 18;
+  const fmt = n => (n < 10 ? '0' + n : '' + n);
+  for (const end of [-1, 1]) {
+    const t = makeNumberTexture(fmt(end < 0 ? designA : designB));
+    const num = new THREE.Mesh(new THREE.PlaneGeometry(RW * .8, RW * .8),
+      new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+    num.rotation.x = -Math.PI / 2;
+    num.rotation.z = -Math.PI / 2;
+    num.position.set(end * (halfLen - RW * .85), 2.75, 0);
+    grp.add(num);
+  }
+
+  // ---------- taxiway + connectors ----------
+  const taxi = slab(len * .84, taxiW, APM.concrete, -len * .04, 2.25, zTaxi);
+  taxi.material.map = makeApronTexture(); taxi.material.map.repeat.set(26, 1.4);
+  for (const f of [-.34, -.04, .3]) {
+    const cx = len * f;
+    slab(taxiW, Math.abs(halfW + 10 - zTaxi), APM.concrete, cx, 2.24, (zTaxi - halfW - 10) / 2 - 4);
+    // centreline on connector
+    const cl = slab(2.4, Math.abs(halfW + 10 - zTaxi) - 12, APM.yellow, cx, 2.5, (zTaxi - halfW - 10) / 2 - 4);
+  }
+  const taxiLine = new THREE.Mesh(new THREE.BoxGeometry(len * .8, .4, 1.6), APM.yellow);
+  taxiLine.position.set(-len * .04, 2.55, zTaxi); grp.add(taxiLine);
+  // holding point bars
+  for (const f of [-.34, .3]) {
+    for (let k = 0; k < 2; k++) box(2, .3, taxiW * .7, APM.yellow, len * f - k * 5, 2.55, zTaxi + 6);
+    box(16, .3, taxiW * .8, APM.yellow, len * f, 2.52, zTaxi + 30);
+  }
+  // taxiway edge lights (blue)
+  {
+    const n = Math.floor(len * .84 / 55) * 2;
+    const g = new THREE.SphereGeometry(2.1, 6, 5);
+    const inst = new THREE.InstancedMesh(g, APM.blueLight, n);
+    inst.frustumCulled = false;
+    const m4 = new THREE.Matrix4(); let i = 0;
+    for (let k = 0; k < n / 2; k++) {
+      const x = -len * .46 + k * 55;
+      m4.makeTranslation(x, 4.4, zTaxi - taxiW / 2 - 2); inst.setMatrixAt(i++, m4);
+      m4.makeTranslation(x, 4.4, zTaxi + taxiW / 2 + 2); inst.setMatrixAt(i++, m4);
+    }
+    inst.instanceMatrix.needsUpdate = true; grp.add(inst);
+  }
+
+  // ---------- apron ----------
+  const apTex = makeApronTexture();
+  const apronMat = new THREE.MeshLambertMaterial({ map: apTex.clone() });
+  apronMat.map.needsUpdate = true;
+  apronMat.map.repeat.set(apronW / 90, apronD / 90);
+  slab(apronW, apronD, apronMat, -apronW * .06, 2.3, zApronC);
+  // apron edge line + jet blast fence behind stands
+  box(apronW, .4, 1.6, APM.whiteLine, -apronW * .06, 2.55, zApronNear - 6);
+  box(apronW * .9, 8, 1.2, APM.fence, -apronW * .06, 6, zApronNear - apronD - 4);
+
+  // parking stands: lead-in line, stop bar, stand number plate
+  const stands = small ? 3 : (af.mil ? 5 : 6);
+  const standGap = apronW / (stands + .5);
+  for (let s = 0; s < stands; s++) {
+    const sx = -apronW * .5 + standGap * (s + .75);
+    const lead = new THREE.Mesh(new THREE.BoxGeometry(2.6, .35, apronD * .62), APM.yellow);
+    lead.position.set(sx, 2.55, zApronNear - apronD * .38); grp.add(lead);
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(30, .35, 2.6), APM.yellow);
+    bar.position.set(sx, 2.55, zApronNear - apronD * .70); grp.add(bar);
+    const stop = new THREE.Mesh(new THREE.BoxGeometry(2.6, .35, 26), APM.yellow);
+    stop.position.set(sx - 13, 2.55, zApronNear - apronD * .70); grp.add(stop);
+    if (!small && s < 4) {
+      // jet bridge: rotunda + telescoping tunnel + cab
+      const bz = zApronNear - apronD * .50;
+      const rot = cyl(9, 9, 20, 10, APM.metal, sx - 26, 12, bz - 34);
+      const tube = box(58, 12, 14, APM.metal, sx - 26, 12, bz - 18);
+      const cab = box(16, 15, 17, APM.metal, sx - 6, 12, bz - 8);
+      if (s % 2 === 0) cab.material = APM.dark;
+    }
+    // ground service equipment cluster
+    const gseMat = s % 3 === 0 ? APM.metal : (s % 3 === 1 ? APM.dark : APM.concrete);
+    box(11, 7, 6, gseMat, sx + 22, 6, zApronNear - apronD * .22, .2);
+    box(7, 5, 9, gseMat, sx + 31, 5, zApronNear - apronD * .30, -.3);
+  }
+
+  // ---------- terminal ----------
+  if (!small && !af.mil) {
+    const termW = Math.min(560, len * .42);
+    const bodyH = 42;
+    // main hall
+    box(termW, bodyH, 96, APM.wall, -termW * .1, bodyH / 2 + 3, zTerm);
+    // glazed landside + airside curtain walls
+    box(termW - 16, bodyH * .58, 3, APM.glass, -termW * .1, bodyH * .58, zTerm + 49);
+    box(termW - 16, bodyH * .48, 3, APM.glassDark, -termW * .1, bodyH * .55, zTerm - 49);
+    // roof + clerestory + overhanging canopy
+    box(termW + 22, 6, 116, APM.roof, -termW * .1, bodyH + 5, zTerm);
+    box(termW * .7, 8, 60, APM.roof, -termW * .1, bodyH + 11, zTerm);
+    box(termW + 70, 2.4, 40, APM.roof, -termW * .1, 15, zTerm + 66);
+    for (let k = 0; k < 9; k++) cyl(1.6, 1.6, 13, 6, APM.metal, -termW * .1 - termW * .55 + k * (termW * 1.1 / 8), 9, zTerm + 66);
+    // kerbside doors + signage
+    box(termW * .8, 12, 2, APM.glassDark, -termW * .1, 8, zTerm + 50);
+    // second terminal pier with gates
+    if (len > 1500) {
+      box(termW * .55, 30, 62, APM.wall, termW * .42, 18, zTerm + 6);
+      box(termW * .55 + 8, 5, 70, APM.roof, termW * .42, 35, zTerm + 6);
+    }
+  }
+
+  // ---------- control tower ----------
+  const twX = af.mil ? -len * .30 : len * .30;
+  const twZ = zTerm - (small ? 10 : 26);
+  if (!small) {
+    const shaftH = af.mil ? 92 : 108;
+    cyl(15, 20, shaftH, 12, APM.wall, twX, shaftH / 2 + 3, twZ);
+    // cab: glazing ring with mullions
+    const cabR = 27;
+    cyl(cabR, cabR - 3, 22, 16, APM.glass, twX, shaftH + 14, twZ);
+    for (let k = 0; k < 12; k++) {
+      const a = k / 12 * Math.PI * 2;
+      box(2.6, 24, 2.6, APM.wall, twX + Math.cos(a) * cabR, shaftH + 14, twZ + Math.sin(a) * cabR);
+    }
+    cyl(cabR + 6, cabR + 6, 3.4, 16, APM.roof, twX, shaftH + 26, twZ);
+    cyl(cabR + 2, cabR + 2, 2.2, 16, APM.roof, twX, shaftH + 1, twZ);
+    // roof equipment: radome, beacon, antennas
+    const rad = new THREE.Mesh(new THREE.SphereGeometry(9, 12, 9),
+      new THREE.MeshPhongMaterial({ color: 0xe6ebef, shininess: 70 }));
+    rad.position.set(twX + 8, shaftH + 33, twZ + 4); grp.add(rad);
+    const beacon = new THREE.Mesh(new THREE.SphereGeometry(3.4, 8, 6), APM.redLight);
+    beacon.position.set(twX - 8, shaftH + 32, twZ - 6); grp.add(beacon);
+    cyl(.9, .9, 26, 5, APM.metal, twX + 14, shaftH + 44, twZ - 8);
+    // base building
+    box(64, 24, 54, APM.wall, twX, 14, twZ + 30);
+    box(70, 4, 60, APM.roof, twX, 27, twZ + 30);
+    box(50, 10, 2, APM.glass, twX, 18, twZ + 57);
+  }
+
+  // ---------- hangars ----------
+  const hangarAt = (hx, hz, w, d, h, matWall, matRoof) => {
+    box(w, h * .7, d, matWall, hx, h * .35 + 3, hz);
+    // barrel-vault roof
+    const vault = new THREE.Mesh(new THREE.CylinderGeometry(d * .5, d * .5, w, 14, 1, false, 0, Math.PI), matRoof);
+    vault.rotation.z = Math.PI / 2;
+    vault.position.set(hx, h * .7 + 3, hz);
+    grp.add(vault);
+    // door
+    box(w * .72, h * .6, 2.5, APM.dark, hx, h * .3 + 3, hz + d * .5 + 1);
+    // door trim
+    box(w * .78, 3, 3.5, matWall, hx, h * .62, hz + d * .5 + 1);
+    for (let k = 0; k < 4; k++)
+      box(2.4, 1.2, d * .96, APM.dark, hx - w * .30 + k * w * .20, h * .7 + 4, hz);
+  };
+  if (af.mil) {
+    hangarAt(-len * .34, zTerm - 20, 180, 110, 46, APM.milWall, APM.milRoof);
+    hangarAt(-len * .34 + 230, zTerm - 20, 150, 96, 40, APM.milWall, APM.milRoof);
+  } else if (small) {
+    hangarAt(-len * .22, zTerm - 6, 74, 58, 26, APM.wall, APM.roof);
+    box(58, 18, 44, APM.wall, len * .12, 12, zTerm - 4);
+    box(62, 4, 50, APM.roof, len * .12, 23, zTerm - 4);
+    box(30, 12, 2, APM.glass, len * .12, 10, zTerm + 19);
+    // fuel bowser + crates
+    box(18, 9, 7, APM.yellow, len * .22, 7, zTerm + 18, .4);
+  } else {
+    hangarAt(-len * .40, zTerm - 26, 190, 105, 44, APM.wall, APM.roof);
+    hangarAt(-len * .40 + 225, zTerm - 26, 150, 90, 38, APM.wall, APM.roof);
+    // cargo shed + containers
+    box(200, 30, 76, APM.wall, len * .15, 18, zTerm - 46);
+    box(210, 5, 84, APM.roof, len * .15, 36, zTerm - 46);
+    box(30, 14, 2, APM.dark, len * .15, 10, zTerm - 8);
+  }
+
+  // ---------- fuel farm ----------
+  const fuelX = af.mil ? len * .34 : -len * .30;
+  const fuelZ = zApronNear - apronD - (small ? 26 : 54);
+  if (!small) {
+    for (let i = 0; i < 3; i++) {
+      const tx = fuelX + i * 74;
+      cyl(26, 26, 44, 16, APM.metal, tx, 25, fuelZ);
+      cyl(26.6, 26.6, 6, 16, APM.yellow, tx, 30, fuelZ);
+      cyl(9, 26, 8, 16, APM.metal, tx, 48, fuelZ);
+    }
+    // bund wall
+    for (const s of [-1, 1]) {
+      box(230, 8, 3, APM.concrete, fuelX + 74, 7, fuelZ + s * 46);
+      box(3, 8, 92, APM.concrete, fuelX + 74 + s * 115, 7, fuelZ);
+    }
+    box(46, 10, 15, APM.metal, fuelX - 70, 9, fuelZ + 10, .3);
+  }
+
+  // ---------- lighting: edge, threshold, approach, PAPI ----------
+  {
+    const nEdge = Math.floor(len / 58);
+    const geo = new THREE.SphereGeometry(2.3, 6, 5);
+    const edge = new THREE.InstancedMesh(geo, APM.amber, nEdge * 2);
+    edge.frustumCulled = false;
+    const m4 = new THREE.Matrix4();
+    let i = 0;
+    for (let k = 0; k < nEdge; k++) {
+      const x = -halfLen + 26 + k * ((len - 52) / (nEdge - 1));
+      m4.makeTranslation(x, 4.2, -halfW - 7); edge.setMatrixAt(i++, m4);
+      m4.makeTranslation(x, 4.2, halfW + 7); edge.setMatrixAt(i++, m4);
+    }
+    edge.instanceMatrix.needsUpdate = true; grp.add(edge);
+
+    for (const s of [-1, 1]) {
+      // threshold lights (green in, red out)
+      const tl = new THREE.InstancedMesh(new THREE.SphereGeometry(2.4, 6, 5), APM.greenLight, 12);
+      tl.frustumCulled = false;
+      for (let k = 0; k < 12; k++) {
+        m4.makeTranslation(s * (halfLen - 3), 4.2, -halfW + 6 + k * ((RW - 12) / 11));
+        tl.setMatrixAt(k, m4);
+      }
+      tl.instanceMatrix.needsUpdate = true; grp.add(tl);
+      // approach lighting: 5 bars extending out
+      for (let b = 0; b < 5; b++) {
+        const ax = s * (halfLen + 60 + b * 62);
+        for (let k = -2; k <= 2; k++) {
+          const l = new THREE.Mesh(new THREE.BoxGeometry(5, 2, 5), b === 0 ? APM.redLight : APM.whiteLine);
+          l.position.set(ax, 4, k * 9); grp.add(l);
+        }
+        if (b % 2 === 0) {
+          const post = new THREE.Mesh(new THREE.BoxGeometry(2.5, 10, 2.5), APM.dark);
+          post.position.set(ax, 5, 0); grp.add(post);
+        }
+      }
+      // PAPI: 4 boxes beside touchdown zone
+      for (let k = 0; k < 4; k++) {
+        const p = new THREE.Mesh(new THREE.BoxGeometry(7, 4, 5), k < 2 ? APM.whiteLine : APM.redLight);
+        p.position.set(s * (halfLen - 330), 4.4, s * (halfW + 18) + (k - 1.5) * 7);
+        grp.add(p);
+      }
+      // ILS localizer array
+      if (!small) {
+        const lx = s * (halfLen + 130);
+        box(46, 2.4, 3, APM.dark, lx, 4, halfW + 34);
+        for (let k = 0; k < 7; k++) box(2, 9, 2, APM.metal, lx - 18 + k * 6, 8, halfW + 34);
+      }
+    }
+  }
+
+  // ---------- windsock ----------
+  {
+    const wx = af.mil ? halfLen - 90 : -halfLen + 110, wz = halfW + 42;
+    cyl(1.4, 1.8, 30, 6, APM.metal, wx, 16, wz);
+    const sock = new THREE.Mesh(new THREE.ConeGeometry(6.5, 22, 8, 1, true),
+      new THREE.MeshLambertMaterial({ color: 0xff7a29, side: THREE.DoubleSide }));
+    sock.rotation.z = -Math.PI / 2; sock.position.set(wx + 11, 30, wz);
+    grp.add(sock);
+  }
+
+  // ---------- radar / ILS glideslope ----------
+  if (!small) {
+    const rx = af.mil ? len * .38 : -len * .44, rz = zTerm + 40;
+    const dishBase = cyl(4, 7, 26, 8, APM.metal, rx, 15, rz);
+    const dish = new THREE.Mesh(new THREE.SphereGeometry(17, 12, 8, 0, Math.PI), APM.metal);
+    dish.rotation.x = -.7; dish.position.set(rx, 32, rz);
+    grp.add(dish);
+    const mast = cyl(1.2, 1.2, 34, 5, APM.metal, rx + 26, 20, rz + 10);
+  }
+
+  // ---------- perimeter fence ----------
+  {
+    const pts = [];
+    const fw = len / 2 + 200, fd = 900;
+    for (let x = -fw; x <= fw; x += 45) { pts.push([x, fd * .62]); pts.push([x, -fd * .62]); }
+    const inst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 14, 1.2), APM.fence, pts.length);
+    inst.frustumCulled = false;
+    const m4 = new THREE.Matrix4();
+    pts.forEach((p, i) => { m4.makeTranslation(p[0], 7, p[1]); inst.setMatrixAt(i, m4); });
+    inst.instanceMatrix.needsUpdate = true; grp.add(inst);
+    for (const zz of [fd * .62, -fd * .62]) {
+      for (const yy of [9, 13]) {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(fw * 2, .7, .7), APM.fence);
+        rail.position.set(0, yy, zz); grp.add(rail);
+      }
+    }
+    for (const xx of [-fw, fw]) {
+      for (const yy of [9, 13]) {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(.7, .7, fd * 1.24), APM.fence);
+        rail.position.set(xx, yy, 0); grp.add(rail);
+      }
+    }
+  }
+
+  // ---------- military extras ----------
+  if (af.mil) {
+    // hardened aircraft shelters
+    for (let i = 0; i < 6; i++) {
+      const hx = -len * .30 + (i % 3) * 150, hz = zTerm + 130 + Math.floor(i / 3) * 150;
+      const shell = new THREE.Mesh(new THREE.CylinderGeometry(34, 34, 78, 12, 1, false, 0, Math.PI), APM.milWall);
+      shell.rotation.z = Math.PI / 2; shell.rotation.y = Math.PI / 2;
+      shell.position.set(hx, 3, hz); grp.add(shell);
+      box(46, 30, 2, APM.dark, hx, 15, hz + 40);
+    }
+    // ammo bunkers
+    for (let i = 0; i < 5; i++) {
+      const bx2 = len * .30 + i * 62, bz2 = zTerm + 90;
+      box(48, 12, 26, APM.milWall, bx2, 9, bz2);
+      box(54, 4, 32, APM.milRoof, bx2, 16, bz2);
+    }
+    // parked jets on the apron
+    for (let i = 0; i < 5; i++) {
+      const jg = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 4.2, 40, 10).rotateZ(Math.PI / 2), ph('#6f7d88', 90));
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(18, 1.4, 34), ph('#7c8a95', 80));
+      wing.position.x = -2;
+      const tail = new THREE.Mesh(new THREE.BoxGeometry(3, 13, 16), ph('#6f7d88', 90));
+      tail.position.set(-16, 7, 0);
+      const canopy = new THREE.Mesh(new THREE.SphereGeometry(3, 10, 8).scale(2.4, .9, .9), ph('#204860', 160));
+      canopy.position.set(10, 3.4, 0);
+      jg.add(body, wing, tail, canopy);
+      jg.position.set(-apronW * .34 + i * 62, 9, zApronNear - 46 - (i % 2) * 52);
+      grp.add(jg);
+    }
+  } else if (!small) {
+    // airliner parked at the first stand
+    const ag = new THREE.Group();
+    const fus = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 80, 12).rotateZ(Math.PI / 2), ph('#eef1f4', 90));
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(7, 12, 10), ph('#eef1f4', 90));
+    nose.position.x = 40; nose.scale.set(1.3, 1, 1);
+    const wingA = new THREE.Mesh(new THREE.BoxGeometry(16, 2.2, 62), ph('#dfe4e8', 70));
+    wingA.position.set(-2, -2, 0);
+    const fin = new THREE.Mesh(new THREE.BoxGeometry(6, 20, 2), ph('#2f6f8f', 80));
+    fin.position.set(-32, 12, 0);
+    const engA = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 16, 10).rotateZ(Math.PI / 2), ph('#c9d2d9', 70));
+    engA.position.set(2, -6, 20);
+    const engB = engA.clone(); engB.position.z = -20;
+    ag.add(fus, nose, wingA, fin, engA, engB);
+    ag.position.set(-apronW * .5 + standGap * .75, 14, zApronNear - apronD * .40);
+    ag.rotation.y = Math.PI / 2;
+    grp.add(ag);
+  }
+
+  // ---------- landside: road, car park, hotel ----------
+  if (!small) {
+    const roadZ = zTerm + 108;
+    slab(apronW * .9, 34, APM.asphalt, -apronW * .06, 2.2, roadZ);
+    box(apronW * .9, .3, 1.4, APM.whiteLine, -apronW * .06, 2.45, roadZ - 8);
+    box(apronW * .9, .3, 1.4, APM.whiteLine, -apronW * .06, 2.45, roadZ + 8);
+    const carParkZ = roadZ + 110;
+    slab(apronW * .62, 96, APM.asphalt, -apronW * .16, 2.15, carParkZ);
+    for (let k = 0; k < 14; k++) {
+      box(1.8, .3, 30, APM.whiteLine, -apronW * .44 + k * (apronW * .58 / 13), 2.4, carParkZ);
+    }
+    // parked cars
+    {
+      const carGeo = new THREE.BoxGeometry(14, 7, 7);
+      carGeo.translate(0, 3.5, 0);
+      const cars = new THREE.InstancedMesh(carGeo, new THREE.MeshLambertMaterial({ color: 0xffffff }), 56);
+      cars.frustumCulled = false;
+      const m4 = new THREE.Matrix4(), cc = new THREE.Color();
+      const cols = [0xc94f4f, 0x2f5f8f, 0xd8d8d4, 0x2f3a42, 0xb89a3f, 0x3f7f5c];
+      for (let i = 0; i < 56; i++) {
+        const row = i % 2, col = Math.floor(i / 2);
+        m4.makeRotationY(Math.PI / 2);
+        m4.setPosition(-apronW * .44 + (col % 14) * (apronW * .58 / 13), 2.6, carParkZ - 24 + row * 30);
+        cars.setMatrixAt(i, m4);
+        cars.setColorAt(i, cc.setHex(cols[i % cols.length]));
+      }
+      cars.instanceMatrix.needsUpdate = true;
+      grp.add(cars);
+    }
+    // hotel / office block
+    const hx = apronW * .40;
+    box(120, 66, 54, APM.wall, hx, 36, zTerm + 150);
+    box(126, 5, 60, APM.roof, hx, 71, zTerm + 150);
+    box(112, 50, 2, APM.glass, hx, 40, zTerm + 178);
+    box(112, 50, 2, APM.glass, hx, 40, zTerm + 122);
+    // access road with lighting
+    for (let k = 0; k < 8; k++) {
+      cyl(1, 1.4, 24, 5, APM.metal, -apronW * .5 + k * (apronW * .13), 14, roadZ + 24);
+      const lm = new THREE.Mesh(new THREE.SphereGeometry(2.4, 6, 5), APM.amber);
+      lm.position.set(-apronW * .5 + k * (apronW * .13), 27, roadZ + 24);
+      grp.add(lm);
+    }
+  }
+
+  // ---------- town strip GA aircraft ----------
+  if (small) {
+    for (let i = 0; i < 3; i++) {
+      const g2 = new THREE.Group();
+      const fus = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 26, 8).rotateZ(Math.PI / 2), ph('#e7e9ea', 70));
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(6, 1.2, 30), ph('#dfe4e6', 60));
+      const tail = new THREE.Mesh(new THREE.BoxGeometry(2, 8, 10), ph('#e7e9ea', 60));
+      tail.position.set(-11, 5, 0);
+      const prop = new THREE.Mesh(new THREE.BoxGeometry(1, 12, 1), APM.dark);
+      prop.position.x = 14;
+      g2.add(fus, wing, tail, prop);
+      g2.position.set(-len * .16 + i * 42, 6, zApronNear - 40 - (i % 2) * 26);
+      g2.rotation.y = .4 + i * .3;
+      grp.add(g2);
+    }
+  }
+
+  grp.userData.kind = small ? 'strip' : (af.mil ? 'military' : 'international');
+}
+
+CITIES.forEach(buildCity);
+
+CITIES.forEach(buildCity);
+AIRFIELDS.forEach(buildAirfield);
+
+// ------------------------------------------------------------------
+const ctr = r => {
+  for (let k = 0; k < r.tr.length; k += 2) {
+    const q = r.tr[k], a = k / r.tr.length;
+    const o = pool(pT, tn++, () => new THREE.Sprite(new THREE.SpriteMaterial({ map: pf, transparent: true, depthWrite: false })));
+    o.position.set(q.x, q.alt == null ? ALT : q.alt, q.y);
+    o.scale.setScalar((q.ab ? 12 : 7) + (1 - a) * (q.ab ? 48 : 34));
+    o.material.color.setHex(q.ab ? 0x80e5ff : 0xffffff);
+    o.material.opacity = a * (q.ab ? .72 : .5);
+  }
+};
+
+const pR = [], pE = [], pB = [], pF = [], pC = [], pBal = [], pRad = [], gM = [], mats = {};
+let gc = null, lastF = null;
+const sph = new THREE.SphereGeometry(5, 7, 6);
+const bx = new THREE.BoxGeometry(6, 6, 6);
+const bm = c => mats[c] || (mats[c] = new THREE.MeshBasicMaterial({ color: c }));
+const pool = (a, i, mk) => a[i] || (a[i] = mk(), sc.add(a[i]), a[i]);
+const use = (a, n) => a.forEach((o, i) => o.visible = i < n);
+
+function arrow3(tx, ty, c) {
+  const v = new THREE.Vector3(tx, ALT, ty).project(cam3);
+  let dx = v.x * W / 2, dy = -v.y * H / 2;
+  const bh = v.z > 1;
+  if (bh) { dx = -dx; dy = -dy; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) dy = H; }
+  if (!bh && Math.abs(dx) < W / 2 - 30 && Math.abs(dy) < H / 2 - 30) return;
+  const a = Math.atan2(dy, dx), co = Math.cos(a), si = Math.sin(a);
+  const k = Math.min((W / 2 - 34) / Math.abs(co || 1e-9), (H / 2 - 34) / Math.abs(si || 1e-9));
+  g.save();
+  g.translate(W / 2 + co * k, H / 2 + si * k);
+  g.rotate(a);
+  g.fillStyle = c;
+  g.beginPath(); g.moveTo(15, 0); g.lineTo(-10, -10); g.lineTo(-10, 10); g.fill();
+  g.restore();
+}
+
+function drawSpeedEffects(f) {
+  if (!f || !f.pl) return;
+  const ratio = Math.max(0, (f.v - 680) / (f.pl.ab - 680));
+  if (ratio <= 0.05) return;
+
+  g.save();
+  const count = Math.floor(10 + ratio * 26);
+  g.strokeStyle = f.ab ? 'rgba(130, 230, 255, ' + (0.18 + ratio * 0.35) + ')' : 'rgba(255, 255, 255, ' + (0.12 + ratio * 0.25) + ')';
+  g.lineWidth = f.ab ? 2.5 : 1.6;
+  const now = performance.now() * 0.015;
+  for (let i = 0; i < count; i++) {
+    const ang = (i / count) * Math.PI * 2 + Math.sin(i * 7.1) * 0.2;
+    const pulse = (now + i * 19.3) % 100 / 100;
+    const minR = Math.min(W, H) * (0.34 - ratio * 0.08);
+    const maxR = Math.max(W, H) * 0.78;
+    const r1 = minR + pulse * (maxR - minR);
+    const r2 = r1 + 40 + ratio * 130;
+    g.beginPath();
+    g.moveTo(W / 2 + Math.cos(ang) * r1, H / 2 + Math.sin(ang) * r1);
+    g.lineTo(W / 2 + Math.cos(ang) * r2, H / 2 + Math.sin(ang) * r2);
+    g.stroke();
+  }
+  g.restore();
+}
+
+function drawMinimap() {
+  if (!me || state === 'attract') return;
+
+  const S = Math.min(194, Math.max(122, Math.round(Math.min(W, H) * 0.26)));
+  const Rm = S / 2;
+  const cx = W / 2;
+  const cy = H - (touch ? 104 : 20) - Rm;
+  const scale = Rm / 14500;
+
+  const px = me.x, pz = me.y;
+
+  g.save();
+  g.beginPath();
+  g.arc(cx, cy, Rm, 0, 6.283185);
+  g.fillStyle = 'rgba(6,15,26,.80)';
+  g.fill();
+  g.clip();
+
+  g.strokeStyle = 'rgba(127,180,222,.15)';
+  g.lineWidth = 1;
+  for (let i = 1; i <= 3; i++) {
+    g.beginPath(); g.arc(cx, cy, Rm * i / 3.4, 0, 6.283185); g.stroke();
+  }
+  g.beginPath();
+  g.moveTo(cx - Rm, cy); g.lineTo(cx + Rm, cy);
+  g.moveTo(cx, cy - Rm); g.lineTo(cx, cy + Rm);
+  g.stroke();
+
+  const mp = (wx, wz) => {
+    let dx = (wx - px) * scale, dz = (wz - pz) * scale;
+    const d = Math.hypot(dx, dz);
+    let clipped = false;
+    if (d > Rm - 10) { dx *= (Rm - 10) / d; dz *= (Rm - 10) / d; clipped = true; }
+    return [cx + dx, cy + dz, clipped];
+  };
+
+  g.font = '700 8.5px system-ui,sans-serif';
+  g.textAlign = 'center';
+  for (const c of CITIES) {
+    const [x, y, cl] = mp(c.x, c.z);
+    const isMajor = (c.blocks || 5) >= 7;
+    g.globalAlpha = cl ? .42 : .95;
+    g.fillStyle = isMajor ? 'rgba(175,190,210,.9)' : 'rgba(140,165,185,.8)';
+    g.beginPath(); g.arc(x, y, isMajor ? 5.5 : 3.8, 0, 6.283185); g.fill();
+    if (!cl || isMajor) {
+      g.fillStyle = isMajor ? '#eaf4ff' : '#b8d4ee';
+      g.fillText(c.n.toUpperCase(), x, y - (isMajor ? 9 : 7));
+    }
+    g.globalAlpha = 1;
+  }
+
+  for (const af of AIRFIELDS) {
+    const [x, y, cl] = mp(af.x, af.z);
+    g.globalAlpha = cl ? .42 : 1;
+    g.save();
+    g.translate(x, y); g.rotate(af.ang);
+    g.strokeStyle = af.mil ? '#ff9f1c' : '#06d6a0';
+    g.lineWidth = 2.6;
+    g.beginPath(); g.moveTo(-7, 0); g.lineTo(7, 0); g.stroke();
+    g.restore();
+    g.globalAlpha = 1;
+  }
+
+  if (course.length && mode !== 'dog') {
+    for (let i = 0; i < course.length; i++) {
+      const G = course[i];
+      const [x, y] = mp(G.x, G.y);
+      g.globalAlpha = (me.next === i) ? 1 : .4;
+      g.fillStyle = G.boost ? '#00f5d4' : '#ffd166';
+      g.beginPath(); g.arc(x, y, (me.next === i) ? 4 : 2.2, 0, 6.283185); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+
+  g.fillStyle = '#ff5d7a';
+  for (const e of en) { const [x, y] = mp(e.x, e.y); g.beginPath(); g.arc(x, y, 3, 0, 6.283185); g.fill(); }
+  if (mode === 'pvp') { pvpPlayers.forEach(p => { if (p.id === myPeerId) return; g.fillStyle = p.col || '#ef476f'; const [x, y] = mp(p.x, p.y); g.beginPath(); g.arc(x, y, 3.6, 0, 6.283185); g.fill(); }); }
+  for (const b of balloons) { const [x, y] = mp(b.x, b.y); g.fillStyle = b.col; g.beginPath(); g.arc(x, y, 2.4, 0, 6.283185); g.fill(); }
+  g.fillStyle = '#4cc9f0';
+  for (const rr of radars) { const [x, y] = mp(rr.x, rr.y); g.fillRect(x - 2, y - 2, 4, 4); }
+
+  g.save();
+  g.translate(cx, cy);
+  g.rotate(me.a);
+  g.fillStyle = '#ffd166';
+  g.beginPath();
+  g.moveTo(8.5, 0); g.lineTo(-6.5, -5.5); g.lineTo(-6.5, 5.5);
+  g.closePath(); g.fill();
+  g.restore();
+
+  g.restore();
+
+  g.beginPath(); g.arc(cx, cy, Rm, 0, 6.283185);
+  g.strokeStyle = 'rgba(127,180,222,.55)';
+  g.lineWidth = 2;
+  g.stroke();
+
+  g.fillStyle = 'rgba(143,176,204,.9)';
+  g.font = '700 10px system-ui,sans-serif';
+  g.textAlign = 'center';
+  g.fillText('N', cx, cy - Rm + 13);
+  g.fillStyle = 'rgba(143,176,204,.7)';
+  g.fillText('14.5 KM', cx, cy + Rm + 13);
+  g.textAlign = 'left';
+}
+
+function draw() {
+  const f = (me && state !== 'attract') ? me : racers[0];
+  if (!f) return;
+  if (f !== lastF) { lastF = f; cam.a = f.a; cam.x = f.x; cam.y = f.y; cam.alt = f.alt == null ? ALT : f.alt; }
+
+  cam.x += (f.x - cam.x) * .24;
+  cam.y += (f.y - cam.y) * .24;
+  cam.a += nrm(f.a - cam.a) * .11;
+  cam.alt += ((f.alt == null ? ALT : f.alt) - cam.alt) * .22;
+
+  let sxOff = 0, syOff = 0;
+  if (cam.shake > 0) {
+    sxOff = (Math.random() - 0.5) * cam.shake;
+    syOff = (Math.random() - 0.5) * cam.shake;
+    cam.shake *= 0.88;
+    if (cam.shake < 0.2) cam.shake = 0;
+  }
+  if (f.v > 1050) {
+    const vib = (f.v - 1050) / 350;
+    sxOff += (Math.random() - 0.5) * vib * 3.5;
+    syOff += (Math.random() - 0.5) * vib * 3.5;
+  }
+
+  const ca = Math.cos(cam.a), sa = Math.sin(cam.a);
+  const camDist = 205 + (f.ab ? 22 : 0);
+  cam3.position.set(cam.x - ca * camDist + sxOff, cam.alt + 82 + syOff, cam.y - sa * camDist);
+  cam3.lookAt(cam.x + ca * 200, cam.alt - 6, cam.y + sa * 200);
+
+  const speedNorm = f.pl ? Math.min(1.4, f.v / f.pl.max) : 0.6;
+  cam3.fov = 62 + speedNorm * 24;
+  cam3.updateProjectionMatrix();
+
+  gr.position.set(0, 0, 0);
+  sky.position.copy(cam3.position);
+  sunS.position.copy(cam3.position).addScaledVector(sunD, 10500);
+
+  if (gc !== course || gM.length !== course.length) {
+    gc = course;
+    gM.forEach(o => sc.remove(o));
+    gM.length = 0;
+    const n = course.length;
+    course.forEach((G, i) => {
+      const P = course[Math.max(i - 1, 0)];
+      const N = course[Math.min(i + 1, n - 1)];
+      const a = n > 1 ? Math.atan2(N.y - P.y, N.x - P.x) : (me ? me.a : 0);
+      const rad = G.rad || 165;
+      const o = new THREE.Mesh(
+        new THREE.TorusGeometry(rad, 12, 12, 44),
+        new THREE.MeshBasicMaterial({ color: G.boost ? 0x4cc9f0 : 0x3aa0ff })
+      );
+      o.position.set(G.x, ALT, G.y);
+      o.rotation.y = Math.PI / 2 - a;
+      sc.add(o);
+      gM.push(o);
+    });
+  }
+
+  const race = me && mode !== 'dog' && state !== 'attract';
+  gM.forEach((o, i) => {
+    const G = course[i];
+    const nx = race && (mode === 'free' ? i === 0 : me.next === i);
+    o.material.color.setHex(nx ? 0xffe14d : (G && G.boost ? 0x00f5d4 : 0x3aa0ff));
+    o.scale.setScalar(nx ? 1 + Math.sin(performance.now() / 130) * .06 : 1);
+  });
+
+  const ents = (mode === 'dog') ? (me && me.hp > 0 ? [me] : []) : racers;
+  ents.forEach((r, i) => {
+    const o = pool(pR, i, () => mkp(r.col, r.pl.type));
+    const u = o.userData;
+    if (u.type !== r.pl.type) {
+      sc.remove(o);
+      pR[i] = mkp(r.col, r.pl.type);
+      sc.add(pR[i]);
+    }
+    const obj = pR[i], ud = obj.userData;
+    ud.mat.color.set(r.col);
+    obj.position.set(r.x, 0, r.y);
+    obj.rotation.y = -r.a;
+
+    const alt = r.alt == null ? ALT : r.alt;
+    ud.m.position.y = alt + 7;
+    if (ud.sh) ud.sh.material.opacity = Math.max(0, 0.3 - alt / 2600);
+
+    ud.m.rotation.x += ((r.s || 0) * .9 - ud.m.rotation.x) * .16;
+    const tPitch = r.onGround ? 0 : (r.climb || 0) * 0.22;
+    ud.m.rotation.z += (tPitch - ud.m.rotation.z) * .12;
+
+    const thrust = r.ab ? 2.4 : (r.v / r.pl.max) * 1.1;
+    ud.flame.scale.set(1, thrust, 1);
+    ud.flame.position.x = -42 - thrust * 6;
+    ud.flameMat.color.setHex(r.ab ? 0x38bdf8 : 0xffa640);
+    if (r.v > 950) {
+      ud.shockMat.opacity = Math.min(0.42, (r.v - 950) / 600);
+      ud.shock.scale.setScalar(1 + Math.sin(performance.now() * 0.03) * 0.08);
+    } else {
+      ud.shockMat.opacity = 0;
+    }
+  });
+  use(pR, ents.length);
+
+  const remotePvp = (mode === 'pvp')
+    ? Array.from(pvpPlayers.values()).filter(p => p.id !== myPeerId)
+    : [];
+  const hostiles = (mode === 'pvp') ? remotePvp : en;
+
+  hostiles.forEach((e, i) => {
+    const pType = (mode === 'pvp') ? PL[e.pi || 0].type : (e.ace ? 'jet' : 'falcon');
+    const pCol = (mode === 'pvp') ? (e.col || '#ef476f') : (e.ace ? '#ff9f1c' : '#c1121f');
+    const o = pool(pE, i, () => mkp(pCol, pType));
+    if (o.userData.type !== pType) {
+      sc.remove(o);
+      pE[i] = mkp(pCol, pType);
+      sc.add(pE[i]);
+    }
+    const obj = pE[i];
+    obj.userData.mat.color.set(pCol);
+    obj.position.set(e.x, 0, e.y);
+    obj.rotation.y = -e.a;
+    obj.userData.m.position.y = (e.alt == null ? ALT : e.alt) + 7;
+  });
+  use(pE, hostiles.length);
+
+  balloons.forEach((b, i) => {
+    const o = pool(pBal, i, () => mkBalloon(b.col));
+    o.children[0].material.color.set(b.col);
+    o.position.set(b.x, (b.alt == null ? ALT : b.alt) + Math.sin(b.bob) * 24, b.y);
+  });
+  use(pBal, balloons.length);
+
+  radars.forEach((rad, i) => {
+    const o = pool(pRad, i, () => mkRadar());
+    o.position.set(rad.x, 0, rad.y);
+    o.userData.dish.rotation.y = rad.rot;
+  });
+  use(pRad, radars.length);
+
+  tn = 0;
+  ents.forEach(ctr);
+  hostiles.forEach(ctr);
+  use(pT, tn);
+
+  bl.forEach((b, i) => {
+    const o = pool(pB, i, () => new THREE.Mesh(sph, bm('#fff3a0')));
+    o.material = bm(b.o ? '#ff4d4d' : '#fff3a0');
+    o.position.set(b.x, b.alt == null ? ALT : b.alt, b.y);
+  });
+  use(pB, bl.length);
+
+  fx.forEach((p, i) => {
+    const o = pool(pF, i, () => new THREE.Mesh(bx, bm('#ffffff')));
+    o.material = bm(p.c);
+    o.position.set(p.x, ALT + (.6 - p.l) * 55, p.y);
+    o.scale.setScalar(Math.max(.25, p.l * 2.8));
+  });
+  use(pF, fx.length);
+
+  const C = 1400, ci = Math.floor(cam.x / C), cj = Math.floor(cam.y / C);
+  let n = 0, mn = 0, tnLand = 0, trnCount = 0;
+  for (let i = ci - 6; i <= ci + 6; i++) {
+    for (let j = cj - 6; j <= cj + 6; j++) {
+      const h = hs(i + 9, j + 4);
+      if (h > .5) {
+        const hi = hs(j, i) > .78;
+        const by = hi ? ALT + 260 + h * 110 : ALT - 320 + h * 160;
+        for (let k = 0; k < 5; k++) {
+          const q = hs(i * 7 + k, j * 3 + k);
+          const o = pool(pC, n++, () => new THREE.Sprite(cmat));
+          o.position.set(
+            i * C + h * 750 + (q - .5) * 520,
+            by + (hs(k, i + j) - .5) * 65,
+            j * C + hs(j, i) * 750 + (hs(j + k, i) - .5) * 520
+          );
+          o.scale.setScalar(460 + q * 380);
+        }
+      }
+      const lh = hs(i * 3 + 17, j * 5 + 23);
+      const lx = i * C + hs(i, j) * 900;
+      const lz = j * C + hs(j, i) * 900;
+      if (!nearSettlement(lx, lz, 1550)) {
+        if (lh > .72) {
+          if (lh > .82) {
+            const o = pool(pMtns, mn++, buildMountain);
+            o.position.set(lx, terrainHeight(lx, lz), lz);
+            const scXZ = 240 + lh * 340;
+            const scY = 180 + lh * 290;
+            o.scale.set(scXZ, scY, scXZ);
+          } else {
+            const o = pool(pTurbines, tnLand++, buildTurbine);
+            o.position.set(lx, terrainHeight(lx, lz), lz);
+            o.scale.setScalar(1.4);
+            if (o.userData.rotor) o.userData.rotor.rotation.z += 0.02;
+          }
+        } else if (lh > .42) {
+          const jungle = jungleBiome(lx, lz);
+          const o = pool(pTrees, trnCount++, jungle ? buildJungleTree : buildTree);
+          o.position.set(lx, terrainHeight(lx, lz), lz);
+          o.scale.setScalar(0.9 + (lh - 0.42) * 2.2);
+        }
+      }
+    }
+  }
+  use(pC, n);
+  use(pMtns, mn);
+  use(pTurbines, tnLand);
+  use(pTrees, trnCount);
+
+  rd.render(sc, cam3);
+
+  g.clearRect(0, 0, W, H);
+  if (state !== 'attract' && me) {
+    drawSpeedEffects(me);
+    if (mode === 'pvp') pvpPlayers.forEach(p => { if (p.id !== myPeerId) arrow3(p.x, p.y, p.col || '#ef476f'); });
+    else if (mode === 'dog') en.forEach(e => arrow3(e.x, e.y, '#ff6b6b'));
+    else if (mode === 'missions') {
+      const mis = MISSIONS[misIdx];
+      if (mis.type === 'slalom' || mis.type === 'gauntlet') {
+        if (course[me.next]) arrow3(course[me.next].x, course[me.next].y, '#ffd166');
+      } else if (mis.type === 'balloons') balloons.forEach(b => arrow3(b.x, b.y, b.col));
+      else if (mis.type === 'aces') en.forEach(e => arrow3(e.x, e.y, '#ff9f1c'));
+      else if (mis.type === 'radars') radars.forEach(r => arrow3(r.x, r.y, '#4cc9f0'));
+    } else if (mode === 'free') {
+      if (course[0]) arrow3(course[0].x, course[0].y, '#ffd166');
+      balloons.slice(0, 4).forEach(b => arrow3(b.x, b.y, '#4cc9f0'));
+      if (me.fuel < 35) {
+        let bestAf = AIRFIELDS[0], bestD = 1e9;
+        for (const af of AIRFIELDS) {
+          const d = Math.hypot(af.x - me.x, af.z - me.y);
+          if (d < bestD) { bestD = d; bestAf = af; }
+        }
+        arrow3(bestAf.x, bestAf.z, '#06d6a0');
+      }
+    } else if (state !== 'done' && course[me.next]) {
+      arrow3(course[me.next].x, course[me.next].y, '#ffd166');
+    }
+    drawMinimap();
+  }
+}
+
+
+// ==========================================
+// ONLINE PVP ARENA (WEBRTC PEERJS + BOTS)
+// ==========================================
+let peer = null, isHost = false, roomCode = '', myPeerId = '';
+let hostConn = null;
+const peerConns = new Map(); // host: peerId -> DataConnection
+const pvpPlayers = new Map(); // id -> { id, name, pi, col, x, y, a, v, alt, hp, kills, deaths, ab, tr, isBot, resp }
+let pvpGoal = 10, pvpSyncTimer = 0, pvpBotTimer = 0;
+
+const PVP_SPAWNS = [
+  { x: -3400, y: -2600, a: 0.6 },
+  { x:  3400, y:  2600, a: -2.5 },
+  { x: -3400, y:  2600, a: -0.6 },
+  { x:  3400, y: -2600, a: 2.5 },
+  { x:     0, y: -3800, a: Math.PI / 2 },
+  { x:     0, y:  3800, a: -Math.PI / 2 }
+];
+
+function genRoomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  for (let i = 0; i < 5; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+
+function addKillFeed(text, color = '#ffd166') {
+  const kf = $('#killfeed');
+  if (!kf) return;
+  const el = document.createElement('div');
+  el.className = 'kf-item';
+  el.style.borderLeftColor = color;
+  el.textContent = text;
+  kf.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .4s'; }, 3600);
+  setTimeout(() => el.remove(), 4100);
+}
+
+function cleanupPeer() {
+  try { if (hostConn) hostConn.close(); } catch (e) {}
+  peerConns.forEach(c => { try { c.close(); } catch (e) {} });
+  peerConns.clear();
+  try { if (peer) peer.destroy(); } catch (e) {}
+  peer = null; hostConn = null; isHost = false; roomCode = '';
+  pvpPlayers.clear();
+}
+
+function getCallsign() {
+  const raw = ($('#pvp-name').value || '').trim().replace(/[^a-zA-Z0-9 _-]/g, '');
+  return raw || ('Pilot-' + Math.floor(100 + Math.random() * 899));
+}
+
+function renderPvpRoster() {
+  const box = $('#pvp-roster');
+  if (!box) return;
+  const arr = Array.from(pvpPlayers.values());
+  box.innerHTML = arr.map(p =>
+    '<div><b style="color:' + p.col + '">' + p.name + '</b>' +
+    '<span class="pvp-tag">' + PL[p.pi].n.toUpperCase() + '</span>' +
+    (p.id === myPeerId ? '<span class="pvp-tag" style="color:#ffd166">YOU</span>' : '') +
+    '</div>'
+  ).join('') || '<div>Waiting for pilots...</div>';
+}
+
+function openPvpLobby() {
+  cleanupPeer();
+  $('#pvp-name').value = ld('ct_callsign', 'Viper');
+  $('#pvp-setup').style.display = 'flex';
+  $('#pvp-room-box').style.display = 'none';
+  $('#pvp-copy').style.display = 'none';
+  show('pvplobby');
+}
+
+function broadcastPvp(msgObj, excludeId = null) {
+  peerConns.forEach((conn, id) => {
+    if (id !== excludeId && conn && conn.open) {
+      try { conn.send(msgObj); } catch (e) {}
+    }
+  });
+}
+
+function sendToHost(msgObj) {
+  if (isHost) handlePvpPacket(myPeerId, msgObj);
+  else if (hostConn && hostConn.open) {
+    try { hostConn.send(msgObj); } catch (e) {}
+  }
+}
+
+function initHostRoom() {
+  if (typeof Peer === 'undefined') {
+    alert('Multiplayer SDK failed to load. Check internet connection.');
+    return;
+  }
+  const callsign = getCallsign();
+  sv('ct_callsign', callsign);
+  cleanupPeer();
+  isHost = true;
+  roomCode = genRoomCode();
+  $('#pvp-setup').style.display = 'none';
+  $('#pvp-room-box').style.display = 'flex';
+  $('#pvp-copy').style.display = '';
+  $('#pvp-code-disp').textContent = roomCode;
+  $('#pvp-start-btn').style.display = '';
+  $('#pvp-status').textContent = 'Opening room ' + roomCode + '...';
+
+  peer = new Peer('contrail-pvp-' + roomCode, { debug: 0 });
+  peer.on('open', id => {
+    myPeerId = id;
+    pvpPlayers.set(id, {
+      id, name: callsign, pi, col: PL[pi].col,
+      x: 0, y: 0, a: 0, v: 600, alt: 420, hp: 100, kills: 0, deaths: 0, ab: false, tr: [], isBot: false, resp: 0
+    });
+    $('#pvp-status').textContent = 'Room Live! Share code ' + roomCode + ' with friends.';
+    renderPvpRoster();
+  });
+
+  peer.on('connection', conn => {
+    conn.on('open', () => {
+      peerConns.set(conn.peer, conn);
+    });
+    conn.on('data', data => handlePvpPacket(conn.peer, data));
+    conn.on('close', () => {
+      const left = pvpPlayers.get(conn.peer);
+      peerConns.delete(conn.peer);
+      pvpPlayers.delete(conn.peer);
+      renderPvpRoster();
+      if (left) {
+        addKillFeed(left.name + ' left the arena', '#8fb0cc');
+        broadcastPvp({ t: 'roster', list: serializeRoster() });
+      }
+    });
+  });
+
+  peer.on('error', err => {
+    $('#pvp-status').textContent = 'Relay notice: ' + (err.type || err.message) + ' (You can still launch with AI rivals)';
+  });
+}
+
+function initJoinRoom() {
+  if (typeof Peer === 'undefined') {
+    alert('Multiplayer SDK failed to load. Check internet connection.');
+    return;
+  }
+  const code = ($('#pvp-join-code').value || '').trim().toUpperCase();
+  if (code.length < 4) { alert('Enter a valid 5-character room code.'); return; }
+  const callsign = getCallsign();
+  sv('ct_callsign', callsign);
+  cleanupPeer();
+  isHost = false;
+  roomCode = code;
+  $('#pvp-setup').style.display = 'none';
+  $('#pvp-room-box').style.display = 'flex';
+  $('#pvp-code-disp').textContent = roomCode;
+  $('#pvp-start-btn').style.display = 'none';
+  $('#pvp-status').textContent = 'Joining room ' + roomCode + '...';
+
+  peer = new Peer({ debug: 0 });
+  peer.on('open', id => {
+    myPeerId = id;
+    hostConn = peer.connect('contrail-pvp-' + roomCode, { reliable: false });
+    hostConn.on('open', () => {
+      $('#pvp-status').textContent = 'Connected! Waiting for host to launch match...';
+      hostConn.send({ t: 'hello', name: callsign, pi });
+    });
+    hostConn.on('data', data => handlePvpPacket('host', data));
+    hostConn.on('close', () => {
+      if (mode === 'pvp' && state !== 'done') {
+        state = 'done';
+        end('Host Disconnected', 'The room host ended the session.');
+      } else {
+        $('#pvp-status').textContent = 'Disconnected from host.';
+      }
+    });
+  });
+  peer.on('error', err => {
+    $('#pvp-status').textContent = 'Could not find room ' + roomCode + ' (' + (err.type || 'error') + ')';
+  });
+}
+
+function serializeRoster() {
+  return Array.from(pvpPlayers.values()).map(p => ({
+    id: p.id, name: p.name, pi: p.pi, col: p.col, isBot: !!p.isBot, kills: p.kills, deaths: p.deaths
+  }));
+}
+
+function spawnPvpPlayer(p, idx) {
+  const sp = PVP_SPAWNS[idx % PVP_SPAWNS.length];
+  p.x = sp.x + (Math.random() - 0.5) * 300;
+  p.y = sp.y + (Math.random() - 0.5) * 300;
+  p.a = sp.a;
+  p.v = PL[p.pi].max * 0.72;
+  p.alt = 420 + (idx % 3) * 140;
+  p.hp = 100;
+  p.tr = [];
+  p.resp = 0;
+}
+
+function launchPvpMatch() {
+  if (!isHost) return;
+  pvpGoal = parseInt($('#pvp-goal').value, 10) || 10;
+  const addBots = $('#pvp-bots').checked;
+
+  // Remove old bots first
+  for (const [k, v] of Array.from(pvpPlayers.entries())) {
+    if (v.isBot) pvpPlayers.delete(k);
+  }
+  if (addBots) {
+    const botNames = ['Maverick AI', 'Valkyrie AI', 'Spectre AI', 'Kestrel AI'];
+    let bi = 0;
+    while (pvpPlayers.size < 4 && bi < botNames.length) {
+      const bid = 'bot-' + bi;
+      const bpi = (bi + 1) % PL.length;
+      pvpPlayers.set(bid, {
+        id: bid, name: botNames[bi], pi: bpi, col: COL[bi % COL.length],
+        x: 0, y: 0, a: 0, v: 640, alt: 450, hp: 100, kills: 0, deaths: 0,
+        ab: false, tr: [], isBot: true, cool: 1 + Math.random(), resp: 0
+      });
+      bi++;
+    }
+  }
+
+  let idx = 0;
+  pvpPlayers.forEach(p => {
+    p.kills = 0; p.deaths = 0;
+    spawnPvpPlayer(p, idx++);
+  });
+
+  const startPayload = {
+    t: 'start',
+    goal: pvpGoal,
+    players: Array.from(pvpPlayers.values()).map(p => ({
+      id: p.id, name: p.name, pi: p.pi, col: p.col, x: p.x, y: p.y, a: p.a, v: p.v, alt: p.alt, hp: 100, kills: 0, deaths: 0, isBot: !!p.isBot
+    }))
+  };
+  broadcastPvp(startPayload);
+  enterPvpArena(startPayload);
+}
+
+function enterPvpArena(payload) {
+  mode = 'pvp';
+  clearEntities();
+  applySky('sunset');
+  pvpGoal = payload.goal || 10;
+  t = 0; score = 0;
+  $('#tc').style.display = touch ? 'flex' : 'none';
+  $('#freebar').style.display = 'none';
+  $('#pause-free').style.display = 'none';
+  $('#enext').style.display = 'none';
+  $('#fire').style.display = '';
+  $('#killfeed').innerHTML = '';
+  $('#pvp-board').style.display = 'flex';
+  $('#objbar').textContent = '';
+
+  pvpPlayers.clear();
+  payload.players.forEach(p => {
+    pvpPlayers.set(p.id, { ...p, tr: [], resp: 0 });
+  });
+
+  const mine = pvpPlayers.get(myPeerId) || payload.players[0];
+  me = mkr(0, PL[mine.pi], mine.col, mine.name, 0, 0);
+  me.x = mine.x; me.y = mine.y; me.a = mine.a; me.v = mine.v; me.alt = mine.alt; me.hp = 100;
+  racers = [me];
+  state = 'run';
+  cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
+  show('hud');
+  msg('ONLINE PVP ARENA', 2000, 'First to ' + pvpGoal + ' Kills · Room ' + roomCode);
+}
+
+function handlePvpPacket(fromId, msgObj) {
+  if (!msgObj || !msgObj.t) return;
+
+  if (isHost) {
+    if (msgObj.t === 'hello') {
+      const pIdx = Math.max(0, Math.min(PL.length - 1, msgObj.pi || 0));
+      const pObj = {
+        id: fromId,
+        name: (msgObj.name || 'Pilot').slice(0, 14),
+        pi: pIdx,
+        col: COL[(pvpPlayers.size) % COL.length],
+        x: 0, y: 0, a: 0, v: 620, alt: 440, hp: 100, kills: 0, deaths: 0, ab: false, tr: [], isBot: false, resp: 0
+      };
+      pvpPlayers.set(fromId, pObj);
+      renderPvpRoster();
+      broadcastPvp({ t: 'roster', list: serializeRoster() });
+      if (mode === 'pvp' && state === 'run') {
+        spawnPvpPlayer(pObj, pvpPlayers.size);
+        const conn = peerConns.get(fromId);
+        if (conn && conn.open) {
+          conn.send({
+            t: 'start',
+            goal: pvpGoal,
+            players: Array.from(pvpPlayers.values()).map(p => ({
+              id: p.id, name: p.name, pi: p.pi, col: p.col, x: p.x, y: p.y, a: p.a, v: p.v, alt: p.alt, hp: p.hp, kills: p.kills, deaths: p.deaths, isBot: !!p.isBot
+            }))
+          });
+        }
+      }
+    } else if (msgObj.t === 'state') {
+      const p = pvpPlayers.get(fromId);
+      if (p && p.resp <= 0) {
+        p.x = msgObj.x; p.y = msgObj.y; p.a = msgObj.a; p.v = msgObj.v; p.alt = msgObj.alt; p.ab = !!msgObj.ab;
+      }
+    } else if (msgObj.t === 'fire') {
+      broadcastPvp({ t: 'fire', id: fromId, x: msgObj.x, y: msgObj.y, vx: msgObj.vx, vy: msgObj.vy, alt: msgObj.alt }, fromId);
+      bl.push({ x: msgObj.x, y: msgObj.y, vx: msgObj.vx, vy: msgObj.vy, alt: msgObj.alt, l: 0.95, o: 1, ownerId: fromId });
+    } else if (msgObj.t === 'hit') {
+      applyPvpDamage(msgObj.targetId, fromId, msgObj.dmg || 14);
+    }
+  } else {
+    // Client side
+    if (msgObj.t === 'roster') {
+      pvpPlayers.clear();
+      msgObj.list.forEach(p => pvpPlayers.set(p.id, { ...p, tr: [] }));
+      renderPvpRoster();
+    } else if (msgObj.t === 'start') {
+      enterPvpArena(msgObj);
+    } else if (msgObj.t === 'snap') {
+      msgObj.list.forEach(s => {
+        if (s.id === myPeerId) {
+          const mine = pvpPlayers.get(myPeerId);
+          if (mine) { mine.kills = s.kills; mine.deaths = s.deaths; mine.hp = s.hp; }
+          if (me) me.hp = s.hp;
+          return;
+        }
+        let p = pvpPlayers.get(s.id);
+        if (!p) {
+          p = { id: s.id, name: s.name, pi: s.pi, col: s.col, tr: [], isBot: s.isBot };
+          pvpPlayers.set(s.id, p);
+        }
+        p.x = s.x; p.y = s.y; p.a = s.a; p.v = s.v; p.alt = s.alt;
+        p.hp = s.hp; p.kills = s.kills; p.deaths = s.deaths; p.ab = s.ab; p.resp = s.resp;
+      });
+    } else if (msgObj.t === 'fire') {
+      if (msgObj.id !== myPeerId) {
+        bl.push({ x: msgObj.x, y: msgObj.y, vx: msgObj.vx, vy: msgObj.vy, alt: msgObj.alt, l: 0.95, o: 1, ownerId: msgObj.id });
+      }
+    } else if (msgObj.t === 'kill') {
+      addKillFeed(msgObj.killer + ' ✈ ' + msgObj.victim, msgObj.col || '#ffd166');
+      boom(msgObj.x, msgObj.y, true);
+      if (msgObj.victimId === myPeerId && me) {
+        me.hp = 100;
+        spawnPvpPlayer(me, Math.floor(Math.random() * 6));
+        msg('SHOT DOWN · RESPAWNED', 1600, 'Eliminated by ' + msgObj.killer);
+      }
+    } else if (msgObj.t === 'win') {
+      state = 'done';
+      $('#pvp-board').style.display = 'none';
+      end(msgObj.winner + ' WINS THE ARENA!', 'Final Score: ' + msgObj.summary);
+    }
+  }
+}
+
+function applyPvpDamage(targetId, attackerId, dmg) {
+  if (!isHost || state !== 'run') return;
+  const victim = pvpPlayers.get(targetId);
+  const attacker = pvpPlayers.get(attackerId);
+  if (!victim || victim.resp > 0 || victim.hp <= 0) return;
+
+  victim.hp -= dmg;
+  if (victim.hp <= 0) {
+    victim.hp = 0;
+    victim.deaths = (victim.deaths || 0) + 1;
+    if (attacker && attacker.id !== victim.id) {
+      attacker.kills = (attacker.kills || 0) + 1;
+    }
+    const kName = attacker ? attacker.name : 'Arena Hazard';
+    const kCol = attacker ? attacker.col : '#ef476f';
+    addKillFeed(kName + ' ✈ ' + victim.name, kCol);
+    boom(victim.x, victim.y, true);
+
+    const killEvt = {
+      t: 'kill',
+      killer: kName,
+      victim: victim.name,
+      victimId: victim.id,
+      col: kCol,
+      x: victim.x,
+      y: victim.y
+    };
+    broadcastPvp(killEvt);
+
+    if (victim.id === myPeerId && me) {
+      spawnPvpPlayer(victim, Math.floor(Math.random() * 6));
+      me.x = victim.x; me.y = victim.y; me.a = victim.a; me.v = victim.v; me.alt = victim.alt; me.hp = 100;
+      msg('SHOT DOWN · RESPAWNED', 1600, 'Eliminated by ' + kName);
+    } else {
+      spawnPvpPlayer(victim, Math.floor(Math.random() * 6));
+    }
+
+    if (attacker && attacker.kills >= pvpGoal) {
+      const summary = Array.from(pvpPlayers.values())
+        .sort((a, b) => b.kills - a.kills)
+        .map(p => p.name + ' (' + p.kills + ')')
+        .join(' · ');
+      broadcastPvp({ t: 'win', winner: attacker.name, summary });
+      state = 'done';
+      $('#pvp-board').style.display = 'none';
+      end(attacker.name + ' WINS THE ARENA!', 'Final Score: ' + summary);
+    }
+  }
+}
+
+function updatePvp(dt) {
+  if (state !== 'run' || !me) return;
+  t += dt;
+  step(me, dt);
+
+  // Arena soft boundary turn-back
+  const distCenter = Math.hypot(me.x, me.y);
+  if (distCenter > 7500) {
+    const backAng = Math.atan2(-me.y, -me.x);
+    me.a += nrm(backAng - me.a) * Math.min(1, dt * 2.5);
+  }
+
+  // Sync own state into pvpPlayers
+  const mine = pvpPlayers.get(myPeerId);
+  if (mine) {
+    mine.x = me.x; mine.y = me.y; mine.a = me.a; mine.v = me.v; mine.alt = me.alt; mine.ab = me.ab;
+    if (!isHost) me.hp = mine.hp;
+    else mine.hp = me.hp;
+  }
+
+  // Player cannons in PvP
+  me.cool -= dt;
+  if (F() && me.cool <= 0) {
+    me.cool = 0.11;
+    const bulletSpd = 1950 + me.v * 0.85;
+    for (const s of [-11, 11]) {
+      const bx0 = me.x - Math.sin(me.a) * s;
+      const by0 = me.y + Math.cos(me.a) * s;
+      const vx0 = Math.cos(me.a) * bulletSpd;
+      const vy0 = Math.sin(me.a) * bulletSpd;
+      bl.push({ x: bx0, y: by0, vx: vx0, vy: vy0, alt: me.alt, l: 0.95, o: 0, ownerId: myPeerId });
+      sendToHost({ t: 'fire', x: bx0, y: by0, vx: vx0, vy: vy0, alt: me.alt });
+    }
+  }
+
+  // Host simulates AI rival bots
+  if (isHost) {
+    pvpPlayers.forEach(p => {
+      if (!p.isBot) return;
+      // Pick nearest non-self target
+      let target = null, bd = 1e9;
+      pvpPlayers.forEach(cand => {
+        if (cand.id === p.id) return;
+        const d = Math.hypot(cand.x - p.x, cand.y - p.y);
+        if (d < bd) { bd = d; target = cand; }
+      });
+      if (target) {
+        const desired = Math.atan2(target.y - p.y, target.x - p.x);
+        const diff = nrm(desired - p.a);
+        p.a += Math.max(-2.1 * dt, Math.min(2.1 * dt, diff));
+        p.alt += (target.alt - p.alt) * Math.min(1, dt * 1.1);
+        p.cool = (p.cool || 0) - dt;
+        if (Math.abs(diff) < 0.15 && bd < 1100 && p.cool <= 0) {
+          p.cool = 0.95;
+          const bSpd = 1550 + p.v * 0.5;
+          const vx = Math.cos(p.a) * bSpd, vy = Math.sin(p.a) * bSpd;
+          bl.push({ x: p.x, y: p.y, vx, vy, alt: p.alt, l: 0.95, o: 1, ownerId: p.id });
+          broadcastPvp({ t: 'fire', id: p.id, x: p.x, y: p.y, vx, vy, alt: p.alt });
+        }
+      }
+      if (Math.hypot(p.x, p.y) > 7000) {
+        p.a += nrm(Math.atan2(-p.y, -p.x) - p.a) * dt * 2.5;
+      }
+      p.x += Math.cos(p.a) * p.v * dt;
+      p.y += Math.sin(p.a) * p.v * dt;
+    });
+  }
+
+  // Update contrails & bullets
+  pvpPlayers.forEach(p => {
+    if (p.id === myPeerId) return;
+    if (!p.tr) p.tr = [];
+    p.tr.push({ x: p.x, y: p.y, ab: !!p.ab, alt: p.alt == null ? 360 : p.alt });
+    if (p.tr.length > 45) p.tr.shift();
+  });
+
+  for (const b of bl) {
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    b.l -= dt;
+    if (b.ownerId === myPeerId) {
+      pvpPlayers.forEach(p => {
+        if (p.id === myPeerId || b.l <= 0) return;
+        if (Math.hypot(b.x - p.x, b.y - p.y) < 42 && Math.abs((b.alt || 360) - (p.alt || 360)) < 140) {
+          b.l = 0;
+          spark(b.x, b.y, '#ffd166', 8);
+          sendToHost({ t: 'hit', targetId: p.id, dmg: 16 });
+        }
+      });
+    } else {
+      if (Math.hypot(b.x - me.x, b.y - me.y) < 34 && Math.abs((b.alt || 360) - me.alt) < 120) {
+        b.l = 0;
+        spark(b.x, b.y, '#ff6b6b', 7);
+        cam.shake = Math.max(cam.shake, 6);
+        if (isHost) applyPvpDamage(myPeerId, b.ownerId, 14);
+      }
+    }
+  }
+  bl = bl.filter(b => b.l > 0);
+
+  // Network snapshot broadcast (20 Hz)
+  pvpSyncTimer += dt;
+  if (pvpSyncTimer >= 0.05) {
+    pvpSyncTimer = 0;
+    if (isHost) {
+      const list = Array.from(pvpPlayers.values()).map(p => ({
+        id: p.id, name: p.name, pi: p.pi, col: p.col,
+        x: Math.round(p.x), y: Math.round(p.y), a: +p.a.toFixed(3),
+        v: Math.round(p.v), alt: Math.round(p.alt),
+        hp: Math.round(p.hp), kills: p.kills || 0, deaths: p.deaths || 0,
+        ab: !!p.ab, isBot: !!p.isBot
+      }));
+      broadcastPvp({ t: 'snap', list });
+    } else {
+      sendToHost({
+        t: 'state',
+        x: Math.round(me.x), y: Math.round(me.y), a: +me.a.toFixed(3),
+        v: Math.round(me.v), alt: Math.round(me.alt), ab: !!me.ab
+      });
+    }
+  }
+
+  // Update HUD & Live Leaderboard
+  const machNum = (me.v / 620).toFixed(2);
+  const kmh = Math.round(me.v * 1.45);
+  const badge = $('#mach');
+  badge.textContent = 'MACH ' + machNum;
+  badge.className = 'mach-badge' + (machNum >= 2.0 ? ' hyper' : (machNum >= 1.0 ? ' super' : ''));
+  const myStats = pvpPlayers.get(myPeerId) || { kills: 0, deaths: 0 };
+  $('#h1').textContent = 'PVP ARENA · ROOM ' + roomCode;
+  $('#h2').textContent = 'KILLS ' + (myStats.kills || 0) + '/' + pvpGoal + ' · ' + kmh + ' KM/H · ALT ' + Math.round(me.alt);
+  $('#h3').textContent = 'HULL ' + Math.max(0, Math.ceil(me.hp)) + '%';
+  $('#objbar').textContent = 'ONLINE DOGFIGHT · FIRST TO ' + pvpGoal + ' KILLS';
+
+  const board = $('#pvp-board');
+  if (board) {
+    const sorted = Array.from(pvpPlayers.values()).sort((a, b) => (b.kills || 0) - (a.kills || 0));
+    board.innerHTML = '<div style="color:#ffd166;margin-bottom:3px;letter-spacing:.06em">LEADERBOARD (GOAL ' + pvpGoal + ')</div>' +
+      sorted.map((p, idx) =>
+        '<div style="display:flex;justify-content:space-between;gap:12px">' +
+        '<span style="color:' + p.col + '">' + (idx + 1) + '. ' + p.name + '</span>' +
+        '<span>' + (p.kills || 0) + ' K / ' + (p.deaths || 0) + ' D</span></div>'
+      ).join('');
+  }
+}
+
+$('#pvp-host-btn').addEventListener('click', initHostRoom);
+$('#pvp-join-btn').addEventListener('click', initJoinRoom);
+$('#pvp-start-btn').addEventListener('click', launchPvpMatch);
+$('#pvp-copy').addEventListener('click', () => {
+  if (roomCode && navigator.clipboard) {
+    navigator.clipboard.writeText(roomCode);
+    $('#pvp-copy').textContent = 'COPIED!';
+    setTimeout(() => { $('#pvp-copy').textContent = 'COPY CODE'; }, 1400);
+  }
+});
+$('#pvp-back-btn').addEventListener('click', () => {
+  cleanupPeer();
+  menus();
+  show('modes');
+});
+
+// ==========================================
+// MENUS & UI BINDINGS
+// ==========================================
+const bar = (l, v) => '<div class="st"><span>' + l + '</span><i style="width:' + Math.round(Math.min(1, v) * 95) + 'px"></i></div>';
+
+function menus() {
+  $('#mrow').innerHTML = Object.entries(MODES).map(([k, m]) => {
+    let tag = '';
+    if (k === 'missions') {
+      const totalStars = MISSIONS.reduce((acc, ms) => acc + ld('ct_mis_' + ms.id, 0), 0);
+      tag = 'Stars Earned: ' + totalStars + ' / ' + (MISSIONS.length * 3);
+    } else if (k === 'pvp') {
+      tag = 'WebRTC P2P Room Codes · Killfeed · Leaderboard';
+    } else if (k === 'free') {
+      tag = '14 Cities & Towns · 10 Runways · Fuel & Supplies';
+    } else if (k === 'dog') {
+      const b = ld('ct_b_dog', 0);
+      tag = b ? 'Best Score ' + b : 'Not played yet';
+    } else {
+      const b = ld('ct_b_' + k, 0);
+      tag = (b && b < 1e9) ? 'Best ' + fmt(b) : 'No time set';
+    }
+    return '<button class="card" data-m="' + k + '"><div><b>' + m.n + '</b><span>' + m.d + '</span></div><em>' + tag + '</em></button>';
+  }).join('');
+
+  $('#misrow').innerHTML = MISSIONS.map((ms, idx) => {
+    const st = ld('ct_mis_' + ms.id, 0);
+    const stars = '★'.repeat(st) + '☆'.repeat(3 - st);
+    return '<button class="card" data-mis="' + idx + '"><div><b>' + ms.n + '</b><span>' + ms.d + '</span></div><em>' + stars + ' · Par ' + ms.time + 's</em></button>';
+  }).join('');
+
+  $('#prow').innerHTML = PL.map((p, i) =>
+    '<button class="card' + (i === pi ? ' sel' : '') + '" data-p="' + i + '">' +
+    '<div><b style="color:' + p.col + '">' + p.n + '</b><span>' + p.d + '</span></div>' +
+    '<div>' +
+    bar('Top Speed', p.max / 1150) +
+    bar('Afterburner', p.ab / 1750) +
+    bar('Agility', p.turn / 3.35) +
+    bar('Accel', p.acc / 1.75) +
+    '</div></button>'
+  ).join('');
+}
+
+function showLaunch() {
+  $('#lrow').innerHTML =
+    '<button class="card" data-l="sky"><div><b>Airborne (Port Aurora)</b><span>Start at 900 m cruising above Port Aurora with the skyline ahead.</span></div><em>IN THE SKY</em></button>' +
+    AIRFIELDS.map((af, i) =>
+      '<button class="card" data-l="af' + i + '"><div><b>' + af.n + '</b><span>' +
+      (af.mil ? 'Military airbase' : ('Serves ' + af.city)) +
+      ' — takeoff roll, refueling, repairs & supplies.</span></div><em>RUNWAY</em></button>'
+    ).join('');
+  show('launch');
+}
+
+function pause() {
+  if (state === 'pause') { state = prev; show('hud'); return; }
+  if (state === 'run' || state === 'count') { prev = state; state = 'pause'; show('hud', 'pause'); }
+}
+
+$('#enext').addEventListener('click', () => {
+  if (mode === 'missions' && misIdx < MISSIONS.length - 1) start('missions', misIdx + 1);
+});
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-m],[data-mis],[data-p],[data-go],[data-l]');
+  if (!c) return;
+  if (c.dataset.m) {
+    if (c.dataset.m === 'missions') { menus(); show('missions'); }
+    else if (c.dataset.m === 'free') { showLaunch(); }
+    else if (c.dataset.m === 'pvp') { openPvpLobby(); }
+    else start(c.dataset.m);
+  } else if (c.dataset.l) {
+    start('free', 0, c.dataset.l);
+  } else if (c.dataset.mis !== undefined) {
+    start('missions', +c.dataset.mis);
+  } else if (c.dataset.p !== undefined) {
+    pi = +c.dataset.p;
+    sv('ct_p', pi);
+    menus();
+  } else {
+    const a = c.dataset.go;
+    if (a === 'retry') { if (mode === 'pvp') { if (isHost) launchPvpMatch(); else openPvpLobby(); } else start(mode, misIdx); }
+    else if (a === 'resume' || a === 'pause') pause();
+    else if (a === 'quit') { cleanupPeer(); $('#pvp-board').style.display = 'none'; attract(); menus(); show('modes'); }
+    else { menus(); show(a); }
+  }
+});
+
+let last = 0;
+function loop(ts) {
+  const dt = Math.min(.05, (ts - last) / 1000 || 0);
+  last = ts;
+  if (state !== 'pause') upd(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+
+menus();
+attract();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
