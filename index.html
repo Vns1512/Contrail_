@@ -68,13 +68,6 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
 .st span{width:64px;font-size:12px}
 .st i{display:block;height:6px;background:var(--acc);border-radius:3px}
 
-#room input{font:inherit;color:var(--fg);background:rgba(8,20,34,.9);border:2px solid #3a5f80;border-radius:10px;padding:13px 16px;width:min(280px,78vw);text-align:center;letter-spacing:.12em;text-transform:uppercase;outline:none;user-select:text;touch-action:auto}
-#room input:focus{border-color:var(--acc)}
-#roomcode{font-size:clamp(28px,7vw,46px);font-weight:900;letter-spacing:.22em;color:var(--acc)}
-#roomplayers{width:min(520px,92vw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.room-player{padding:10px 12px;background:rgba(10,24,40,.86);border:1px solid #3a5f80;border-radius:9px;font-weight:700}
-.room-player.blue{border-color:#4cc9f0;color:#9be7ff}.room-player.red{border-color:#ef476f;color:#ff9ab1}
-#roomstatus{min-height:22px;color:var(--acc);font-size:14px}
 /* HUD */
 #hud{
   pointer-events:none;justify-content:space-between;align-items:stretch;
@@ -121,6 +114,48 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
   text-shadow:0 2px 8px #000;pointer-events:none;
 }
 
+
+/* Online PvP Lobby & Feed */
+.pvp-panel{
+  background:var(--pn);border:2px solid #3a5f80;border-radius:16px;
+  padding:20px;max-width:560px;width:100%;display:flex;flex-direction:column;gap:12px;
+}
+.pvp-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.pvp-in{
+  font:inherit;font-weight:700;color:var(--fg);background:#071322;
+  border:2px solid #3a5f80;border-radius:10px;padding:11px 14px;
+  text-align:center;letter-spacing:.08em;min-width:170px;outline:none;
+}
+.pvp-in:focus{border-color:var(--acc)}
+.pvp-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:26px;font-weight:900;letter-spacing:.18em;color:var(--acc);
+  background:#06101d;border:2px dashed #4cc9f0;border-radius:12px;
+  padding:10px 20px;user-select:all;cursor:pointer;
+}
+.pvp-roster{
+  display:flex;flex-direction:column;gap:6px;text-align:left;
+  background:rgba(5,12,22,.6);border-radius:10px;padding:10px 14px;font-size:14px;
+}
+.pvp-tag{
+  display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:800;
+  background:rgba(76,201,240,.2);color:#4cc9f0;margin-left:6px;
+}
+#killfeed{
+  position:fixed;right:16px;top:76px;display:flex;flex-direction:column;gap:5px;
+  align-items:flex-end;pointer-events:none;z-index:6;font-size:12.5px;font-weight:800;
+}
+.kf-item{
+  background:rgba(8,20,34,.82);border-left:3px solid var(--acc);
+  padding:5px 10px;border-radius:6px;text-shadow:0 1px 3px #000;
+}
+#pvp-board{
+  position:fixed;left:16px;top:76px;display:none;flex-direction:column;gap:4px;
+  background:rgba(8,20,34,.72);border:1px solid rgba(127,180,222,.32);
+  border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;
+  pointer-events:none;z-index:6;min-width:175px;text-align:left;
+}
+
 /* Touch Controls */
 #tc{
   display:none;position:absolute;left:0;right:0;bottom:14px;
@@ -160,26 +195,6 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
   <div class="row" id="mrow"></div>
   <button class="btn" data-go="home">BACK</button>
 </div>
-<div class="scr dim" id="room">
-  <h2>Online Capture the Flag</h2>
-  <p>Create a private room and invite friends with a six-character code, or enter a code to join.</p>
-  <input id="pilotname" maxlength="16" placeholder="PILOT NAME" aria-label="Pilot name">
-  <button class="btn p" id="create-room">CREATE ROOM</button>
-  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center">
-    <input id="join-code" maxlength="6" placeholder="ROOM CODE" aria-label="Room code">
-    <button class="btn" id="join-room">JOIN ROOM</button>
-  </div>
-  <div id="roomstatus">Create a room or enter a friend's code.</div>
-  <div id="roomlobby" style="display:none;flex-direction:column;align-items:center;gap:12px;width:100%">
-    <div style="font-size:12px;color:var(--mut);font-weight:800;letter-spacing:.15em">SHARE THIS ROOM CODE</div>
-    <div id="roomcode">------</div>
-    <div id="roomplayers"></div>
-    <div id="roomcount" style="color:var(--mut)">0 / 8 PILOTS</div>
-    <button class="btn p" id="start-room" style="display:none">START MATCH</button>
-  </div>
-  <button class="btn" id="leave-room" style="display:none">LEAVE ROOM</button>
-  <button class="btn" data-go="modes">BACK</button>
-</div>
 
 <!-- Launch Options (Free Flight) -->
 <div class="scr dim" id="launch">
@@ -214,7 +229,6 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
     <b>Altitude:</b> <b>Q / PageUp</b> climb · <b>E / PageDown</b> descend<br>
     <b>Airbrake:</b> ▼ or S &nbsp;|&nbsp; <b>Cannons:</b> Space or <b>FIRE</b><br>
     <b>Takeoff:</b> Hold BOOST / W on any runway, then press Q above 250 kt<br>
-    <b>Online CTF:</b> Join Blue or Red, steal the opposing flag and return to your base. Space/FIRE shoots rival aircraft; you respawn after being shot down.<br>
     <b>Landing, Fuel & Supplies:</b> Descend to any city or town runway at low speed to touch down, brake to a stop, and automatically refuel, repair hull, and restock supplies (or press <b>F</b> on ground)<br>
     <b>Free Flight Hotkeys:</b> <b>B</b> Balloons · <b>R</b> Ring · <b>T</b> Sky · <b>P</b> Plane
   </p>
@@ -243,6 +257,8 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
       <button class="btn sm" style="pointer-events:auto;padding:8px 14px;font-size:15px" data-go="pause">❚❚</button>
     </div>
   </div>
+  <div id="pvp-board"></div>
+  <div id="killfeed"></div>
   <div id="big"></div>
   <div id="subbig"></div>
   <div id="tc">
@@ -261,6 +277,41 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
       <button data-k="Space" id="fire">FIRE</button>
     </div>
   </div>
+</div>
+
+
+<!-- Online PvP Lobby Screen -->
+<div class="scr dim" id="pvplobby">
+  <h2>Online PvP Dogfight Arena</h2>
+  <p>Create a live multiplayer room and share your 5-character Room Code, or join a friend's room directly over WebRTC P2P. Optional AI wingmen/bots can fill empty slots.</p>
+  <div class="pvp-panel">
+    <div class="pvp-row">
+      <input class="pvp-in" id="pvp-name" maxlength="14" placeholder="CALLSIGN" value="Viper">
+      <button class="btn sm" id="pvp-copy" style="display:none">COPY CODE</button>
+    </div>
+    <div id="pvp-setup" class="pvp-row">
+      <button class="btn p" id="pvp-host-btn">HOST MATCH</button>
+      <input class="pvp-in" id="pvp-join-code" maxlength="6" placeholder="ROOM CODE" style="text-transform:uppercase;width:150px;min-width:130px">
+      <button class="btn" id="pvp-join-btn">JOIN ROOM</button>
+    </div>
+    <div id="pvp-room-box" style="display:none;flex-direction:column;gap:10px;align-items:center">
+      <div>ROOM CODE: <span class="pvp-code" id="pvp-code-disp">-----</span></div>
+      <div id="pvp-status" style="color:#4cc9f0;font-weight:700;font-size:13.5px">Connecting to signaling relay...</div>
+      <div class="pvp-roster" id="pvp-roster" style="width:100%;box-sizing:border-box"></div>
+      <div class="pvp-row">
+        <label style="font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="pvp-bots" checked> Fill Arena with Rival Bots
+        </label>
+        <select class="pvp-in" id="pvp-goal" style="min-width:140px;padding:7px 10px;font-size:13px">
+          <option value="5">First to 5 Kills</option>
+          <option value="10" selected>First to 10 Kills</option>
+          <option value="15">First to 15 Kills</option>
+        </select>
+      </div>
+      <button class="btn p" id="pvp-start-btn">LAUNCH PVP ARENA</button>
+    </div>
+  </div>
+  <button class="btn" id="pvp-back-btn">BACK</button>
 </div>
 
 <!-- Pause Screen -->
@@ -287,7 +338,7 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="/socket.io/socket.io.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const cv = $('#c'), g = cv.getContext('2d');
@@ -315,8 +366,8 @@ const MODES = {
   race:     { n: 'Air Race',    d: 'Three high-speed laps around the sky circuit against five rival pilots.', gates: 'loop', laps: 3, ai: 5 },
   trial:    { n: 'Time Trial',  d: 'Fly solo at supersonic speeds and chase your personal best lap record.', gates: 'loop', laps: 3, ai: 0 },
   sprint:   { n: 'Sprint',      d: 'All-out drag run through 14 gates. Beat three rivals to the finish line.', gates: 'line', laps: 1, ai: 3 },
-  dog:      { n: 'Dogfight',    d: 'Endless aerial combat against escalating waves of enemy fighters.' },
-  pvp:      { n: 'Online Capture the Flag', d: 'Join a live 2-team aerial battle. Steal the enemy flag, return it to base, and shoot down rival pilots.' }
+  pvp:      { n: 'Online PvP',  d: 'Live WebRTC multiplayer dogfight arena with room codes, killfeed & rival bots.' },
+  dog:      { n: 'Dogfight',    d: 'Endless aerial combat against escalating waves of enemy fighters.' }
 };
 
 const MISSIONS = [
@@ -402,11 +453,6 @@ let LAPS = 1, mt, skyPreset = 'day';
 let abDoubleTap = 0, lastUpTap = 0, abToggle = false;
 let machBoomPlayed = false;
 let serviceCooldown = 0;
-let net = null, netId = null, netTeam = null, netPlayers = [], netFlags = null, netScore = { red: 0, blue: 0 }, netSendAt = 0, netFireAt = 0;
-/* ===== CHANGED: 3D mirrors for remote pilots + both team flags ===== */
-const netPlayer3D = new Map();   // id -> { root, tx, ty, ta, tAlt, tab, lastHp }
-const netFlag3D = { blue: null, red: null };
-/* ===== END CHANGED ===== */
 
 // Input handling
 const K = {};
@@ -521,9 +567,6 @@ function clearEntities() {
   course = []; racers = []; en = []; bl = []; fx = [];
   balloons = []; radars = []; boostPads = [];
   abDoubleTap = 0; abToggle = false; machBoomPlayed = false;
-  /* ===== CHANGED: drop any lingering 3D mirrors when a match/scene changes ===== */
-  clearNet3D();
-  /* ===== END CHANGED ===== */
 }
 
 function serviceAircraft(forceMsg = false) {
@@ -570,18 +613,6 @@ function start(k, mIdx = 0, opt = null) {
 
   if (k === 'missions') {
     startMission(mIdx);
-    return;
-  }
-
-  if (k === 'pvp') {
-    LAPS = 0; applySky('day');
-    $('#fire').style.display = '';
-    me = mkr(0, PL[pi], PL[pi].col, 'You', 0, 0);
-    me.v = PL[pi].max * 0.72; me.alt = 650; me.hp = 100;
-    racers = [me]; state = 'run';
-    cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
-    show('hud');
-    msg('ONLINE CAPTURE THE FLAG', 1800, 'Match in progress. Capture the enemy flag!');
     return;
   }
 
@@ -635,77 +666,6 @@ function start(k, mIdx = 0, opt = null) {
   cam.x = me.x; cam.y = me.y; cam.a = me.a;
   cam.alt = me.alt == null ? 360 : me.alt;
   show('hud');
-}
-
-function ensurePvpConnection() {
-  if (typeof io !== 'function') { $('#roomstatus').textContent='SERVER LIBRARY NOT LOADED · Open the hosted Render website.'; return false; }
-  if (!net) {
-    net = io({ transports: ['websocket', 'polling'] });
-    net.on('connect_error', () => { $('#roomstatus').textContent='SERVER CONNECTION FAILED · Check the Render service.'; });
-    net.on('ctf:lobby', data => renderRoomLobby(data));
-    net.on('ctf:error', data => { $('#roomstatus').textContent=(data && data.message)||'Something went wrong.'; });
-    net.on('ctf:gameStarted', data => {
-      start('pvp');
-      /* ===== CHANGED: wipe any stale remote models before the fresh match starts ===== */
-      clearNet3D();
-      /* ===== END CHANGED ===== */
-      netId=data.id; netTeam=data.team;
-      me.x=data.spawn.x; me.y=data.spawn.y; me.a=data.spawn.a;
-      me.alt=650; me.hp=100; me.v=PL[pi].max*.72;
-      me.col=netTeam==='blue'?'#4cc9f0':'#ef476f'; me.name='YOU';
-      $('#roomstatus').textContent='MATCH STARTED';
-    });
-    net.on('ctf:state', data => {
-      if (mode !== 'pvp') return;
-      netPlayers=(data.players||[]).filter(x=>x.id!==netId).map(x=>({
-        id:x.id,x:x.x,y:x.y,a:x.a,v:x.v,alt:x.alt,hp:x.hp,team:x.team,
-        col:x.team==='blue'?'#4cc9f0':'#ef476f',pl:PL[Math.max(0,Math.min(2,x.plane||0))],
-        name:x.name||'Pilot',tr:[],s:0,ab:!!x.ab,onGround:false,climb:0
-      }));
-      netFlags=data.flags; netScore=data.score||netScore;
-      if(data.you&&me){me.hp=data.you.hp;if(data.you.respawn){me.x=data.you.x;me.y=data.you.y;me.a=data.you.a;me.alt=650;me.v=PL[pi].max*.72;me.hp=100;msg('RESPAWNED',1500);}}
-      if(data.winner){state='done';end(data.winner.toUpperCase()+' TEAM WINS','Capture the flag match complete.');}
-    });
-    net.on('ctf:hit',data=>{if(mode==='pvp'&&data.target===netId){cam.shake=12;spark(me.x,me.y,'#ff6b6b',10);}});
-    net.on('ctf:message',data=>{if(mode==='pvp')msg(data.text,1800);});
-  }
-  if (!net.connected) net.connect();
-  return true;
-}
-function createPvpRoom() {
-  if(!ensurePvpConnection())return;
-  const name=$('#pilotname').value.trim();
-  const send=()=>net.emit('ctf:create',{plane:pi,name});
-  if(net.connected)send();else net.once('connect',send);
-  $('#roomstatus').textContent='Creating your room…';
-}
-function joinPvpRoom() {
-  if(!ensurePvpConnection())return;
-  const code=$('#join-code').value.trim().toUpperCase();
-  if(code.length!==6){$('#roomstatus').textContent='Enter the six-character room code.';return;}
-  const name=$('#pilotname').value.trim();
-  const send=()=>net.emit('ctf:joinRoom',{code,plane:pi,name});
-  if(net.connected)send();else net.once('connect',send);
-  $('#roomstatus').textContent='Joining room '+code+'…';
-}
-function renderRoomLobby(data) {
-  $('#roomlobby').style.display='flex'; $('#leave-room').style.display='';
-  $('#roomcode').textContent=data.code;
-  $('#roomcount').textContent=data.players.length+' / '+data.maxPlayers+' PILOTS · '+(data.status==='playing'?'MATCH IN PROGRESS':'WAITING IN LOBBY');
-  $('#roomplayers').innerHTML=data.players.map(p=>'<div class="room-player '+p.team+'">'+(p.team==='blue'?'🔵 ':'🔴 ')+escapeRoomText(p.name)+'<small style="display:block;opacity:.7">'+p.team.toUpperCase()+(p.id===data.host?' · HOST':'')+'</small></div>').join('');
-  $('#start-room').style.display=data.isHost&&data.status==='lobby'?'':'none';
-  $('#start-room').disabled=data.players.length<2;
-  $('#roomstatus').textContent=data.status==='playing'?'This match has already started.':'Share the code with friends. The host can start when at least 2 pilots have joined.';
-}
-function escapeRoomText(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function leavePvp() {
-  if(net&&net.connected)net.emit('ctf:leave');
-  netId=null;netTeam=null;netPlayers=[];netFlags=null;
-  /* ===== CHANGED: tear down remote planes and flags on leave ===== */
-  clearNet3D();
-  /* ===== END CHANGED ===== */
-  $('#roomlobby').style.display='none';$('#leave-room').style.display='none';
-  $('#roomstatus').textContent="Create a room or enter a friend's code.";
 }
 
 function startMission(idx) {
@@ -886,12 +846,6 @@ const boom = (x, y, big = false) => {
 
 function crashAircraft(reason) {
   if (!me || state === 'done') return;
-  if (mode === 'pvp') {
-    me.hp = 0;
-    if (net && net.connected) net.emit('ctf:crash');
-    cam.shake = 20;
-    return;
-  }
   me.hp = 0;
   me.v = 0;
   me.onGround = false;
@@ -1093,7 +1047,7 @@ function finish() {
 
 function handleWeaponsAndCombat(dt) {
   me.cool -= dt;
-  const canShoot = mode === 'dog' || mode === 'free' || mode === 'pvp' ||
+  const canShoot = mode === 'dog' || mode === 'free' ||
     (mode === 'missions' && ['balloons', 'aces', 'radars', 'gauntlet'].includes(MISSIONS[misIdx].type));
 
   if (canShoot && F() && me.cool <= 0) {
@@ -1103,10 +1057,6 @@ function handleWeaponsAndCombat(dt) {
     } else {
       me.cool = 0.095;
       if (mode === 'free') me.supplies = Math.max(0, me.supplies - 0.6);
-      if (mode === 'pvp' && net && net.connected && performance.now() - netFireAt > 160) {
-        netFireAt = performance.now();
-        net.emit('ctf:fire', { x:me.x, y:me.y, alt:me.alt, a:me.a, v:me.v });
-      }
       const bulletSpd = 1850 + me.v * 0.85;
       for (const s of [-11, 11]) {
         bl.push({
@@ -1197,21 +1147,6 @@ function handleWeaponsAndCombat(dt) {
           spark(b.x, b.y, '#ffd166', 6);
         }
       }
-      /* ===== CHANGED: bullet sparks against remote CTF pilots (server is still authoritative for damage) ===== */
-      if (mode === 'pvp' && b.l > 0) {
-        for (const np of netPlayers) {
-          if (np.team === netTeam) continue;
-          if (np.hp != null && np.hp <= 0) continue;
-          if (Math.hypot(b.x - np.x, b.y - np.y) < 45 &&
-              Math.abs((b.alt == null ? 360 : b.alt) - (np.alt == null ? 360 : np.alt)) < 120) {
-            b.l = 0;
-            spark(b.x, b.y, '#ffd166', 8);
-            cam.shake = Math.max(cam.shake, 3);
-            break;
-          }
-        }
-      }
-      /* ===== END CHANGED ===== */
       for (const bal of balloons) {
         if (!bal.pop && Math.hypot(b.x - bal.x, b.y - bal.y) < bal.r + 18 &&
             Math.abs((b.alt == null ? 360 : b.alt) - (bal.alt == null ? 360 : bal.alt)) < 200) {
@@ -1272,15 +1207,7 @@ function hud() {
   badge.textContent = 'MACH ' + machNum;
   badge.className = 'mach-badge' + (machNum >= 2.0 ? ' hyper' : (machNum >= 1.0 ? ' super' : ''));
 
-  if (mode === 'pvp') {
-    $('#h1').textContent = 'ONLINE CTF · ' + (netTeam ? netTeam.toUpperCase() : 'CONNECTING');
-    $('#h2').textContent = 'BLUE ' + (netScore.blue||0) + '  —  ' + (netScore.red||0) + ' RED · ' + Math.round(me.v*1.45) + ' KM/H';
-    $('#h3').textContent = 'HULL ' + Math.max(0,Math.ceil(me.hp)) + '% · ' + netPlayers.length + ' RIVALS';
-    const enemy = netTeam === 'blue' ? 'red' : 'blue';
-    const held = netFlags && netFlags[enemy] && netFlags[enemy].carrier === netId;
-    $('#objbar').textContent = held ? '🚩 ENEMY FLAG TAKEN — RETURN TO YOUR BASE!' : 'STEAL THE ' + enemy.toUpperCase() + ' FLAG · SPACE/FIRE TO SHOOT';
-    return;
-  }
+  if (mode === 'pvp') return;
 
   if (mode === 'dog') {
     $('#h1').textContent = 'DOGFIGHT · WAVE ' + wave;
@@ -1336,21 +1263,7 @@ function upd(dt) {
   fx = fx.filter(p => p.l > 0);
   for (const bal of balloons) bal.bob += dt * 2.5;
 
-  if (mode === 'pvp') {
-    if (state === 'run' && me) {
-      step(me, dt);
-      handleWeaponsAndCombat(dt);
-      if (net && net.connected && performance.now() - netSendAt > 33) {
-        netSendAt = performance.now();
-        net.emit('ctf:update', { x:me.x, y:me.y, a:me.a, v:me.v, alt:me.alt, hp:me.hp, plane:pi, ab:me.ab });
-      }
-    }
-    /* ===== CHANGED: draw remote pilots and both flags every frame ===== */
-    syncNetPlayers3D(dt);
-    syncNetFlags3D();
-    /* ===== END CHANGED ===== */
-    hud(); return;
-  }
+  if (mode === 'pvp') { updatePvp(dt); return; }
 
   if (mode === 'dog') {
     if (state === 'run') {
@@ -1929,153 +1842,6 @@ function mkBalloon(col) {
   return grp;
 }
 
-/* ===== CHANGED: NEW — 3D helpers for remote pilots and team flags (Online CTF) ===== */
-// ==========================================
-// REMOTE PLAYER + FLAG RENDERING (Online CTF)
-// ==========================================
-function mkFlag(team) {
-  const grp = new THREE.Group();
-  const col = team === 'blue' ? 0x4cc9f0 : 0xef476f;
-  const pole = new THREE.Mesh(
-    new THREE.CylinderGeometry(2, 2, 100, 8),
-    new THREE.MeshPhongMaterial({ color: 0xdde5ee })
-  );
-  pole.position.y = 50;
-  const flag = new THREE.Mesh(
-    new THREE.PlaneGeometry(50, 30),
-    new THREE.MeshPhongMaterial({ color: col, side: THREE.DoubleSide, emissive: col, emissiveIntensity: 0.5 })
-  );
-  flag.position.set(25, 85, 0);
-  const glow = new THREE.Mesh(
-    new THREE.SphereGeometry(12, 12, 12),
-    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.55 })
-  );
-  glow.position.y = 105;
-  const beam = new THREE.Mesh(
-    new THREE.CylinderGeometry(3, 3, 500, 8),
-    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.14, depthWrite: false })
-  );
-  beam.position.y = 300;
-  grp.add(pole, flag, glow, beam);
-  grp.userData = { pole, flag, glow, beam };
-  return grp;
-}
-
-function syncNetPlayers3D(dt) {
-  if (!me || mode !== 'pvp') return;
-  const seen = new Set();
-
-  for (const p of netPlayers) {
-    if (p.x == null || p.y == null) continue;
-    seen.add(p.id);
-
-    let e = netPlayer3D.get(p.id);
-    if (!e) {
-      const root = mkp(p.col, p.pl.type);
-      root.position.set(p.x, p.alt == null ? 360 : p.alt, p.y);
-      root.rotation.y = -(p.a || 0);
-      sc.add(root);
-      e = { root, tx: p.x, ty: p.y, ta: p.a || 0, tAlt: p.alt == null ? 360 : p.alt, tab: !!p.ab, lastHp: p.hp };
-      netPlayer3D.set(p.id, e);
-    }
-
-    // Newly dead → one-shot explosion
-    if (e.lastHp > 0 && p.hp != null && p.hp <= 0) {
-      boom(p.x, p.y, true);
-    }
-    e.lastHp = p.hp;
-
-    e.tx = p.x; e.ty = p.y; e.ta = p.a || 0;
-    e.tAlt = p.alt == null ? 360 : p.alt;
-    e.tab = !!p.ab;
-
-    // Hide the model while dead but keep the entry so respawn is instant
-    e.root.visible = !(p.hp != null && p.hp <= 0);
-  }
-
-  // Disconnected → remove
-  for (const [id, e] of netPlayer3D) {
-    if (!seen.has(id)) { sc.remove(e.root); netPlayer3D.delete(id); }
-  }
-
-  // Smooth interpolation — server ticks are low Hz, lerp fills the gaps
-  const k = Math.min(1, dt * 12);
-  const kAng = Math.min(1, dt * 10);
-  for (const e of netPlayer3D.values()) {
-    const r = e.root;
-    r.position.x += (e.tx - r.position.x) * k;
-    r.position.z += (e.ty - r.position.z) * k;
-    r.position.y += (e.tAlt - r.position.y) * k;
-    r.rotation.y += nrm(-e.ta - r.rotation.y) * kAng;
-
-    const u = r.userData;
-    if (u) {
-      const fs = e.tab ? 2.0 : 1.0;
-      u.flame.scale.set(fs * 1.4, fs, fs);
-      u.flameMat.opacity = e.tab ? 1 : 0.65;
-      if (u.sh) {
-        u.sh.visible = r.position.y < 500;
-        u.sh.position.y = -r.position.y + 2;
-        u.sh.scale.setScalar(1 + Math.min(r.position.y, 400) / 200);
-      }
-    }
-  }
-}
-
-function syncNetFlags3D() {
-  if (mode !== 'pvp') return;
-  for (const team of ['blue', 'red']) {
-    const fd = netFlags && netFlags[team];
-    if (!fd) {
-      if (netFlag3D[team]) netFlag3D[team].visible = false;
-      continue;
-    }
-
-    if (!netFlag3D[team]) {
-      netFlag3D[team] = mkFlag(team);
-      sc.add(netFlag3D[team]);
-    }
-    const g = netFlag3D[team];
-    let fx, fy, fAlt;
-
-    if (fd.carrier) {
-      // Flag is being carried — shrink it and sit it on the carrier
-      g.scale.setScalar(0.4);
-      if (fd.carrier === netId && me) {
-        fx = me.x; fy = me.y; fAlt = (me.alt || 360);
-      } else {
-        const carrier = netPlayers.find(p => p.id === fd.carrier);
-        if (!carrier) { g.visible = false; continue; }
-        fx = carrier.x; fy = carrier.y; fAlt = (carrier.alt || 360);
-      }
-      if (g.userData.pole) g.userData.pole.visible = false;
-    } else {
-      // At base
-      g.scale.setScalar(1);
-      if (g.userData.pole) g.userData.pole.visible = true;
-      fx = fd.x != null ? fd.x : (team === 'blue' ? -4000 : 4000);
-      fy = fd.y != null ? fd.y : 0;
-      fAlt = fd.alt != null ? fd.alt : 0;
-    }
-
-    g.position.set(fx, fAlt, fy);
-    g.visible = true;
-    if (g.userData.glow) {
-      const pulse = 1 + Math.sin(performance.now() / 300) * 0.2;
-      g.userData.glow.scale.setScalar(pulse);
-    }
-  }
-}
-
-function clearNet3D() {
-  for (const e of netPlayer3D.values()) sc.remove(e.root);
-  netPlayer3D.clear();
-  for (const team of ['blue', 'red']) {
-    if (netFlag3D[team]) { sc.remove(netFlag3D[team]); netFlag3D[team] = null; }
-  }
-}
-/* ===== END CHANGED ===== */
-
 // ==========================================
 // BUILD ALL 14 CITIES & TOWNS + 10 AIRFIELDS
 // ==========================================
@@ -2411,25 +2177,1202 @@ function buildAirfield(af) {
   const taxiLine = new THREE.MeshBasicMaterial({ color: 0xf4c95d });
   const taxiMark = new THREE.Mesh(new THREE.BoxGeometry(len * .76, 1.2, 2), taxiLine);
   taxiMark.position.set(-20, 3.6, -118);
-  grp
+  grp.add(taxiMark);
 
-/* ============================================================================
-   ===== ORIGINAL FILE TRUNCATED HERE =====
-   The `index.html` you provided ended mid-line at `grp` above. Everything
-   below this marker — the rest of buildAirfield(), the city assembly loop,
-   the CITIES/AIRFIELDS iteration, the `animate()` render loop, the menu
-   button wiring, pause/resume handlers, the three.js scene render call, etc.
-   — was NOT in the file you pasted.
+  const lm = new THREE.MeshBasicMaterial({ color: 0xffe9a8 });
+  for (const s of [-1, 1]) {
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(len, 2, 3), lm);
+    strip.position.set(0, 4, s * 58);
+    grp.add(strip);
+  }
 
-   NONE of the changes above require edits past this marker. Paste your
-   original code from this point onward, unchanged, and the CTF rendering
-   feature will work as long as:
-     (a) your render loop calls `upd(dt)` each frame (it already does —
-         that's where I added `syncNetPlayers3D(dt)` / `syncNetFlags3D()`),
-     (b) your `ctf:state` server payload includes `flags: { blue:{x,y,alt,carrier}, red:{...} }`
-         and `players[*].alt` + `players[*].hp`.
-   If your flag payload shape differs, edit `syncNetFlags3D()` to match.
-   ============================================================================ */
+  // Fuel depot tanks & supply crates next to apron at every airport & town strip
+  const apW = Math.min(760, len * 0.5);
+  const ap = new THREE.Mesh(new THREE.PlaneGeometry(apW + 180, 440), conc);
+  ap.rotation.x = -Math.PI / 2;
+  ap.position.set(-80, 2.3, -310);
+  grp.add(ap);
+
+  const fuelTankMat = new THREE.MeshPhongMaterial({ color: 0xe9eef4, shininess: 80 });
+  const stripeMat = new THREE.MeshBasicMaterial({ color: 0xff9f1c });
+  for (let ft = 0; ft < 2; ft++) {
+    const tank = new THREE.Mesh(new THREE.CylinderGeometry(22, 22, 46, 12), fuelTankMat);
+    tank.position.set(170 + ft * 64, 24, -420);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(22.6, 22.6, 7, 12), stripeMat);
+    band.position.set(170 + ft * 64, 26, -420);
+    grp.add(tank, band);
+  }
+
+  // Supply crates on apron
+  const crateMat = new THREE.MeshLambertMaterial({ color: 0x4d7c4a });
+  for (let cr = 0; cr < 3; cr++) {
+    const crate = new THREE.Mesh(new THREE.BoxGeometry(20, 14, 20), crateMat);
+    crate.position.set(95 + cr * 26, 9, -370);
+    grp.add(crate);
+  }
+
+  if (!af.mil) {
+    const termW = len >= 1450 ? 320 : 210;
+    const term = new THREE.Mesh(new THREE.BoxGeometry(termW, 52, 100), wallMat);
+    term.position.set(-150, 26, -590);
+    grp.add(term);
+    const termRoof = new THREE.Mesh(new THREE.BoxGeometry(termW + 10, 8, 110), roofMat);
+    termRoof.position.set(-150, 56, -590);
+    grp.add(termRoof);
+    const terminalGlass = new THREE.Mesh(new THREE.BoxGeometry(termW * .88, 27, 3),
+      new THREE.MeshPhongMaterial({ color: 0x3c91b7, transparent: true, opacity: .78, shininess: 150, specular: 0xd8f5ff }));
+    terminalGlass.position.set(-150, 30, -538);
+    grp.add(terminalGlass);
+    const terminalCanopy = new THREE.Mesh(new THREE.BoxGeometry(termW + 34, 5, 34), roofMat);
+    terminalCanopy.position.set(-150, 59, -530);
+    grp.add(terminalCanopy);
+    for (let gate = 0; gate < 5; gate++) {
+      const stand = new THREE.Mesh(new THREE.BoxGeometry(34, 1.5, 70), new THREE.MeshLambertMaterial({ color: 0x747f89 }));
+      stand.position.set(-300 + gate * 65, 3.2, -390);
+      grp.add(stand);
+      const line = new THREE.Mesh(new THREE.BoxGeometry(2, 1, 62), lm);
+      line.position.set(-316 + gate * 65, 4.2, -390);
+      grp.add(line);
+    }
+    const tw = new THREE.Mesh(new THREE.CylinderGeometry(12, 16, 88, 10), wallMat);
+    tw.position.set(40, 44, -590);
+    grp.add(tw);
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(44, 22, 44), roofMat);
+    cab.position.set(40, 98, -590);
+    grp.add(cab);
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(46, 13, 46),
+      new THREE.MeshPhongMaterial({ color: 0x2a6b8f, shininess: 120, specular: 0xbfe9ff }));
+    glass.position.set(40, 94, -590);
+    grp.add(glass);
+    const towerBeacon = new THREE.Mesh(new THREE.SphereGeometry(5, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff3b30 }));
+    towerBeacon.position.set(40, 111, -590);
+    grp.add(towerBeacon);
+    const towerAntenna = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 24, 6), wallMat);
+    towerAntenna.position.set(40, 123, -590);
+    grp.add(towerAntenna);
+    for (const hx of [-420]) {
+      const h = new THREE.Mesh(new THREE.BoxGeometry(130, 42, 95), wallMat);
+      h.position.set(hx, 21, -550);
+      grp.add(h);
+      const hr = new THREE.Mesh(new THREE.BoxGeometry(138, 10, 103), roofMat);
+      hr.position.set(hx, 46, -550);
+      grp.add(hr);
+      const hangarDoor = new THREE.Mesh(new THREE.BoxGeometry(92, 30, 2), new THREE.MeshLambertMaterial({ color: 0x526779 }));
+      hangarDoor.position.set(hx, 19, -500);
+      grp.add(hangarDoor);
+    }
+    const carpark = new THREE.Mesh(new THREE.PlaneGeometry(250, 130), new THREE.MeshLambertMaterial({ color: 0x343b43 }));
+    carpark.rotation.x = -Math.PI / 2;
+    carpark.position.set(-150, 2.5, -735);
+    grp.add(carpark);
+    for (let k = 0; k < 9; k++) {
+      const bay = new THREE.Mesh(new THREE.BoxGeometry(2, 1, 34), new THREE.MeshBasicMaterial({ color: 0xe7e7dc }));
+      bay.position.set(-255 + k * 26, 3.5, -735);
+      grp.add(bay);
+    }
+  } else {
+    const hangar = new THREE.Mesh(new THREE.BoxGeometry(300, 52, 120), wallMat);
+    hangar.position.set(-320, 26, -620);
+    grp.add(hangar);
+    const hangarRoof = new THREE.Mesh(new THREE.BoxGeometry(310, 10, 130), roofMat);
+    hangarRoof.position.set(-320, 56, -620);
+    grp.add(hangarRoof);
+
+    const domeBase = new THREE.Mesh(new THREE.CylinderGeometry(10, 14, 70, 8), wallMat);
+    domeBase.position.set(-620, 35, -700);
+    grp.add(domeBase);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(34, 14, 10),
+      new THREE.MeshPhongMaterial({ color: 0xdfe8ef, shininess: 90 }));
+    dome.position.set(-620, 86, -700);
+    grp.add(dome);
+
+    for (let i = 0; i < 4; i++) {
+      const jg = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 44, 8).rotateZ(Math.PI / 2), ph('#5d6b78', 80));
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(26, 1.6, 44), ph('#6c7a88', 70));
+      wing.position.x = -4;
+      const tail = new THREE.Mesh(new THREE.BoxGeometry(4, 16, 20), ph('#5d6b78', 80));
+      tail.position.set(-18, 8, 0);
+      jg.add(body, wing, tail);
+      jg.position.set(-60 + i * 62, 8, -230 - (i % 2) * 60);
+      jg.rotation.y = Math.PI / 2;
+      grp.add(jg);
+    }
+  }
+}
+
+CITIES.forEach(buildCity);
+AIRFIELDS.forEach(buildAirfield);
+
+// ------------------------------------------------------------------
+const ctr = r => {
+  for (let k = 0; k < r.tr.length; k += 2) {
+    const q = r.tr[k], a = k / r.tr.length;
+    const o = pool(pT, tn++, () => new THREE.Sprite(new THREE.SpriteMaterial({ map: pf, transparent: true, depthWrite: false })));
+    o.position.set(q.x, q.alt == null ? ALT : q.alt, q.y);
+    o.scale.setScalar((q.ab ? 12 : 7) + (1 - a) * (q.ab ? 48 : 34));
+    o.material.color.setHex(q.ab ? 0x80e5ff : 0xffffff);
+    o.material.opacity = a * (q.ab ? .72 : .5);
+  }
+};
+
+const pR = [], pE = [], pB = [], pF = [], pC = [], pBal = [], pRad = [], gM = [], mats = {};
+let gc = null, lastF = null;
+const sph = new THREE.SphereGeometry(5, 7, 6);
+const bx = new THREE.BoxGeometry(6, 6, 6);
+const bm = c => mats[c] || (mats[c] = new THREE.MeshBasicMaterial({ color: c }));
+const pool = (a, i, mk) => a[i] || (a[i] = mk(), sc.add(a[i]), a[i]);
+const use = (a, n) => a.forEach((o, i) => o.visible = i < n);
+
+function arrow3(tx, ty, c) {
+  const v = new THREE.Vector3(tx, ALT, ty).project(cam3);
+  let dx = v.x * W / 2, dy = -v.y * H / 2;
+  const bh = v.z > 1;
+  if (bh) { dx = -dx; dy = -dy; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) dy = H; }
+  if (!bh && Math.abs(dx) < W / 2 - 30 && Math.abs(dy) < H / 2 - 30) return;
+  const a = Math.atan2(dy, dx), co = Math.cos(a), si = Math.sin(a);
+  const k = Math.min((W / 2 - 34) / Math.abs(co || 1e-9), (H / 2 - 34) / Math.abs(si || 1e-9));
+  g.save();
+  g.translate(W / 2 + co * k, H / 2 + si * k);
+  g.rotate(a);
+  g.fillStyle = c;
+  g.beginPath(); g.moveTo(15, 0); g.lineTo(-10, -10); g.lineTo(-10, 10); g.fill();
+  g.restore();
+}
+
+function drawSpeedEffects(f) {
+  if (!f || !f.pl) return;
+  const ratio = Math.max(0, (f.v - 680) / (f.pl.ab - 680));
+  if (ratio <= 0.05) return;
+
+  g.save();
+  const count = Math.floor(10 + ratio * 26);
+  g.strokeStyle = f.ab ? 'rgba(130, 230, 255, ' + (0.18 + ratio * 0.35) + ')' : 'rgba(255, 255, 255, ' + (0.12 + ratio * 0.25) + ')';
+  g.lineWidth = f.ab ? 2.5 : 1.6;
+  const now = performance.now() * 0.015;
+  for (let i = 0; i < count; i++) {
+    const ang = (i / count) * Math.PI * 2 + Math.sin(i * 7.1) * 0.2;
+    const pulse = (now + i * 19.3) % 100 / 100;
+    const minR = Math.min(W, H) * (0.34 - ratio * 0.08);
+    const maxR = Math.max(W, H) * 0.78;
+    const r1 = minR + pulse * (maxR - minR);
+    const r2 = r1 + 40 + ratio * 130;
+    g.beginPath();
+    g.moveTo(W / 2 + Math.cos(ang) * r1, H / 2 + Math.sin(ang) * r1);
+    g.lineTo(W / 2 + Math.cos(ang) * r2, H / 2 + Math.sin(ang) * r2);
+    g.stroke();
+  }
+  g.restore();
+}
+
+function drawMinimap() {
+  if (!me || state === 'attract') return;
+
+  const S = Math.min(194, Math.max(122, Math.round(Math.min(W, H) * 0.26)));
+  const Rm = S / 2;
+  const cx = W / 2;
+  const cy = H - (touch ? 104 : 20) - Rm;
+  const scale = Rm / 14500;
+
+  const px = me.x, pz = me.y;
+
+  g.save();
+  g.beginPath();
+  g.arc(cx, cy, Rm, 0, 6.283185);
+  g.fillStyle = 'rgba(6,15,26,.80)';
+  g.fill();
+  g.clip();
+
+  g.strokeStyle = 'rgba(127,180,222,.15)';
+  g.lineWidth = 1;
+  for (let i = 1; i <= 3; i++) {
+    g.beginPath(); g.arc(cx, cy, Rm * i / 3.4, 0, 6.283185); g.stroke();
+  }
+  g.beginPath();
+  g.moveTo(cx - Rm, cy); g.lineTo(cx + Rm, cy);
+  g.moveTo(cx, cy - Rm); g.lineTo(cx, cy + Rm);
+  g.stroke();
+
+  const mp = (wx, wz) => {
+    let dx = (wx - px) * scale, dz = (wz - pz) * scale;
+    const d = Math.hypot(dx, dz);
+    let clipped = false;
+    if (d > Rm - 10) { dx *= (Rm - 10) / d; dz *= (Rm - 10) / d; clipped = true; }
+    return [cx + dx, cy + dz, clipped];
+  };
+
+  g.font = '700 8.5px system-ui,sans-serif';
+  g.textAlign = 'center';
+  for (const c of CITIES) {
+    const [x, y, cl] = mp(c.x, c.z);
+    const isMajor = (c.blocks || 5) >= 7;
+    g.globalAlpha = cl ? .42 : .95;
+    g.fillStyle = isMajor ? 'rgba(175,190,210,.9)' : 'rgba(140,165,185,.8)';
+    g.beginPath(); g.arc(x, y, isMajor ? 5.5 : 3.8, 0, 6.283185); g.fill();
+    if (!cl || isMajor) {
+      g.fillStyle = isMajor ? '#eaf4ff' : '#b8d4ee';
+      g.fillText(c.n.toUpperCase(), x, y - (isMajor ? 9 : 7));
+    }
+    g.globalAlpha = 1;
+  }
+
+  for (const af of AIRFIELDS) {
+    const [x, y, cl] = mp(af.x, af.z);
+    g.globalAlpha = cl ? .42 : 1;
+    g.save();
+    g.translate(x, y); g.rotate(af.ang);
+    g.strokeStyle = af.mil ? '#ff9f1c' : '#06d6a0';
+    g.lineWidth = 2.6;
+    g.beginPath(); g.moveTo(-7, 0); g.lineTo(7, 0); g.stroke();
+    g.restore();
+    g.globalAlpha = 1;
+  }
+
+  if (course.length && mode !== 'dog') {
+    for (let i = 0; i < course.length; i++) {
+      const G = course[i];
+      const [x, y] = mp(G.x, G.y);
+      g.globalAlpha = (me.next === i) ? 1 : .4;
+      g.fillStyle = G.boost ? '#00f5d4' : '#ffd166';
+      g.beginPath(); g.arc(x, y, (me.next === i) ? 4 : 2.2, 0, 6.283185); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+
+  g.fillStyle = '#ff5d7a';
+  for (const e of en) { const [x, y] = mp(e.x, e.y); g.beginPath(); g.arc(x, y, 3, 0, 6.283185); g.fill(); }
+  if (mode === 'pvp') { pvpPlayers.forEach(p => { if (p.id === myPeerId) return; g.fillStyle = p.col || '#ef476f'; const [x, y] = mp(p.x, p.y); g.beginPath(); g.arc(x, y, 3.6, 0, 6.283185); g.fill(); }); }
+  for (const b of balloons) { const [x, y] = mp(b.x, b.y); g.fillStyle = b.col; g.beginPath(); g.arc(x, y, 2.4, 0, 6.283185); g.fill(); }
+  g.fillStyle = '#4cc9f0';
+  for (const rr of radars) { const [x, y] = mp(rr.x, rr.y); g.fillRect(x - 2, y - 2, 4, 4); }
+
+  g.save();
+  g.translate(cx, cy);
+  g.rotate(me.a);
+  g.fillStyle = '#ffd166';
+  g.beginPath();
+  g.moveTo(8.5, 0); g.lineTo(-6.5, -5.5); g.lineTo(-6.5, 5.5);
+  g.closePath(); g.fill();
+  g.restore();
+
+  g.restore();
+
+  g.beginPath(); g.arc(cx, cy, Rm, 0, 6.283185);
+  g.strokeStyle = 'rgba(127,180,222,.55)';
+  g.lineWidth = 2;
+  g.stroke();
+
+  g.fillStyle = 'rgba(143,176,204,.9)';
+  g.font = '700 10px system-ui,sans-serif';
+  g.textAlign = 'center';
+  g.fillText('N', cx, cy - Rm + 13);
+  g.fillStyle = 'rgba(143,176,204,.7)';
+  g.fillText('14.5 KM', cx, cy + Rm + 13);
+  g.textAlign = 'left';
+}
+
+function draw() {
+  const f = (me && state !== 'attract') ? me : racers[0];
+  if (!f) return;
+  if (f !== lastF) { lastF = f; cam.a = f.a; cam.x = f.x; cam.y = f.y; cam.alt = f.alt == null ? ALT : f.alt; }
+
+  cam.x += (f.x - cam.x) * .24;
+  cam.y += (f.y - cam.y) * .24;
+  cam.a += nrm(f.a - cam.a) * .11;
+  cam.alt += ((f.alt == null ? ALT : f.alt) - cam.alt) * .22;
+
+  let sxOff = 0, syOff = 0;
+  if (cam.shake > 0) {
+    sxOff = (Math.random() - 0.5) * cam.shake;
+    syOff = (Math.random() - 0.5) * cam.shake;
+    cam.shake *= 0.88;
+    if (cam.shake < 0.2) cam.shake = 0;
+  }
+  if (f.v > 1050) {
+    const vib = (f.v - 1050) / 350;
+    sxOff += (Math.random() - 0.5) * vib * 3.5;
+    syOff += (Math.random() - 0.5) * vib * 3.5;
+  }
+
+  const ca = Math.cos(cam.a), sa = Math.sin(cam.a);
+  const camDist = 205 + (f.ab ? 22 : 0);
+  cam3.position.set(cam.x - ca * camDist + sxOff, cam.alt + 82 + syOff, cam.y - sa * camDist);
+  cam3.lookAt(cam.x + ca * 200, cam.alt - 6, cam.y + sa * 200);
+
+  const speedNorm = f.pl ? Math.min(1.4, f.v / f.pl.max) : 0.6;
+  cam3.fov = 62 + speedNorm * 24;
+  cam3.updateProjectionMatrix();
+
+  gr.position.set(0, 0, 0);
+  sky.position.copy(cam3.position);
+  sunS.position.copy(cam3.position).addScaledVector(sunD, 10500);
+
+  if (gc !== course || gM.length !== course.length) {
+    gc = course;
+    gM.forEach(o => sc.remove(o));
+    gM.length = 0;
+    const n = course.length;
+    course.forEach((G, i) => {
+      const P = course[Math.max(i - 1, 0)];
+      const N = course[Math.min(i + 1, n - 1)];
+      const a = n > 1 ? Math.atan2(N.y - P.y, N.x - P.x) : (me ? me.a : 0);
+      const rad = G.rad || 165;
+      const o = new THREE.Mesh(
+        new THREE.TorusGeometry(rad, 12, 12, 44),
+        new THREE.MeshBasicMaterial({ color: G.boost ? 0x4cc9f0 : 0x3aa0ff })
+      );
+      o.position.set(G.x, ALT, G.y);
+      o.rotation.y = Math.PI / 2 - a;
+      sc.add(o);
+      gM.push(o);
+    });
+  }
+
+  const race = me && mode !== 'dog' && state !== 'attract';
+  gM.forEach((o, i) => {
+    const G = course[i];
+    const nx = race && (mode === 'free' ? i === 0 : me.next === i);
+    o.material.color.setHex(nx ? 0xffe14d : (G && G.boost ? 0x00f5d4 : 0x3aa0ff));
+    o.scale.setScalar(nx ? 1 + Math.sin(performance.now() / 130) * .06 : 1);
+  });
+
+  const ents = (mode === 'dog') ? (me && me.hp > 0 ? [me] : []) : racers;
+  ents.forEach((r, i) => {
+    const o = pool(pR, i, () => mkp(r.col, r.pl.type));
+    const u = o.userData;
+    if (u.type !== r.pl.type) {
+      sc.remove(o);
+      pR[i] = mkp(r.col, r.pl.type);
+      sc.add(pR[i]);
+    }
+    const obj = pR[i], ud = obj.userData;
+    ud.mat.color.set(r.col);
+    obj.position.set(r.x, 0, r.y);
+    obj.rotation.y = -r.a;
+
+    const alt = r.alt == null ? ALT : r.alt;
+    ud.m.position.y = alt + 7;
+    if (ud.sh) ud.sh.material.opacity = Math.max(0, 0.3 - alt / 2600);
+
+    ud.m.rotation.x += ((r.s || 0) * .9 - ud.m.rotation.x) * .16;
+    const tPitch = r.onGround ? 0 : (r.climb || 0) * 0.22;
+    ud.m.rotation.z += (tPitch - ud.m.rotation.z) * .12;
+
+    const thrust = r.ab ? 2.4 : (r.v / r.pl.max) * 1.1;
+    ud.flame.scale.set(1, thrust, 1);
+    ud.flame.position.x = -42 - thrust * 6;
+    ud.flameMat.color.setHex(r.ab ? 0x38bdf8 : 0xffa640);
+    if (r.v > 950) {
+      ud.shockMat.opacity = Math.min(0.42, (r.v - 950) / 600);
+      ud.shock.scale.setScalar(1 + Math.sin(performance.now() * 0.03) * 0.08);
+    } else {
+      ud.shockMat.opacity = 0;
+    }
+  });
+  use(pR, ents.length);
+
+  const remotePvp = (mode === 'pvp')
+    ? Array.from(pvpPlayers.values()).filter(p => p.id !== myPeerId)
+    : [];
+  const hostiles = (mode === 'pvp') ? remotePvp : en;
+
+  hostiles.forEach((e, i) => {
+    const pType = (mode === 'pvp') ? PL[e.pi || 0].type : (e.ace ? 'jet' : 'falcon');
+    const pCol = (mode === 'pvp') ? (e.col || '#ef476f') : (e.ace ? '#ff9f1c' : '#c1121f');
+    const o = pool(pE, i, () => mkp(pCol, pType));
+    if (o.userData.type !== pType) {
+      sc.remove(o);
+      pE[i] = mkp(pCol, pType);
+      sc.add(pE[i]);
+    }
+    const obj = pE[i];
+    obj.userData.mat.color.set(pCol);
+    obj.position.set(e.x, 0, e.y);
+    obj.rotation.y = -e.a;
+    obj.userData.m.position.y = (e.alt == null ? ALT : e.alt) + 7;
+  });
+  use(pE, hostiles.length);
+
+  balloons.forEach((b, i) => {
+    const o = pool(pBal, i, () => mkBalloon(b.col));
+    o.children[0].material.color.set(b.col);
+    o.position.set(b.x, (b.alt == null ? ALT : b.alt) + Math.sin(b.bob) * 24, b.y);
+  });
+  use(pBal, balloons.length);
+
+  radars.forEach((rad, i) => {
+    const o = pool(pRad, i, () => mkRadar());
+    o.position.set(rad.x, 0, rad.y);
+    o.userData.dish.rotation.y = rad.rot;
+  });
+  use(pRad, radars.length);
+
+  tn = 0;
+  ents.forEach(ctr);
+  hostiles.forEach(ctr);
+  use(pT, tn);
+
+  bl.forEach((b, i) => {
+    const o = pool(pB, i, () => new THREE.Mesh(sph, bm('#fff3a0')));
+    o.material = bm(b.o ? '#ff4d4d' : '#fff3a0');
+    o.position.set(b.x, b.alt == null ? ALT : b.alt, b.y);
+  });
+  use(pB, bl.length);
+
+  fx.forEach((p, i) => {
+    const o = pool(pF, i, () => new THREE.Mesh(bx, bm('#ffffff')));
+    o.material = bm(p.c);
+    o.position.set(p.x, ALT + (.6 - p.l) * 55, p.y);
+    o.scale.setScalar(Math.max(.25, p.l * 2.8));
+  });
+  use(pF, fx.length);
+
+  const C = 1400, ci = Math.floor(cam.x / C), cj = Math.floor(cam.y / C);
+  let n = 0, mn = 0, tnLand = 0, trnCount = 0;
+  for (let i = ci - 6; i <= ci + 6; i++) {
+    for (let j = cj - 6; j <= cj + 6; j++) {
+      const h = hs(i + 9, j + 4);
+      if (h > .5) {
+        const hi = hs(j, i) > .78;
+        const by = hi ? ALT + 260 + h * 110 : ALT - 320 + h * 160;
+        for (let k = 0; k < 5; k++) {
+          const q = hs(i * 7 + k, j * 3 + k);
+          const o = pool(pC, n++, () => new THREE.Sprite(cmat));
+          o.position.set(
+            i * C + h * 750 + (q - .5) * 520,
+            by + (hs(k, i + j) - .5) * 65,
+            j * C + hs(j, i) * 750 + (hs(j + k, i) - .5) * 520
+          );
+          o.scale.setScalar(460 + q * 380);
+        }
+      }
+      const lh = hs(i * 3 + 17, j * 5 + 23);
+      const lx = i * C + hs(i, j) * 900;
+      const lz = j * C + hs(j, i) * 900;
+      if (!nearSettlement(lx, lz, 1550)) {
+        if (lh > .72) {
+          if (lh > .82) {
+            const o = pool(pMtns, mn++, buildMountain);
+            o.position.set(lx, terrainHeight(lx, lz), lz);
+            const scXZ = 240 + lh * 340;
+            const scY = 180 + lh * 290;
+            o.scale.set(scXZ, scY, scXZ);
+          } else {
+            const o = pool(pTurbines, tnLand++, buildTurbine);
+            o.position.set(lx, terrainHeight(lx, lz), lz);
+            o.scale.setScalar(1.4);
+            if (o.userData.rotor) o.userData.rotor.rotation.z += 0.02;
+          }
+        } else if (lh > .42) {
+          const jungle = jungleBiome(lx, lz);
+          const o = pool(pTrees, trnCount++, jungle ? buildJungleTree : buildTree);
+          o.position.set(lx, terrainHeight(lx, lz), lz);
+          o.scale.setScalar(0.9 + (lh - 0.42) * 2.2);
+        }
+      }
+    }
+  }
+  use(pC, n);
+  use(pMtns, mn);
+  use(pTurbines, tnLand);
+  use(pTrees, trnCount);
+
+  rd.render(sc, cam3);
+
+  g.clearRect(0, 0, W, H);
+  if (state !== 'attract' && me) {
+    drawSpeedEffects(me);
+    if (mode === 'pvp') pvpPlayers.forEach(p => { if (p.id !== myPeerId) arrow3(p.x, p.y, p.col || '#ef476f'); });
+    else if (mode === 'dog') en.forEach(e => arrow3(e.x, e.y, '#ff6b6b'));
+    else if (mode === 'missions') {
+      const mis = MISSIONS[misIdx];
+      if (mis.type === 'slalom' || mis.type === 'gauntlet') {
+        if (course[me.next]) arrow3(course[me.next].x, course[me.next].y, '#ffd166');
+      } else if (mis.type === 'balloons') balloons.forEach(b => arrow3(b.x, b.y, b.col));
+      else if (mis.type === 'aces') en.forEach(e => arrow3(e.x, e.y, '#ff9f1c'));
+      else if (mis.type === 'radars') radars.forEach(r => arrow3(r.x, r.y, '#4cc9f0'));
+    } else if (mode === 'free') {
+      if (course[0]) arrow3(course[0].x, course[0].y, '#ffd166');
+      balloons.slice(0, 4).forEach(b => arrow3(b.x, b.y, '#4cc9f0'));
+      if (me.fuel < 35) {
+        let bestAf = AIRFIELDS[0], bestD = 1e9;
+        for (const af of AIRFIELDS) {
+          const d = Math.hypot(af.x - me.x, af.z - me.y);
+          if (d < bestD) { bestD = d; bestAf = af; }
+        }
+        arrow3(bestAf.x, bestAf.z, '#06d6a0');
+      }
+    } else if (state !== 'done' && course[me.next]) {
+      arrow3(course[me.next].x, course[me.next].y, '#ffd166');
+    }
+    drawMinimap();
+  }
+}
+
+
+// ==========================================
+// ONLINE PVP ARENA (WEBRTC PEERJS + BOTS)
+// ==========================================
+let peer = null, isHost = false, roomCode = '', myPeerId = '';
+let hostConn = null;
+const peerConns = new Map(); // host: peerId -> DataConnection
+const pvpPlayers = new Map(); // id -> { id, name, pi, col, x, y, a, v, alt, hp, kills, deaths, ab, tr, isBot, resp }
+let pvpGoal = 10, pvpSyncTimer = 0, pvpBotTimer = 0;
+
+const PVP_SPAWNS = [
+  { x: -3400, y: -2600, a: 0.6 },
+  { x:  3400, y:  2600, a: -2.5 },
+  { x: -3400, y:  2600, a: -0.6 },
+  { x:  3400, y: -2600, a: 2.5 },
+  { x:     0, y: -3800, a: Math.PI / 2 },
+  { x:     0, y:  3800, a: -Math.PI / 2 }
+];
+
+function genRoomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  for (let i = 0; i < 5; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+
+function addKillFeed(text, color = '#ffd166') {
+  const kf = $('#killfeed');
+  if (!kf) return;
+  const el = document.createElement('div');
+  el.className = 'kf-item';
+  el.style.borderLeftColor = color;
+  el.textContent = text;
+  kf.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .4s'; }, 3600);
+  setTimeout(() => el.remove(), 4100);
+}
+
+function cleanupPeer() {
+  try { if (hostConn) hostConn.close(); } catch (e) {}
+  peerConns.forEach(c => { try { c.close(); } catch (e) {} });
+  peerConns.clear();
+  try { if (peer) peer.destroy(); } catch (e) {}
+  peer = null; hostConn = null; isHost = false; roomCode = '';
+  pvpPlayers.clear();
+}
+
+function getCallsign() {
+  const raw = ($('#pvp-name').value || '').trim().replace(/[^a-zA-Z0-9 _-]/g, '');
+  return raw || ('Pilot-' + Math.floor(100 + Math.random() * 899));
+}
+
+function renderPvpRoster() {
+  const box = $('#pvp-roster');
+  if (!box) return;
+  const arr = Array.from(pvpPlayers.values());
+  box.innerHTML = arr.map(p =>
+    '<div><b style="color:' + p.col + '">' + p.name + '</b>' +
+    '<span class="pvp-tag">' + PL[p.pi].n.toUpperCase() + '</span>' +
+    (p.id === myPeerId ? '<span class="pvp-tag" style="color:#ffd166">YOU</span>' : '') +
+    '</div>'
+  ).join('') || '<div>Waiting for pilots...</div>';
+}
+
+function openPvpLobby() {
+  cleanupPeer();
+  $('#pvp-name').value = ld('ct_callsign', 'Viper');
+  $('#pvp-setup').style.display = 'flex';
+  $('#pvp-room-box').style.display = 'none';
+  $('#pvp-copy').style.display = 'none';
+  show('pvplobby');
+}
+
+function broadcastPvp(msgObj, excludeId = null) {
+  peerConns.forEach((conn, id) => {
+    if (id !== excludeId && conn && conn.open) {
+      try { conn.send(msgObj); } catch (e) {}
+    }
+  });
+}
+
+function sendToHost(msgObj) {
+  if (isHost) handlePvpPacket(myPeerId, msgObj);
+  else if (hostConn && hostConn.open) {
+    try { hostConn.send(msgObj); } catch (e) {}
+  }
+}
+
+function initHostRoom() {
+  if (typeof Peer === 'undefined') {
+    alert('Multiplayer SDK failed to load. Check internet connection.');
+    return;
+  }
+  const callsign = getCallsign();
+  sv('ct_callsign', callsign);
+  cleanupPeer();
+  isHost = true;
+  roomCode = genRoomCode();
+  $('#pvp-setup').style.display = 'none';
+  $('#pvp-room-box').style.display = 'flex';
+  $('#pvp-copy').style.display = '';
+  $('#pvp-code-disp').textContent = roomCode;
+  $('#pvp-start-btn').style.display = '';
+  $('#pvp-status').textContent = 'Opening room ' + roomCode + '...';
+
+  peer = new Peer('contrail-pvp-' + roomCode, { debug: 0 });
+  peer.on('open', id => {
+    myPeerId = id;
+    pvpPlayers.set(id, {
+      id, name: callsign, pi, col: PL[pi].col,
+      x: 0, y: 0, a: 0, v: 600, alt: 420, hp: 100, kills: 0, deaths: 0, ab: false, tr: [], isBot: false, resp: 0
+    });
+    $('#pvp-status').textContent = 'Room Live! Share code ' + roomCode + ' with friends.';
+    renderPvpRoster();
+  });
+
+  peer.on('connection', conn => {
+    conn.on('open', () => {
+      peerConns.set(conn.peer, conn);
+    });
+    conn.on('data', data => handlePvpPacket(conn.peer, data));
+    conn.on('close', () => {
+      const left = pvpPlayers.get(conn.peer);
+      peerConns.delete(conn.peer);
+      pvpPlayers.delete(conn.peer);
+      renderPvpRoster();
+      if (left) {
+        addKillFeed(left.name + ' left the arena', '#8fb0cc');
+        broadcastPvp({ t: 'roster', list: serializeRoster() });
+      }
+    });
+  });
+
+  peer.on('error', err => {
+    $('#pvp-status').textContent = 'Relay notice: ' + (err.type || err.message) + ' (You can still launch with AI rivals)';
+  });
+}
+
+function initJoinRoom() {
+  if (typeof Peer === 'undefined') {
+    alert('Multiplayer SDK failed to load. Check internet connection.');
+    return;
+  }
+  const code = ($('#pvp-join-code').value || '').trim().toUpperCase();
+  if (code.length < 4) { alert('Enter a valid 5-character room code.'); return; }
+  const callsign = getCallsign();
+  sv('ct_callsign', callsign);
+  cleanupPeer();
+  isHost = false;
+  roomCode = code;
+  $('#pvp-setup').style.display = 'none';
+  $('#pvp-room-box').style.display = 'flex';
+  $('#pvp-code-disp').textContent = roomCode;
+  $('#pvp-start-btn').style.display = 'none';
+  $('#pvp-status').textContent = 'Joining room ' + roomCode + '...';
+
+  peer = new Peer({ debug: 0 });
+  peer.on('open', id => {
+    myPeerId = id;
+    hostConn = peer.connect('contrail-pvp-' + roomCode, { reliable: false });
+    hostConn.on('open', () => {
+      $('#pvp-status').textContent = 'Connected! Waiting for host to launch match...';
+      hostConn.send({ t: 'hello', name: callsign, pi });
+    });
+    hostConn.on('data', data => handlePvpPacket('host', data));
+    hostConn.on('close', () => {
+      if (mode === 'pvp' && state !== 'done') {
+        state = 'done';
+        end('Host Disconnected', 'The room host ended the session.');
+      } else {
+        $('#pvp-status').textContent = 'Disconnected from host.';
+      }
+    });
+  });
+  peer.on('error', err => {
+    $('#pvp-status').textContent = 'Could not find room ' + roomCode + ' (' + (err.type || 'error') + ')';
+  });
+}
+
+function serializeRoster() {
+  return Array.from(pvpPlayers.values()).map(p => ({
+    id: p.id, name: p.name, pi: p.pi, col: p.col, isBot: !!p.isBot, kills: p.kills, deaths: p.deaths
+  }));
+}
+
+function spawnPvpPlayer(p, idx) {
+  const sp = PVP_SPAWNS[idx % PVP_SPAWNS.length];
+  p.x = sp.x + (Math.random() - 0.5) * 300;
+  p.y = sp.y + (Math.random() - 0.5) * 300;
+  p.a = sp.a;
+  p.v = PL[p.pi].max * 0.72;
+  p.alt = 420 + (idx % 3) * 140;
+  p.hp = 100;
+  p.tr = [];
+  p.resp = 0;
+}
+
+function launchPvpMatch() {
+  if (!isHost) return;
+  pvpGoal = parseInt($('#pvp-goal').value, 10) || 10;
+  const addBots = $('#pvp-bots').checked;
+
+  // Remove old bots first
+  for (const [k, v] of Array.from(pvpPlayers.entries())) {
+    if (v.isBot) pvpPlayers.delete(k);
+  }
+  if (addBots) {
+    const botNames = ['Maverick AI', 'Valkyrie AI', 'Spectre AI', 'Kestrel AI'];
+    let bi = 0;
+    while (pvpPlayers.size < 4 && bi < botNames.length) {
+      const bid = 'bot-' + bi;
+      const bpi = (bi + 1) % PL.length;
+      pvpPlayers.set(bid, {
+        id: bid, name: botNames[bi], pi: bpi, col: COL[bi % COL.length],
+        x: 0, y: 0, a: 0, v: 640, alt: 450, hp: 100, kills: 0, deaths: 0,
+        ab: false, tr: [], isBot: true, cool: 1 + Math.random(), resp: 0
+      });
+      bi++;
+    }
+  }
+
+  let idx = 0;
+  pvpPlayers.forEach(p => {
+    p.kills = 0; p.deaths = 0;
+    spawnPvpPlayer(p, idx++);
+  });
+
+  const startPayload = {
+    t: 'start',
+    goal: pvpGoal,
+    players: Array.from(pvpPlayers.values()).map(p => ({
+      id: p.id, name: p.name, pi: p.pi, col: p.col, x: p.x, y: p.y, a: p.a, v: p.v, alt: p.alt, hp: 100, kills: 0, deaths: 0, isBot: !!p.isBot
+    }))
+  };
+  broadcastPvp(startPayload);
+  enterPvpArena(startPayload);
+}
+
+function enterPvpArena(payload) {
+  mode = 'pvp';
+  clearEntities();
+  applySky('sunset');
+  pvpGoal = payload.goal || 10;
+  t = 0; score = 0;
+  $('#tc').style.display = touch ? 'flex' : 'none';
+  $('#freebar').style.display = 'none';
+  $('#pause-free').style.display = 'none';
+  $('#enext').style.display = 'none';
+  $('#fire').style.display = '';
+  $('#killfeed').innerHTML = '';
+  $('#pvp-board').style.display = 'flex';
+  $('#objbar').textContent = '';
+
+  pvpPlayers.clear();
+  payload.players.forEach(p => {
+    pvpPlayers.set(p.id, { ...p, tr: [], resp: 0 });
+  });
+
+  const mine = pvpPlayers.get(myPeerId) || payload.players[0];
+  me = mkr(0, PL[mine.pi], mine.col, mine.name, 0, 0);
+  me.x = mine.x; me.y = mine.y; me.a = mine.a; me.v = mine.v; me.alt = mine.alt; me.hp = 100;
+  racers = [me];
+  state = 'run';
+  cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
+  show('hud');
+  msg('ONLINE PVP ARENA', 2000, 'First to ' + pvpGoal + ' Kills · Room ' + roomCode);
+}
+
+function handlePvpPacket(fromId, msgObj) {
+  if (!msgObj || !msgObj.t) return;
+
+  if (isHost) {
+    if (msgObj.t === 'hello') {
+      const pIdx = Math.max(0, Math.min(PL.length - 1, msgObj.pi || 0));
+      const pObj = {
+        id: fromId,
+        name: (msgObj.name || 'Pilot').slice(0, 14),
+        pi: pIdx,
+        col: COL[(pvpPlayers.size) % COL.length],
+        x: 0, y: 0, a: 0, v: 620, alt: 440, hp: 100, kills: 0, deaths: 0, ab: false, tr: [], isBot: false, resp: 0
+      };
+      pvpPlayers.set(fromId, pObj);
+      renderPvpRoster();
+      broadcastPvp({ t: 'roster', list: serializeRoster() });
+      if (mode === 'pvp' && state === 'run') {
+        spawnPvpPlayer(pObj, pvpPlayers.size);
+        const conn = peerConns.get(fromId);
+        if (conn && conn.open) {
+          conn.send({
+            t: 'start',
+            goal: pvpGoal,
+            players: Array.from(pvpPlayers.values()).map(p => ({
+              id: p.id, name: p.name, pi: p.pi, col: p.col, x: p.x, y: p.y, a: p.a, v: p.v, alt: p.alt, hp: p.hp, kills: p.kills, deaths: p.deaths, isBot: !!p.isBot
+            }))
+          });
+        }
+      }
+    } else if (msgObj.t === 'state') {
+      const p = pvpPlayers.get(fromId);
+      if (p && p.resp <= 0) {
+        p.x = msgObj.x; p.y = msgObj.y; p.a = msgObj.a; p.v = msgObj.v; p.alt = msgObj.alt; p.ab = !!msgObj.ab;
+      }
+    } else if (msgObj.t === 'fire') {
+      broadcastPvp({ t: 'fire', id: fromId, x: msgObj.x, y: msgObj.y, vx: msgObj.vx, vy: msgObj.vy, alt: msgObj.alt }, fromId);
+      bl.push({ x: msgObj.x, y: msgObj.y, vx: msgObj.vx, vy: msgObj.vy, alt: msgObj.alt, l: 0.95, o: 1, ownerId: fromId });
+    } else if (msgObj.t === 'hit') {
+      applyPvpDamage(msgObj.targetId, fromId, msgObj.dmg || 14);
+    }
+  } else {
+    // Client side
+    if (msgObj.t === 'roster') {
+      pvpPlayers.clear();
+      msgObj.list.forEach(p => pvpPlayers.set(p.id, { ...p, tr: [] }));
+      renderPvpRoster();
+    } else if (msgObj.t === 'start') {
+      enterPvpArena(msgObj);
+    } else if (msgObj.t === 'snap') {
+      msgObj.list.forEach(s => {
+        if (s.id === myPeerId) {
+          const mine = pvpPlayers.get(myPeerId);
+          if (mine) { mine.kills = s.kills; mine.deaths = s.deaths; mine.hp = s.hp; }
+          if (me) me.hp = s.hp;
+          return;
+        }
+        let p = pvpPlayers.get(s.id);
+        if (!p) {
+          p = { id: s.id, name: s.name, pi: s.pi, col: s.col, tr: [], isBot: s.isBot };
+          pvpPlayers.set(s.id, p);
+        }
+        p.x = s.x; p.y = s.y; p.a = s.a; p.v = s.v; p.alt = s.alt;
+        p.hp = s.hp; p.kills = s.kills; p.deaths = s.deaths; p.ab = s.ab; p.resp = s.resp;
+      });
+    } else if (msgObj.t === 'fire') {
+      if (msgObj.id !== myPeerId) {
+        bl.push({ x: msgObj.x, y: msgObj.y, vx: msgObj.vx, vy: msgObj.vy, alt: msgObj.alt, l: 0.95, o: 1, ownerId: msgObj.id });
+      }
+    } else if (msgObj.t === 'kill') {
+      addKillFeed(msgObj.killer + ' ✈ ' + msgObj.victim, msgObj.col || '#ffd166');
+      boom(msgObj.x, msgObj.y, true);
+      if (msgObj.victimId === myPeerId && me) {
+        me.hp = 100;
+        spawnPvpPlayer(me, Math.floor(Math.random() * 6));
+        msg('SHOT DOWN · RESPAWNED', 1600, 'Eliminated by ' + msgObj.killer);
+      }
+    } else if (msgObj.t === 'win') {
+      state = 'done';
+      $('#pvp-board').style.display = 'none';
+      end(msgObj.winner + ' WINS THE ARENA!', 'Final Score: ' + msgObj.summary);
+    }
+  }
+}
+
+function applyPvpDamage(targetId, attackerId, dmg) {
+  if (!isHost || state !== 'run') return;
+  const victim = pvpPlayers.get(targetId);
+  const attacker = pvpPlayers.get(attackerId);
+  if (!victim || victim.resp > 0 || victim.hp <= 0) return;
+
+  victim.hp -= dmg;
+  if (victim.hp <= 0) {
+    victim.hp = 0;
+    victim.deaths = (victim.deaths || 0) + 1;
+    if (attacker && attacker.id !== victim.id) {
+      attacker.kills = (attacker.kills || 0) + 1;
+    }
+    const kName = attacker ? attacker.name : 'Arena Hazard';
+    const kCol = attacker ? attacker.col : '#ef476f';
+    addKillFeed(kName + ' ✈ ' + victim.name, kCol);
+    boom(victim.x, victim.y, true);
+
+    const killEvt = {
+      t: 'kill',
+      killer: kName,
+      victim: victim.name,
+      victimId: victim.id,
+      col: kCol,
+      x: victim.x,
+      y: victim.y
+    };
+    broadcastPvp(killEvt);
+
+    if (victim.id === myPeerId && me) {
+      spawnPvpPlayer(victim, Math.floor(Math.random() * 6));
+      me.x = victim.x; me.y = victim.y; me.a = victim.a; me.v = victim.v; me.alt = victim.alt; me.hp = 100;
+      msg('SHOT DOWN · RESPAWNED', 1600, 'Eliminated by ' + kName);
+    } else {
+      spawnPvpPlayer(victim, Math.floor(Math.random() * 6));
+    }
+
+    if (attacker && attacker.kills >= pvpGoal) {
+      const summary = Array.from(pvpPlayers.values())
+        .sort((a, b) => b.kills - a.kills)
+        .map(p => p.name + ' (' + p.kills + ')')
+        .join(' · ');
+      broadcastPvp({ t: 'win', winner: attacker.name, summary });
+      state = 'done';
+      $('#pvp-board').style.display = 'none';
+      end(attacker.name + ' WINS THE ARENA!', 'Final Score: ' + summary);
+    }
+  }
+}
+
+function updatePvp(dt) {
+  if (state !== 'run' || !me) return;
+  t += dt;
+  step(me, dt);
+
+  // Arena soft boundary turn-back
+  const distCenter = Math.hypot(me.x, me.y);
+  if (distCenter > 7500) {
+    const backAng = Math.atan2(-me.y, -me.x);
+    me.a += nrm(backAng - me.a) * Math.min(1, dt * 2.5);
+  }
+
+  // Sync own state into pvpPlayers
+  const mine = pvpPlayers.get(myPeerId);
+  if (mine) {
+    mine.x = me.x; mine.y = me.y; mine.a = me.a; mine.v = me.v; mine.alt = me.alt; mine.ab = me.ab;
+    if (!isHost) me.hp = mine.hp;
+    else mine.hp = me.hp;
+  }
+
+  // Player cannons in PvP
+  me.cool -= dt;
+  if (F() && me.cool <= 0) {
+    me.cool = 0.11;
+    const bulletSpd = 1950 + me.v * 0.85;
+    for (const s of [-11, 11]) {
+      const bx0 = me.x - Math.sin(me.a) * s;
+      const by0 = me.y + Math.cos(me.a) * s;
+      const vx0 = Math.cos(me.a) * bulletSpd;
+      const vy0 = Math.sin(me.a) * bulletSpd;
+      bl.push({ x: bx0, y: by0, vx: vx0, vy: vy0, alt: me.alt, l: 0.95, o: 0, ownerId: myPeerId });
+      sendToHost({ t: 'fire', x: bx0, y: by0, vx: vx0, vy: vy0, alt: me.alt });
+    }
+  }
+
+  // Host simulates AI rival bots
+  if (isHost) {
+    pvpPlayers.forEach(p => {
+      if (!p.isBot) return;
+      // Pick nearest non-self target
+      let target = null, bd = 1e9;
+      pvpPlayers.forEach(cand => {
+        if (cand.id === p.id) return;
+        const d = Math.hypot(cand.x - p.x, cand.y - p.y);
+        if (d < bd) { bd = d; target = cand; }
+      });
+      if (target) {
+        const desired = Math.atan2(target.y - p.y, target.x - p.x);
+        const diff = nrm(desired - p.a);
+        p.a += Math.max(-2.1 * dt, Math.min(2.1 * dt, diff));
+        p.alt += (target.alt - p.alt) * Math.min(1, dt * 1.1);
+        p.cool = (p.cool || 0) - dt;
+        if (Math.abs(diff) < 0.15 && bd < 1100 && p.cool <= 0) {
+          p.cool = 0.95;
+          const bSpd = 1550 + p.v * 0.5;
+          const vx = Math.cos(p.a) * bSpd, vy = Math.sin(p.a) * bSpd;
+          bl.push({ x: p.x, y: p.y, vx, vy, alt: p.alt, l: 0.95, o: 1, ownerId: p.id });
+          broadcastPvp({ t: 'fire', id: p.id, x: p.x, y: p.y, vx, vy, alt: p.alt });
+        }
+      }
+      if (Math.hypot(p.x, p.y) > 7000) {
+        p.a += nrm(Math.atan2(-p.y, -p.x) - p.a) * dt * 2.5;
+      }
+      p.x += Math.cos(p.a) * p.v * dt;
+      p.y += Math.sin(p.a) * p.v * dt;
+    });
+  }
+
+  // Update contrails & bullets
+  pvpPlayers.forEach(p => {
+    if (p.id === myPeerId) return;
+    if (!p.tr) p.tr = [];
+    p.tr.push({ x: p.x, y: p.y, ab: !!p.ab, alt: p.alt == null ? 360 : p.alt });
+    if (p.tr.length > 45) p.tr.shift();
+  });
+
+  for (const b of bl) {
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    b.l -= dt;
+    if (b.ownerId === myPeerId) {
+      pvpPlayers.forEach(p => {
+        if (p.id === myPeerId || b.l <= 0) return;
+        if (Math.hypot(b.x - p.x, b.y - p.y) < 42 && Math.abs((b.alt || 360) - (p.alt || 360)) < 140) {
+          b.l = 0;
+          spark(b.x, b.y, '#ffd166', 8);
+          sendToHost({ t: 'hit', targetId: p.id, dmg: 16 });
+        }
+      });
+    } else {
+      if (Math.hypot(b.x - me.x, b.y - me.y) < 34 && Math.abs((b.alt || 360) - me.alt) < 120) {
+        b.l = 0;
+        spark(b.x, b.y, '#ff6b6b', 7);
+        cam.shake = Math.max(cam.shake, 6);
+        if (isHost) applyPvpDamage(myPeerId, b.ownerId, 14);
+      }
+    }
+  }
+  bl = bl.filter(b => b.l > 0);
+
+  // Network snapshot broadcast (20 Hz)
+  pvpSyncTimer += dt;
+  if (pvpSyncTimer >= 0.05) {
+    pvpSyncTimer = 0;
+    if (isHost) {
+      const list = Array.from(pvpPlayers.values()).map(p => ({
+        id: p.id, name: p.name, pi: p.pi, col: p.col,
+        x: Math.round(p.x), y: Math.round(p.y), a: +p.a.toFixed(3),
+        v: Math.round(p.v), alt: Math.round(p.alt),
+        hp: Math.round(p.hp), kills: p.kills || 0, deaths: p.deaths || 0,
+        ab: !!p.ab, isBot: !!p.isBot
+      }));
+      broadcastPvp({ t: 'snap', list });
+    } else {
+      sendToHost({
+        t: 'state',
+        x: Math.round(me.x), y: Math.round(me.y), a: +me.a.toFixed(3),
+        v: Math.round(me.v), alt: Math.round(me.alt), ab: !!me.ab
+      });
+    }
+  }
+
+  // Update HUD & Live Leaderboard
+  const machNum = (me.v / 620).toFixed(2);
+  const kmh = Math.round(me.v * 1.45);
+  const badge = $('#mach');
+  badge.textContent = 'MACH ' + machNum;
+  badge.className = 'mach-badge' + (machNum >= 2.0 ? ' hyper' : (machNum >= 1.0 ? ' super' : ''));
+  const myStats = pvpPlayers.get(myPeerId) || { kills: 0, deaths: 0 };
+  $('#h1').textContent = 'PVP ARENA · ROOM ' + roomCode;
+  $('#h2').textContent = 'KILLS ' + (myStats.kills || 0) + '/' + pvpGoal + ' · ' + kmh + ' KM/H · ALT ' + Math.round(me.alt);
+  $('#h3').textContent = 'HULL ' + Math.max(0, Math.ceil(me.hp)) + '%';
+  $('#objbar').textContent = 'ONLINE DOGFIGHT · FIRST TO ' + pvpGoal + ' KILLS';
+
+  const board = $('#pvp-board');
+  if (board) {
+    const sorted = Array.from(pvpPlayers.values()).sort((a, b) => (b.kills || 0) - (a.kills || 0));
+    board.innerHTML = '<div style="color:#ffd166;margin-bottom:3px;letter-spacing:.06em">LEADERBOARD (GOAL ' + pvpGoal + ')</div>' +
+      sorted.map((p, idx) =>
+        '<div style="display:flex;justify-content:space-between;gap:12px">' +
+        '<span style="color:' + p.col + '">' + (idx + 1) + '. ' + p.name + '</span>' +
+        '<span>' + (p.kills || 0) + ' K / ' + (p.deaths || 0) + ' D</span></div>'
+      ).join('');
+  }
+}
+
+$('#pvp-host-btn').addEventListener('click', initHostRoom);
+$('#pvp-join-btn').addEventListener('click', initJoinRoom);
+$('#pvp-start-btn').addEventListener('click', launchPvpMatch);
+$('#pvp-copy').addEventListener('click', () => {
+  if (roomCode && navigator.clipboard) {
+    navigator.clipboard.writeText(roomCode);
+    $('#pvp-copy').textContent = 'COPIED!';
+    setTimeout(() => { $('#pvp-copy').textContent = 'COPY CODE'; }, 1400);
+  }
+});
+$('#pvp-back-btn').addEventListener('click', () => {
+  cleanupPeer();
+  menus();
+  show('modes');
+});
+
+// ==========================================
+// MENUS & UI BINDINGS
+// ==========================================
+const bar = (l, v) => '<div class="st"><span>' + l + '</span><i style="width:' + Math.round(Math.min(1, v) * 95) + 'px"></i></div>';
+
+function menus() {
+  $('#mrow').innerHTML = Object.entries(MODES).map(([k, m]) => {
+    let tag = '';
+    if (k === 'missions') {
+      const totalStars = MISSIONS.reduce((acc, ms) => acc + ld('ct_mis_' + ms.id, 0), 0);
+      tag = 'Stars Earned: ' + totalStars + ' / ' + (MISSIONS.length * 3);
+    } else if (k === 'pvp') {
+      tag = 'WebRTC P2P Room Codes · Killfeed · Leaderboard';
+    } else if (k === 'free') {
+      tag = '14 Cities & Towns · 10 Runways · Fuel & Supplies';
+    } else if (k === 'dog') {
+      const b = ld('ct_b_dog', 0);
+      tag = b ? 'Best Score ' + b : 'Not played yet';
+    } else {
+      const b = ld('ct_b_' + k, 0);
+      tag = (b && b < 1e9) ? 'Best ' + fmt(b) : 'No time set';
+    }
+    return '<button class="card" data-m="' + k + '"><div><b>' + m.n + '</b><span>' + m.d + '</span></div><em>' + tag + '</em></button>';
+  }).join('');
+
+  $('#misrow').innerHTML = MISSIONS.map((ms, idx) => {
+    const st = ld('ct_mis_' + ms.id, 0);
+    const stars = '★'.repeat(st) + '☆'.repeat(3 - st);
+    return '<button class="card" data-mis="' + idx + '"><div><b>' + ms.n + '</b><span>' + ms.d + '</span></div><em>' + stars + ' · Par ' + ms.time + 's</em></button>';
+  }).join('');
+
+  $('#prow').innerHTML = PL.map((p, i) =>
+    '<button class="card' + (i === pi ? ' sel' : '') + '" data-p="' + i + '">' +
+    '<div><b style="color:' + p.col + '">' + p.n + '</b><span>' + p.d + '</span></div>' +
+    '<div>' +
+    bar('Top Speed', p.max / 1150) +
+    bar('Afterburner', p.ab / 1750) +
+    bar('Agility', p.turn / 3.35) +
+    bar('Accel', p.acc / 1.75) +
+    '</div></button>'
+  ).join('');
+}
+
+function showLaunch() {
+  $('#lrow').innerHTML =
+    '<button class="card" data-l="sky"><div><b>Airborne (Port Aurora)</b><span>Start at 900 m cruising above Port Aurora with the skyline ahead.</span></div><em>IN THE SKY</em></button>' +
+    AIRFIELDS.map((af, i) =>
+      '<button class="card" data-l="af' + i + '"><div><b>' + af.n + '</b><span>' +
+      (af.mil ? 'Military airbase' : ('Serves ' + af.city)) +
+      ' — takeoff roll, refueling, repairs & supplies.</span></div><em>RUNWAY</em></button>'
+    ).join('');
+  show('launch');
+}
+
+function pause() {
+  if (state === 'pause') { state = prev; show('hud'); return; }
+  if (state === 'run' || state === 'count') { prev = state; state = 'pause'; show('hud', 'pause'); }
+}
+
+$('#enext').addEventListener('click', () => {
+  if (mode === 'missions' && misIdx < MISSIONS.length - 1) start('missions', misIdx + 1);
+});
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-m],[data-mis],[data-p],[data-go],[data-l]');
+  if (!c) return;
+  if (c.dataset.m) {
+    if (c.dataset.m === 'missions') { menus(); show('missions'); }
+    else if (c.dataset.m === 'free') { showLaunch(); }
+    else if (c.dataset.m === 'pvp') { openPvpLobby(); }
+    else start(c.dataset.m);
+  } else if (c.dataset.l) {
+    start('free', 0, c.dataset.l);
+  } else if (c.dataset.mis !== undefined) {
+    start('missions', +c.dataset.mis);
+  } else if (c.dataset.p !== undefined) {
+    pi = +c.dataset.p;
+    sv('ct_p', pi);
+    menus();
+  } else {
+    const a = c.dataset.go;
+    if (a === 'retry') { if (mode === 'pvp') { if (isHost) launchPvpMatch(); else openPvpLobby(); } else start(mode, misIdx); }
+    else if (a === 'resume' || a === 'pause') pause();
+    else if (a === 'quit') { cleanupPeer(); $('#pvp-board').style.display = 'none'; attract(); menus(); show('modes'); }
+    else { menus(); show(a); }
+  }
+});
+
+let last = 0;
+function loop(ts) {
+  const dt = Math.min(.05, (ts - last) / 1000 || 0);
+  last = ts;
+  if (state !== 'pause') upd(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+
+menus();
+attract();
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
