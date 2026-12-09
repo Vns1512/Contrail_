@@ -3653,27 +3653,34 @@ function drawMinimap() {
   g.textAlign = 'left';
 }
 
-function draw() {
+function draw(dt = 1 / 60) {
   const f = (me && state !== 'attract') ? me : racers[0];
   if (!f) return;
-  if (f !== lastF) { lastF = f; cam.a = f.a; cam.x = f.x; cam.y = f.y; cam.alt = f.alt == null ? ALT : f.alt; }
+  if (f !== lastF) {
+    lastF = f;
+    cam.a = f.a;
+    cam.x = f.x;
+    cam.y = f.y;
+    cam.alt = f.alt == null ? ALT : f.alt;
+  }
 
-  cam.x += (f.x - cam.x) * .24;
-  cam.y += (f.y - cam.y) * .24;
-  cam.a += nrm(f.a - cam.a) * .11;
-  cam.alt += ((f.alt == null ? ALT : f.alt) - cam.alt) * .22;
+  // Frame-rate-independent camera damping. The old fixed-per-frame lerp
+  // behaved differently at different FPS and could make the view wobble.
+  const posBlend = 1 - Math.exp(-dt * 5.5);
+  const angleBlend = 1 - Math.exp(-dt * 7.0);
+  const altBlend = 1 - Math.exp(-dt * 5.0);
+  cam.x += (f.x - cam.x) * posBlend;
+  cam.y += (f.y - cam.y) * posBlend;
+  cam.a += nrm(f.a - cam.a) * angleBlend;
+  cam.alt += ((f.alt == null ? ALT : f.alt) - cam.alt) * altBlend;
 
   let sxOff = 0, syOff = 0;
+  // Keep shake for impacts only; don't add random high-speed vibration.
   if (cam.shake > 0) {
     sxOff = (Math.random() - 0.5) * cam.shake;
     syOff = (Math.random() - 0.5) * cam.shake;
-    cam.shake *= 0.88;
+    cam.shake *= Math.exp(-dt * 9);
     if (cam.shake < 0.2) cam.shake = 0;
-  }
-  if (f.v > 1050) {
-    const vib = (f.v - 1050) / 350;
-    sxOff += (Math.random() - 0.5) * vib * 3.5;
-    syOff += (Math.random() - 0.5) * vib * 3.5;
   }
 
   const ca = Math.cos(cam.a), sa = Math.sin(cam.a);
@@ -4548,7 +4555,7 @@ function loop(ts) {
   const dt = Math.min(.05, (ts - last) / 1000 || 0);
   last = ts;
   if (state !== 'pause') upd(dt);
-  draw();
+  draw(dt);
   requestAnimationFrame(loop);
 }
 
