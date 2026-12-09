@@ -68,6 +68,13 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
 .st span{width:64px;font-size:12px}
 .st i{display:block;height:6px;background:var(--acc);border-radius:3px}
 
+#room input{font:inherit;color:var(--fg);background:rgba(8,20,34,.9);border:2px solid #3a5f80;border-radius:10px;padding:13px 16px;width:min(280px,78vw);text-align:center;letter-spacing:.12em;text-transform:uppercase;outline:none;user-select:text;touch-action:auto}
+#room input:focus{border-color:var(--acc)}
+#roomcode{font-size:clamp(28px,7vw,46px);font-weight:900;letter-spacing:.22em;color:var(--acc)}
+#roomplayers{width:min(520px,92vw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.room-player{padding:10px 12px;background:rgba(10,24,40,.86);border:1px solid #3a5f80;border-radius:9px;font-weight:700}
+.room-player.blue{border-color:#4cc9f0;color:#9be7ff}.room-player.red{border-color:#ef476f;color:#ff9ab1}
+#roomstatus{min-height:22px;color:var(--acc);font-size:14px}
 /* HUD */
 #hud{
   pointer-events:none;justify-content:space-between;align-items:stretch;
@@ -152,6 +159,26 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
   <h2>Choose a Mode</h2>
   <div class="row" id="mrow"></div>
   <button class="btn" data-go="home">BACK</button>
+</div>
+<div class="scr dim" id="room">
+  <h2>Online Capture the Flag</h2>
+  <p>Create a private room and invite friends with a six-character code, or enter a code to join.</p>
+  <input id="pilotname" maxlength="16" placeholder="PILOT NAME" aria-label="Pilot name">
+  <button class="btn p" id="create-room">CREATE ROOM</button>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center">
+    <input id="join-code" maxlength="6" placeholder="ROOM CODE" aria-label="Room code">
+    <button class="btn" id="join-room">JOIN ROOM</button>
+  </div>
+  <div id="roomstatus">Create a room or enter a friend's code.</div>
+  <div id="roomlobby" style="display:none;flex-direction:column;align-items:center;gap:12px;width:100%">
+    <div style="font-size:12px;color:var(--mut);font-weight:800;letter-spacing:.15em">SHARE THIS ROOM CODE</div>
+    <div id="roomcode">------</div>
+    <div id="roomplayers"></div>
+    <div id="roomcount" style="color:var(--mut)">0 / 8 PILOTS</div>
+    <button class="btn p" id="start-room" style="display:none">START MATCH</button>
+  </div>
+  <button class="btn" id="leave-room" style="display:none">LEAVE ROOM</button>
+  <button class="btn" data-go="modes">BACK</button>
 </div>
 
 <!-- Launch Options (Free Flight) -->
@@ -547,8 +574,7 @@ function start(k, mIdx = 0, opt = null) {
     racers = [me]; state = 'run';
     cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
     show('hud');
-    connectPvp();
-    msg('ONLINE CAPTURE THE FLAG', 2600, 'Connecting to the live match…');
+    msg('ONLINE CAPTURE THE FLAG', 1800, 'Match in progress. Capture the enemy flag!');
     return;
   }
 
@@ -604,41 +630,69 @@ function start(k, mIdx = 0, opt = null) {
   show('hud');
 }
 
-function connectPvp() {
-  if (typeof io !== 'function') { msg('SERVER LIBRARY NOT LOADED', 3000, 'Open Contrail through the hosted Render website.'); return; }
-  if (!net) net = io({ transports: ['websocket', 'polling'] });
-  if (net.connected) { net.emit('ctf:join', { plane: pi }); return; }
-  net.once('connect', () => { if (mode === 'pvp') net.emit('ctf:join', { plane: pi }); });
-  net.on('connect_error', () => msg('SERVER CONNECTION FAILED', 2600, 'Check that the Contrail server is running.'));
-  net.on('ctf:joined', data => {
-    netId = data.id; netTeam = data.team;
-    me.x = data.spawn.x; me.y = data.spawn.y; me.a = data.spawn.a;
-    me.alt = 650; me.hp = 100; me.v = PL[pi].max * .72;
-    me.col = netTeam === 'blue' ? '#4cc9f0' : '#ef476f';
-    me.name = 'YOU';
-    msg('TEAM ' + netTeam.toUpperCase(), 2200, 'Steal the opposite team flag and return it to your base.');
-  });
-  net.on('ctf:state', data => {
-    if (mode !== 'pvp') return;
-    netPlayers = (data.players || []).filter(x => x.id !== netId).map(x => ({
-      id:x.id, x:x.x, y:x.y, a:x.a, v:x.v, alt:x.alt, hp:x.hp, team:x.team,
-      col:x.team === 'blue' ? '#4cc9f0' : '#ef476f', pl:PL[Math.max(0,Math.min(2,x.plane||0))],
-      name:x.name || 'Pilot', tr:[], s:0, ab:!!x.ab, onGround:false, climb:0
-    }));
-    netFlags = data.flags; netScore = data.score || netScore;
-    if (data.you && me) {
-      me.hp = data.you.hp;
-      if (data.you.respawn) { me.x=data.you.x; me.y=data.you.y; me.a=data.you.a; me.alt=650; me.v=PL[pi].max*.72; me.hp=100; msg('RESPAWNED',1500); }
-    }
-    if (data.winner) { state='done'; end(data.winner.toUpperCase()+' TEAM WINS', 'Capture the flag match complete.'); }
-  });
-  net.on('ctf:hit', data => { if (mode==='pvp' && data.target===netId) { cam.shake=12; spark(me.x,me.y,'#ff6b6b',10); } });
-  net.on('ctf:message', data => { if (mode==='pvp') msg(data.text,1800); });
+function ensurePvpConnection() {
+  if (typeof io !== 'function') { $('#roomstatus').textContent='SERVER LIBRARY NOT LOADED · Open the hosted Render website.'; return false; }
+  if (!net) {
+    net = io({ transports: ['websocket', 'polling'] });
+    net.on('connect_error', () => { $('#roomstatus').textContent='SERVER CONNECTION FAILED · Check the Render service.'; });
+    net.on('ctf:lobby', data => renderRoomLobby(data));
+    net.on('ctf:error', data => { $('#roomstatus').textContent=(data && data.message)||'Something went wrong.'; });
+    net.on('ctf:gameStarted', data => {
+      start('pvp');
+      netId=data.id; netTeam=data.team;
+      me.x=data.spawn.x; me.y=data.spawn.y; me.a=data.spawn.a;
+      me.alt=650; me.hp=100; me.v=PL[pi].max*.72;
+      me.col=netTeam==='blue'?'#4cc9f0':'#ef476f'; me.name='YOU';
+      $('#roomstatus').textContent='MATCH STARTED';
+    });
+    net.on('ctf:state', data => {
+      if (mode !== 'pvp') return;
+      netPlayers=(data.players||[]).filter(x=>x.id!==netId).map(x=>({
+        id:x.id,x:x.x,y:x.y,a:x.a,v:x.v,alt:x.alt,hp:x.hp,team:x.team,
+        col:x.team==='blue'?'#4cc9f0':'#ef476f',pl:PL[Math.max(0,Math.min(2,x.plane||0))],
+        name:x.name||'Pilot',tr:[],s:0,ab:!!x.ab,onGround:false,climb:0
+      }));
+      netFlags=data.flags; netScore=data.score||netScore;
+      if(data.you&&me){me.hp=data.you.hp;if(data.you.respawn){me.x=data.you.x;me.y=data.you.y;me.a=data.you.a;me.alt=650;me.v=PL[pi].max*.72;me.hp=100;msg('RESPAWNED',1500);}}
+      if(data.winner){state='done';end(data.winner.toUpperCase()+' TEAM WINS','Capture the flag match complete.');}
+    });
+    net.on('ctf:hit',data=>{if(mode==='pvp'&&data.target===netId){cam.shake=12;spark(me.x,me.y,'#ff6b6b',10);}});
+    net.on('ctf:message',data=>{if(mode==='pvp')msg(data.text,1800);});
+  }
+  if (!net.connected) net.connect();
+  return true;
 }
-
+function createPvpRoom() {
+  if(!ensurePvpConnection())return;
+  const name=$('#pilotname').value.trim();
+  const send=()=>net.emit('ctf:create',{plane:pi,name});
+  if(net.connected)send();else net.once('connect',send);
+  $('#roomstatus').textContent='Creating your room…';
+}
+function joinPvpRoom() {
+  if(!ensurePvpConnection())return;
+  const code=$('#join-code').value.trim().toUpperCase();
+  if(code.length!==6){$('#roomstatus').textContent='Enter the six-character room code.';return;}
+  const name=$('#pilotname').value.trim();
+  const send=()=>net.emit('ctf:joinRoom',{code,plane:pi,name});
+  if(net.connected)send();else net.once('connect',send);
+  $('#roomstatus').textContent='Joining room '+code+'…';
+}
+function renderRoomLobby(data) {
+  $('#roomlobby').style.display='flex'; $('#leave-room').style.display='';
+  $('#roomcode').textContent=data.code;
+  $('#roomcount').textContent=data.players.length+' / '+data.maxPlayers+' PILOTS · '+(data.status==='playing'?'MATCH IN PROGRESS':'WAITING IN LOBBY');
+  $('#roomplayers').innerHTML=data.players.map(p=>'<div class="room-player '+p.team+'">'+(p.team==='blue'?'🔵 ':'🔴 ')+escapeRoomText(p.name)+'<small style="display:block;opacity:.7">'+p.team.toUpperCase()+(p.id===data.host?' · HOST':'')+'</small></div>').join('');
+  $('#start-room').style.display=data.isHost&&data.status==='lobby'?'':'none';
+  $('#start-room').disabled=data.players.length<2;
+  $('#roomstatus').textContent=data.status==='playing'?'This match has already started.':'Share the code with friends. The host can start when at least 2 pilots have joined.';
+}
+function escapeRoomText(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function leavePvp() {
-  if (net && net.connected) net.emit('ctf:leave');
-  netId=null; netTeam=null; netPlayers=[]; netFlags=null;
+  if(net&&net.connected)net.emit('ctf:leave');
+  netId=null;netTeam=null;netPlayers=[];netFlags=null;
+  $('#roomlobby').style.display='none';$('#leave-room').style.display='none';
+  $('#roomstatus').textContent="Create a room or enter a friend's code.";
 }
 
 function startMission(idx) {
@@ -2761,6 +2815,12 @@ function pause() {
   if (state === 'run' || state === 'count') { prev = state; state = 'pause'; show('hud', 'pause'); }
 }
 
+$('#create-room').addEventListener('click', createPvpRoom);
+$('#join-room').addEventListener('click', joinPvpRoom);
+$('#join-code').addEventListener('input', e => { e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6); });
+$('#start-room').addEventListener('click', () => { if(net&&net.connected)net.emit('ctf:start'); });
+$('#leave-room').addEventListener('click', leavePvp);
+
 $('#enext').addEventListener('click', () => {
   if (mode === 'missions' && misIdx < MISSIONS.length - 1) start('missions', misIdx + 1);
 });
@@ -2771,6 +2831,7 @@ document.addEventListener('click', e => {
   if (c.dataset.m) {
     if (c.dataset.m === 'missions') { menus(); show('missions'); }
     else if (c.dataset.m === 'free') { showLaunch(); }
+    else if (c.dataset.m === 'pvp') { $('#roomlobby').style.display='none'; $('#leave-room').style.display='none'; $('#roomstatus').textContent="Create a room or enter a friend's code."; show('room'); }
     else start(c.dataset.m);
   } else if (c.dataset.l) {
     start('free', 0, c.dataset.l);

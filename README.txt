@@ -1,33 +1,43 @@
-CONTRAIL ONLINE CAPTURE THE FLAG
+CONTRAIL ONLINE CAPTURE THE FLAG — PRIVATE ROOM CODES
 
 FILES
-- index.html: your Contrail game with Online Capture the Flag mode
-- server.js: multiplayer server (players, teams, shots, flags, score and respawns)
+- index.html: Contrail game and private-room lobby interface
+- server.js: Node.js multiplayer server (room codes, lobbies, teams, shots, flags, scores and respawns)
 - package.json: Node.js dependencies and start command
 
+ROOM SYSTEM
+- Create Room makes a six-character invite code.
+- Friends choose Join Room and enter that code.
+- Rooms hold up to 8 pilots, split as evenly as possible between Blue and Red.
+- The room creator is the host. Only the host can start the match.
+- At least 2 pilots are required to start.
+- First team to 3 flag captures wins.
+
 RUN LOCALLY
-1. Install Node.js on your computer.
+1. Install Node.js.
 2. Open Terminal in this folder.
 3. Run: npm install
 4. Run: npm start
 5. Open http://localhost:3000 in your browser.
-6. Open the same address in another browser/device on the same network to test multiplayer.
+6. Open the same address in a second browser/device to test with another player.
 
-DEPLOY ON RENDER
-1. Upload this folder's three files to a new GitHub repository.
-2. In Render, create a new Web Service and connect that repository.
-3. Runtime: Node.
-4. Build command: npm install
-5. Start command: npm start
-6. Deploy. Open the Render URL (not the file:// version).
+UPDATE AN EXISTING RENDER WEB SERVICE
+1. Replace the existing repository's game HTML with this index.html, and add/replace server.js and package.json in the repository root.
+2. In the existing Render service, set Root Directory to blank if these files are in the repository root.
+3. Set Build Command to: npm install
+4. Set Start Command to: npm start
+5. Save changes and deploy the latest commit.
+6. Open the Render website URL (not a file:// copy).
 
 HOW TO PLAY
-- Choose Online Capture the Flag from the mode menu.
-- Players are automatically assigned to the smaller team: Blue or Red.
-- Fly to the opposing base and get close to its flag to pick it up.
-- Return to your own base to score. First team to 3 captures wins.
-- Press Space or FIRE to shoot. A hit deals 25 hull damage; aircraft respawn after being shot down.
-- If your own flag is dropped, fly close to it to return it before scoring.
+1. Choose Online Capture the Flag.
+2. Create a room, or enter a friend's six-character code.
+3. Share the code shown in the lobby.
+4. Choose aircraft in the Hangar before joining if desired.
+5. Once at least two pilots are present, the host clicks Start Match.
+6. Fly to the opposing base and get close to its flag to pick it up.
+7. Return to your own base to score. First team to 3 captures wins.
+8. Press Space or FIRE to shoot. A hit deals 25 hull damage; aircraft respawn after being shot down.
 
 NOTE
-This is an initial multiplayer implementation. It requires the Node server; opening index.html directly with file:// will not connect to online play. The game is syntax-checked, but still needs a live two-browser test after deployment.
+The game needs the Node server and Socket.IO; opening index.html directly using file:// will not provide online play. Syntax checks pass, but a live two-browser test is still required after deployment.
