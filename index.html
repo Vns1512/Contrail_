@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="P9XINyegT1m3o74DVCM8bEoFbA3DMAeEJmQaLSfLMEA" />
 <meta charset="utf-8">
 <title>Contrail – Air Racing & Missions</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -188,6 +187,7 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
     <b>Altitude:</b> <b>Q / PageUp</b> climb · <b>E / PageDown</b> descend<br>
     <b>Airbrake:</b> ▼ or S &nbsp;|&nbsp; <b>Cannons:</b> Space or <b>FIRE</b><br>
     <b>Takeoff:</b> Hold BOOST / W on any runway, then press Q above 250 kt<br>
+    <b>Online CTF:</b> Join Blue or Red, steal the opposing flag and return to your base. Space/FIRE shoots rival aircraft; you respawn after being shot down.<br>
     <b>Landing, Fuel & Supplies:</b> Descend to any city or town runway at low speed to touch down, brake to a stop, and automatically refuel, repair hull, and restock supplies (or press <b>F</b> on ground)<br>
     <b>Free Flight Hotkeys:</b> <b>B</b> Balloons · <b>R</b> Ring · <b>T</b> Sky · <b>P</b> Plane
   </p>
@@ -260,6 +260,7 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const cv = $('#c'), g = cv.getContext('2d');
@@ -287,7 +288,8 @@ const MODES = {
   race:     { n: 'Air Race',    d: 'Three high-speed laps around the sky circuit against five rival pilots.', gates: 'loop', laps: 3, ai: 5 },
   trial:    { n: 'Time Trial',  d: 'Fly solo at supersonic speeds and chase your personal best lap record.', gates: 'loop', laps: 3, ai: 0 },
   sprint:   { n: 'Sprint',      d: 'All-out drag run through 14 gates. Beat three rivals to the finish line.', gates: 'line', laps: 1, ai: 3 },
-  dog:      { n: 'Dogfight',    d: 'Endless aerial combat against escalating waves of enemy fighters.' }
+  dog:      { n: 'Dogfight',    d: 'Endless aerial combat against escalating waves of enemy fighters.' },
+  pvp:      { n: 'Online Capture the Flag', d: 'Join a live 2-team aerial battle. Steal the enemy flag, return it to base, and shoot down rival pilots.' }
 };
 
 const MISSIONS = [
@@ -373,6 +375,7 @@ let LAPS = 1, mt, skyPreset = 'day';
 let abDoubleTap = 0, lastUpTap = 0, abToggle = false;
 let machBoomPlayed = false;
 let serviceCooldown = 0;
+let net = null, netId = null, netTeam = null, netPlayers = [], netFlags = null, netScore = { red: 0, blue: 0 }, netSendAt = 0, netFireAt = 0;
 
 // Input handling
 const K = {};
@@ -536,6 +539,19 @@ function start(k, mIdx = 0, opt = null) {
     return;
   }
 
+  if (k === 'pvp') {
+    LAPS = 0; applySky('day');
+    $('#fire').style.display = '';
+    me = mkr(0, PL[pi], PL[pi].col, 'You', 0, 0);
+    me.v = PL[pi].max * 0.72; me.alt = 650; me.hp = 100;
+    racers = [me]; state = 'run';
+    cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
+    show('hud');
+    connectPvp();
+    msg('ONLINE CAPTURE THE FLAG', 2600, 'Connecting to the live match…');
+    return;
+  }
+
   applySky('day');
   $('#fire').style.display = (k === 'dog' || k === 'free') ? '' : 'none';
 
@@ -586,6 +602,43 @@ function start(k, mIdx = 0, opt = null) {
   cam.x = me.x; cam.y = me.y; cam.a = me.a;
   cam.alt = me.alt == null ? 360 : me.alt;
   show('hud');
+}
+
+function connectPvp() {
+  if (typeof io !== 'function') { msg('SERVER LIBRARY NOT LOADED', 3000, 'Open Contrail through the hosted Render website.'); return; }
+  if (!net) net = io({ transports: ['websocket', 'polling'] });
+  if (net.connected) { net.emit('ctf:join', { plane: pi }); return; }
+  net.once('connect', () => { if (mode === 'pvp') net.emit('ctf:join', { plane: pi }); });
+  net.on('connect_error', () => msg('SERVER CONNECTION FAILED', 2600, 'Check that the Contrail server is running.'));
+  net.on('ctf:joined', data => {
+    netId = data.id; netTeam = data.team;
+    me.x = data.spawn.x; me.y = data.spawn.y; me.a = data.spawn.a;
+    me.alt = 650; me.hp = 100; me.v = PL[pi].max * .72;
+    me.col = netTeam === 'blue' ? '#4cc9f0' : '#ef476f';
+    me.name = 'YOU';
+    msg('TEAM ' + netTeam.toUpperCase(), 2200, 'Steal the opposite team flag and return it to your base.');
+  });
+  net.on('ctf:state', data => {
+    if (mode !== 'pvp') return;
+    netPlayers = (data.players || []).filter(x => x.id !== netId).map(x => ({
+      id:x.id, x:x.x, y:x.y, a:x.a, v:x.v, alt:x.alt, hp:x.hp, team:x.team,
+      col:x.team === 'blue' ? '#4cc9f0' : '#ef476f', pl:PL[Math.max(0,Math.min(2,x.plane||0))],
+      name:x.name || 'Pilot', tr:[], s:0, ab:!!x.ab, onGround:false, climb:0
+    }));
+    netFlags = data.flags; netScore = data.score || netScore;
+    if (data.you && me) {
+      me.hp = data.you.hp;
+      if (data.you.respawn) { me.x=data.you.x; me.y=data.you.y; me.a=data.you.a; me.alt=650; me.v=PL[pi].max*.72; me.hp=100; msg('RESPAWNED',1500); }
+    }
+    if (data.winner) { state='done'; end(data.winner.toUpperCase()+' TEAM WINS', 'Capture the flag match complete.'); }
+  });
+  net.on('ctf:hit', data => { if (mode==='pvp' && data.target===netId) { cam.shake=12; spark(me.x,me.y,'#ff6b6b',10); } });
+  net.on('ctf:message', data => { if (mode==='pvp') msg(data.text,1800); });
+}
+
+function leavePvp() {
+  if (net && net.connected) net.emit('ctf:leave');
+  netId=null; netTeam=null; netPlayers=[]; netFlags=null;
 }
 
 function startMission(idx) {
@@ -764,6 +817,24 @@ const boom = (x, y, big = false) => {
   if (me && Math.hypot(me.x - x, me.y - y) < 1600) cam.shake = Math.max(cam.shake, big ? 18 : 10);
 };
 
+function crashAircraft(reason) {
+  if (!me || state === 'done') return;
+  if (mode === 'pvp') {
+    me.hp = 0;
+    if (net && net.connected) net.emit('ctf:crash');
+    cam.shake = 20;
+    return;
+  }
+  me.hp = 0;
+  me.v = 0;
+  me.onGround = false;
+  boom(me.x, me.y, true);
+  cam.shake = 24;
+  if (mode === 'dog') return; // dogfight update handles the game-over screen
+  state = 'done';
+  end('AIRCRAFT CRASHED', reason || 'You collided with the terrain. Restart to fly again.');
+}
+
 function step(r, dt) {
   const p = r.pl;
   let s, tg;
@@ -873,6 +944,23 @@ function step(r, dt) {
     }
   }
 
+  // Low-altitude terrain and urban collisions. Runway ground operations are safe.
+  if (r === me && !r.onGround) {
+    const groundY = terrainHeight(r.x, r.y);
+    if (r.alt <= groundY + 14) {
+      crashAircraft('Terrain impact · Avoid hills and maintain safe altitude.');
+      return;
+    }
+    for (const city of CITIES) {
+      const dx = r.x - city.x, dz = r.y - city.z;
+      const cityRadius = (city.blocks || 7) * 155;
+      if (Math.abs(dx) < cityRadius && Math.abs(dz) < cityRadius && r.alt < 82) {
+        crashAircraft('Urban collision · You flew into buildings. Keep clear of rooftops.');
+        return;
+      }
+    }
+  }
+
   if (mode === 'dog' || !course.length) return;
 
   const G = course[r.next];
@@ -938,7 +1026,7 @@ function finish() {
 
 function handleWeaponsAndCombat(dt) {
   me.cool -= dt;
-  const canShoot = mode === 'dog' || mode === 'free' ||
+  const canShoot = mode === 'dog' || mode === 'free' || mode === 'pvp' ||
     (mode === 'missions' && ['balloons', 'aces', 'radars', 'gauntlet'].includes(MISSIONS[misIdx].type));
 
   if (canShoot && F() && me.cool <= 0) {
@@ -948,6 +1036,10 @@ function handleWeaponsAndCombat(dt) {
     } else {
       me.cool = 0.095;
       if (mode === 'free') me.supplies = Math.max(0, me.supplies - 0.6);
+      if (mode === 'pvp' && net && net.connected && performance.now() - netFireAt > 160) {
+        netFireAt = performance.now();
+        net.emit('ctf:fire', { x:me.x, y:me.y, alt:me.alt, a:me.a, v:me.v });
+      }
       const bulletSpd = 1850 + me.v * 0.85;
       for (const s of [-11, 11]) {
         bl.push({
@@ -1098,6 +1190,16 @@ function hud() {
   badge.textContent = 'MACH ' + machNum;
   badge.className = 'mach-badge' + (machNum >= 2.0 ? ' hyper' : (machNum >= 1.0 ? ' super' : ''));
 
+  if (mode === 'pvp') {
+    $('#h1').textContent = 'ONLINE CTF · ' + (netTeam ? netTeam.toUpperCase() : 'CONNECTING');
+    $('#h2').textContent = 'BLUE ' + (netScore.blue||0) + '  —  ' + (netScore.red||0) + ' RED · ' + Math.round(me.v*1.45) + ' KM/H';
+    $('#h3').textContent = 'HULL ' + Math.max(0,Math.ceil(me.hp)) + '% · ' + netPlayers.length + ' RIVALS';
+    const enemy = netTeam === 'blue' ? 'red' : 'blue';
+    const held = netFlags && netFlags[enemy] && netFlags[enemy].carrier === netId;
+    $('#objbar').textContent = held ? '🚩 ENEMY FLAG TAKEN — RETURN TO YOUR BASE!' : 'STEAL THE ' + enemy.toUpperCase() + ' FLAG · SPACE/FIRE TO SHOOT';
+    return;
+  }
+
   if (mode === 'dog') {
     $('#h1').textContent = 'DOGFIGHT · WAVE ' + wave;
     $('#h2').textContent = 'SCORE ' + score + ' · ' + kmh + ' KM/H · ALT ' + altTxt;
@@ -1151,6 +1253,18 @@ function upd(dt) {
   for (const p of fx) { p.x += p.vx * dt; p.y += p.vy * dt; p.l -= dt; }
   fx = fx.filter(p => p.l > 0);
   for (const bal of balloons) bal.bob += dt * 2.5;
+
+  if (mode === 'pvp') {
+    if (state === 'run' && me) {
+      step(me, dt);
+      handleWeaponsAndCombat(dt);
+      if (net && net.connected && performance.now() - netSendAt > 50) {
+        netSendAt = performance.now();
+        net.emit('ctf:update', { x:me.x, y:me.y, a:me.a, v:me.v, alt:me.alt, hp:me.hp, plane:pi, ab:me.ab });
+      }
+    }
+    hud(); return;
+  }
 
   if (mode === 'dog') {
     if (state === 'run') {
@@ -1381,6 +1495,23 @@ function applySky(preset) {
 }
 applySky('day');
 
+// Procedural terrain height: broad valleys, rolling hills and mountain foothills.
+// Settlements and airfields are kept level so runways and streets remain usable.
+function jungleBiome(x, z) {
+  return Math.sin(x / 6900) + Math.cos(z / 6100) > 1.05;
+}
+function desertBiome(x, z) {
+  return Math.sin(x / 8200) - Math.cos(z / 7100) > 1.28;
+}
+function terrainHeight(x, z) {
+  if (nearSettlement(x, z, 1850)) return 0;
+  const broad = Math.sin(x / 4300 + Math.sin(z / 5200) * .65) * 72;
+  const rolling = Math.cos(z / 2450 + Math.sin(x / 3100)) * 48;
+  const ridges = Math.sin((x + z) / 1650) * Math.cos((x - z) / 2150) * 52;
+  const local = Math.sin(x / 790) * Math.cos(z / 930) * 18;
+  return Math.max(0, 58 + broad + rolling + ridges + local);
+}
+
 // Rich Procedural Ground Texture (Farmland, Contour Relief, Winding River, Roads & Bridges)
 const tc = document.createElement('canvas');
 tc.width = tc.height = 1024;
@@ -1471,11 +1602,25 @@ const bumpTx = new THREE.CanvasTexture(bc);
 bumpTx.wrapS = bumpTx.wrapT = THREE.RepeatWrapping;
 bumpTx.repeat.set(22, 22);
 
+const terrainGeo = new THREE.PlaneGeometry(36000, 36000, 150, 150);
+const terrainPos = terrainGeo.attributes.position;
+const terrainCols = [];
+for (let i = 0; i < terrainPos.count; i++) {
+  const wx = terrainPos.getX(i), wz = -terrainPos.getY(i);
+  const h = terrainHeight(wx, wz);
+  terrainPos.setZ(i, h);
+  const c = new THREE.Color(h > 150 ? 0x9a987c : (jungleBiome(wx, wz) ? 0x91a77b : (desertBiome(wx, wz) ? 0xd8c18e : (h > 95 ? 0x83a06a : 0xffffff))));
+  terrainCols.push(c.r, c.g, c.b);
+}
+terrainGeo.setAttribute('color', new THREE.Float32BufferAttribute(terrainCols, 3));
+terrainGeo.computeVertexNormals();
 const gr = new THREE.Mesh(
-  new THREE.PlaneGeometry(36000, 36000),
-  new THREE.MeshPhongMaterial({ map: tx, bumpMap: bumpTx, bumpScale: 2.2, shininess: 22, specular: 0x2a3d52 })
+  terrainGeo,
+  new THREE.MeshPhongMaterial({ map: tx, bumpMap: bumpTx, bumpScale: 1.5, shininess: 18, specular: 0x263b2b, vertexColors: true })
 );
 gr.rotation.x = -Math.PI / 2;
+gr.position.set(0, 0, 0);
+gr.receiveShadow = true;
 sc.add(gr);
 
 // 3D Terrain Landmarks (Multi-band Mountains, Wind Turbines, Woodland Trees)
@@ -1539,6 +1684,22 @@ function buildTurbine() {
 function buildTree() {
   const grp = new THREE.Group();
   grp.add(new THREE.Mesh(pineTrunkGeo, trunkMat), new THREE.Mesh(pineCrownGeo, pineMat));
+  return grp;
+}
+function buildJungleTree() {
+  const grp = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(5, 8, 62, 7), trunkMat);
+  trunk.position.y = 31;
+  grp.add(trunk);
+  const leafMat = new THREE.MeshLambertMaterial({ color: 0x174d2b });
+  const leafMat2 = new THREE.MeshLambertMaterial({ color: 0x28743a });
+  for (let i = 0; i < 5; i++) {
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(27 + (i % 2) * 8, 8, 7), i % 2 ? leafMat : leafMat2);
+    const a = i / 5 * Math.PI * 2;
+    crown.position.set(Math.cos(a) * 18, 58 + (i % 3) * 13, Math.sin(a) * 18);
+    crown.scale.set(1.1, .8, 1.0);
+    grp.add(crown);
+  }
   return grp;
 }
 
@@ -1720,6 +1881,16 @@ function buildCity(city) {
   }
 
   const bl = [], crowns = [], tr = [], pk = [], lamps = [];
+  // Broad sidewalks and planted medians make the street grid read more clearly.
+  const sidewalkMat = new THREE.MeshLambertMaterial({ color: 0x858b8d });
+  for (let k = 0; k < N - 1; k++) {
+    const pos = (k + .5 - (N - 1) / 2) * PITCH;
+    const sw1 = new THREE.Mesh(new THREE.BoxGeometry(N * PITCH + 160, 1.4, 13), sidewalkMat);
+    const sw2 = new THREE.Mesh(new THREE.BoxGeometry(13, 1.4, N * PITCH + 160), sidewalkMat);
+    sw1.position.set(0, 2.1, pos - ST * .42);
+    sw2.position.set(pos - ST * .42, 2.1, 0);
+    grp.add(sw1, sw2);
+  }
   const pal = city.palette || [0x9bb0c4, 0xc7ced6, 0x8296ab, 0xd8c8b4, 0x708296];
   const maxH = city.maxH || 360;
 
@@ -1994,6 +2165,21 @@ function buildAirfield(af) {
   rw.position.y = 2.6;
   grp.add(rw);
 
+  // Parallel taxiway, connecting taxi lanes and a more substantial apron.
+  const taxiMat = new THREE.MeshLambertMaterial({ color: 0x626a73 });
+  const taxi = new THREE.Mesh(new THREE.PlaneGeometry(len * .78, 34), taxiMat);
+  taxi.rotation.x = -Math.PI / 2;
+  taxi.position.set(-20, 2.2, -118);
+  grp.add(taxi);
+  const connector = new THREE.Mesh(new THREE.PlaneGeometry(34, 125), taxiMat);
+  connector.rotation.x = -Math.PI / 2;
+  connector.position.set(-len * .28, 2.25, -62);
+  grp.add(connector);
+  const taxiLine = new THREE.MeshBasicMaterial({ color: 0xf4c95d });
+  const taxiMark = new THREE.Mesh(new THREE.BoxGeometry(len * .76, 1.2, 2), taxiLine);
+  taxiMark.position.set(-20, 3.6, -118);
+  grp.add(taxiMark);
+
   const lm = new THREE.MeshBasicMaterial({ color: 0xffe9a8 });
   for (const s of [-1, 1]) {
     const strip = new THREE.Mesh(new THREE.BoxGeometry(len, 2, 3), lm);
@@ -2003,9 +2189,9 @@ function buildAirfield(af) {
 
   // Fuel depot tanks & supply crates next to apron at every airport & town strip
   const apW = Math.min(760, len * 0.5);
-  const ap = new THREE.Mesh(new THREE.PlaneGeometry(apW, 380), conc);
+  const ap = new THREE.Mesh(new THREE.PlaneGeometry(apW + 180, 440), conc);
   ap.rotation.x = -Math.PI / 2;
-  ap.position.set(-80, 2.3, -295);
+  ap.position.set(-80, 2.3, -310);
   grp.add(ap);
 
   const fuelTankMat = new THREE.MeshPhongMaterial({ color: 0xe9eef4, shininess: 80 });
@@ -2034,6 +2220,21 @@ function buildAirfield(af) {
     const termRoof = new THREE.Mesh(new THREE.BoxGeometry(termW + 10, 8, 110), roofMat);
     termRoof.position.set(-150, 56, -590);
     grp.add(termRoof);
+    const terminalGlass = new THREE.Mesh(new THREE.BoxGeometry(termW * .88, 27, 3),
+      new THREE.MeshPhongMaterial({ color: 0x3c91b7, transparent: true, opacity: .78, shininess: 150, specular: 0xd8f5ff }));
+    terminalGlass.position.set(-150, 30, -538);
+    grp.add(terminalGlass);
+    const terminalCanopy = new THREE.Mesh(new THREE.BoxGeometry(termW + 34, 5, 34), roofMat);
+    terminalCanopy.position.set(-150, 59, -530);
+    grp.add(terminalCanopy);
+    for (let gate = 0; gate < 5; gate++) {
+      const stand = new THREE.Mesh(new THREE.BoxGeometry(34, 1.5, 70), new THREE.MeshLambertMaterial({ color: 0x747f89 }));
+      stand.position.set(-300 + gate * 65, 3.2, -390);
+      grp.add(stand);
+      const line = new THREE.Mesh(new THREE.BoxGeometry(2, 1, 62), lm);
+      line.position.set(-316 + gate * 65, 4.2, -390);
+      grp.add(line);
+    }
     const tw = new THREE.Mesh(new THREE.CylinderGeometry(12, 16, 88, 10), wallMat);
     tw.position.set(40, 44, -590);
     grp.add(tw);
@@ -2044,6 +2245,12 @@ function buildAirfield(af) {
       new THREE.MeshPhongMaterial({ color: 0x2a6b8f, shininess: 120, specular: 0xbfe9ff }));
     glass.position.set(40, 94, -590);
     grp.add(glass);
+    const towerBeacon = new THREE.Mesh(new THREE.SphereGeometry(5, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff3b30 }));
+    towerBeacon.position.set(40, 111, -590);
+    grp.add(towerBeacon);
+    const towerAntenna = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 24, 6), wallMat);
+    towerAntenna.position.set(40, 123, -590);
+    grp.add(towerAntenna);
     for (const hx of [-420]) {
       const h = new THREE.Mesh(new THREE.BoxGeometry(130, 42, 95), wallMat);
       h.position.set(hx, 21, -550);
@@ -2051,6 +2258,18 @@ function buildAirfield(af) {
       const hr = new THREE.Mesh(new THREE.BoxGeometry(138, 10, 103), roofMat);
       hr.position.set(hx, 46, -550);
       grp.add(hr);
+      const hangarDoor = new THREE.Mesh(new THREE.BoxGeometry(92, 30, 2), new THREE.MeshLambertMaterial({ color: 0x526779 }));
+      hangarDoor.position.set(hx, 19, -500);
+      grp.add(hangarDoor);
+    }
+    const carpark = new THREE.Mesh(new THREE.PlaneGeometry(250, 130), new THREE.MeshLambertMaterial({ color: 0x343b43 }));
+    carpark.rotation.x = -Math.PI / 2;
+    carpark.position.set(-150, 2.5, -735);
+    grp.add(carpark);
+    for (let k = 0; k < 9; k++) {
+      const bay = new THREE.Mesh(new THREE.BoxGeometry(2, 1, 34), new THREE.MeshBasicMaterial({ color: 0xe7e7dc }));
+      bay.position.set(-255 + k * 26, 3.5, -735);
+      grp.add(bay);
     }
   } else {
     const hangar = new THREE.Mesh(new THREE.BoxGeometry(300, 52, 120), wallMat);
@@ -2284,7 +2503,7 @@ function draw() {
   cam3.fov = 62 + speedNorm * 24;
   cam3.updateProjectionMatrix();
 
-  gr.position.set(Math.round(cam.x / 1636) * 1636, 0, Math.round(cam.y / 1636) * 1636);
+  gr.position.set(0, 0, 0);
   sky.position.copy(cam3.position);
   sunS.position.copy(cam3.position).addScaledVector(sunD, 10500);
 
@@ -2317,7 +2536,7 @@ function draw() {
     o.scale.setScalar(nx ? 1 + Math.sin(performance.now() / 130) * .06 : 1);
   });
 
-  const ents = (mode === 'dog') ? (me && me.hp > 0 ? [me] : []) : racers;
+  const ents = mode === 'pvp' ? (me ? [me, ...netPlayers] : []) : ((mode === 'dog') ? (me && me.hp > 0 ? [me] : []) : racers);
   ents.forEach((r, i) => {
     const o = pool(pR, i, () => mkp(r.col, r.pl.type));
     const u = o.userData;
@@ -2421,19 +2640,20 @@ function draw() {
         if (lh > .72) {
           if (lh > .82) {
             const o = pool(pMtns, mn++, buildMountain);
-            o.position.set(lx, 0, lz);
+            o.position.set(lx, terrainHeight(lx, lz), lz);
             const scXZ = 240 + lh * 340;
             const scY = 180 + lh * 290;
             o.scale.set(scXZ, scY, scXZ);
           } else {
             const o = pool(pTurbines, tnLand++, buildTurbine);
-            o.position.set(lx, 0, lz);
+            o.position.set(lx, terrainHeight(lx, lz), lz);
             o.scale.setScalar(1.4);
             if (o.userData.rotor) o.userData.rotor.rotation.z += 0.02;
           }
         } else if (lh > .42) {
-          const o = pool(pTrees, trnCount++, buildTree);
-          o.position.set(lx, 0, lz);
+          const jungle = jungleBiome(lx, lz);
+          const o = pool(pTrees, trnCount++, jungle ? buildJungleTree : buildTree);
+          o.position.set(lx, terrainHeight(lx, lz), lz);
           o.scale.setScalar(0.9 + (lh - 0.42) * 2.2);
         }
       }
@@ -2449,7 +2669,14 @@ function draw() {
   g.clearRect(0, 0, W, H);
   if (state !== 'attract' && me) {
     drawSpeedEffects(me);
-    if (mode === 'dog') en.forEach(e => arrow3(e.x, e.y, '#ff6b6b'));
+    if (mode === 'pvp') {
+      netPlayers.forEach(e => arrow3(e.x, e.y, e.team === netTeam ? '#4cc9f0' : '#ef476f'));
+      if (netFlags) {
+        const enemy = netTeam === 'blue' ? 'red' : 'blue';
+        const f = netFlags[enemy]; if (f && f.x != null) arrow3(f.x, f.y, '#ffd166');
+        const own = netFlags[netTeam]; if (own && own.x != null) arrow3(own.x, own.y, '#06d6a0');
+      }
+    } else if (mode === 'dog') en.forEach(e => arrow3(e.x, e.y, '#ff6b6b'));
     else if (mode === 'missions') {
       const mis = MISSIONS[misIdx];
       if (mis.type === 'slalom' || mis.type === 'gauntlet') {
@@ -2488,6 +2715,8 @@ function menus() {
       tag = 'Stars Earned: ' + totalStars + ' / ' + (MISSIONS.length * 3);
     } else if (k === 'free') {
       tag = '14 Cities & Towns · 10 Runways · Fuel & Supplies';
+    } else if (k === 'pvp') {
+      tag = 'LIVE MULTIPLAYER · 2 TEAMS · FIRST TO 3 CAPTURES';
     } else if (k === 'dog') {
       const b = ld('ct_b_dog', 0);
       tag = b ? 'Best Score ' + b : 'Not played yet';
@@ -2555,7 +2784,7 @@ document.addEventListener('click', e => {
     const a = c.dataset.go;
     if (a === 'retry') start(mode, misIdx);
     else if (a === 'resume' || a === 'pause') pause();
-    else if (a === 'quit') { attract(); menus(); show('modes'); }
+    else if (a === 'quit') { if (mode === 'pvp') leavePvp(); attract(); menus(); show('modes'); }
     else { menus(); show(a); }
   }
 });
