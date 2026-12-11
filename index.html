@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Contrail – Air Racing & Missions</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{
   color-scheme:dark;
@@ -23,7 +25,20 @@ html,body{
   height:100%;margin:0;background:var(--bg);color:var(--fg);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   overflow:hidden;touch-action:none;user-select:none;
+  -webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;overscroll-behavior:none;
 }
+/* No blue tap flash, no selection halo, no focus ring on game UI */
+*{-webkit-tap-highlight-color:transparent}
+::selection{background:transparent;color:inherit}
+button,.btn,.card,#tc button{
+  -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
+  -webkit-user-select:none;user-select:none;-webkit-user-drag:none;
+  touch-action:none;outline:none;
+}
+button::-moz-focus-inner{border:0}
+button:focus,button:focus-visible,.btn:focus,.btn:focus-visible,.card:focus{outline:none;box-shadow:none}
+.btn:hover,.card:hover{box-shadow:none}
 canvas{position:fixed;inset:0;display:block}
 .scr{
   position:fixed;inset:0;display:none;flex-direction:column;
@@ -84,7 +99,7 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
 }
 .hud-center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
 .mach-badge{
-  font-size:12px;letter-spacing:.1em;padding:2px 8px;border-radius:6px;
+  font-size:12px;letter-spacing:.1em;padding:2px 8px;border-radius:6px;white-space:nowrap;
   background:rgba(76,201,240,.2);color:#4cc9f0;border:1px solid rgba(76,201,240,.45);
 }
 .mach-badge.super{
@@ -95,6 +110,7 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
   background:rgba(239,71,111,.3);color:#ff7597;border-color:#ef476f;
   box-shadow:0 0 16px rgba(239,71,111,.55);
 }
+#pause-free .btn{flex:1 1 100%;max-width:340px}
 #objbar{
   margin-top:3px;font-size:clamp(11px,2vw,14.5px);color:#ffd166;
   font-weight:700;text-shadow:0 1px 4px #000;
@@ -103,8 +119,10 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
   display:none;pointer-events:auto;gap:7px;flex-wrap:wrap;justify-content:center;
   margin-top:4px;
 }
+/* Touch players get these from the pause menu instead of a crowded top bar */
+@media (pointer:coarse){#freebar{display:none!important}}
 #big{
-  position:absolute;left:0;right:0;top:27%;
+  position:absolute;left:0;right:0;top:27%;padding:0 16px;line-height:1.04;
   font-size:clamp(38px,10vw,90px);font-weight:900;color:var(--acc);
   text-shadow:0 4px 18px rgba(0,0,0,.95);pointer-events:none;
 }
@@ -158,87 +176,128 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
 
 /* Touch Controls */
 #tc{
-  display:none;position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));
-  padding:0 10px;justify-content:space-between;align-items:flex-end;gap:8px;
+  display:none;position:fixed;inset:0;z-index:8;pointer-events:none;
+  --pad:calc(14px + env(safe-area-inset-bottom,0px));
+  --btn:clamp(54px,13.5vw,74px);
+  --gap:clamp(8px,1.8vw,12px);
 }
-/* Touch-first controls: no browser selection, tap flash, or sticky focus highlight. */
-button, .card, input, select { -webkit-tap-highlight-color:transparent; }
-button { user-select:none;-webkit-user-select:none;-webkit-appearance:none;appearance:none; }
-button:focus { outline:none; }
-button:focus-visible { outline:2px solid var(--cyan);outline-offset:3px; }
-#tc button { flex:0 0 auto; }
-#zoom-controls{
-  position:absolute;right:12px;top:48%;transform:translateY(-50%);
-  display:flex;flex-direction:column;gap:8px;pointer-events:auto;z-index:7;
-}
-#zoom-controls button{
-  width:44px;height:44px;border-radius:13px;border:1px solid rgba(127,180,222,.65);
-  background:rgba(5,16,29,.78);color:white;font-size:24px;font-weight:900;
-  touch-action:manipulation;
-}
-
-#flight-tutorial{
-  position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 76px);transform:translateX(-50%);
-  width:min(470px,calc(100vw - 24px));z-index:20;pointer-events:none;
-  background:rgba(5,16,29,.88);border:1px solid rgba(76,201,240,.75);
-  border-radius:14px;padding:12px 15px;box-sizing:border-box;color:#f4f8ff;
-  box-shadow:0 8px 28px rgba(0,0,0,.35);display:none;
-}
-#flight-tutorial.show{display:block}
-#flight-tutorial .ft-kicker{font-size:10px;font-weight:900;letter-spacing:.14em;color:#4cc9f0}
-#flight-tutorial .ft-title{font-size:17px;font-weight:900;margin:4px 0}
-#flight-tutorial .ft-copy{font-size:12px;line-height:1.4;color:#d4e3f2}
-#flight-tutorial .ft-status{font-size:11px;font-weight:800;color:#ffd166;margin-top:7px}
-#flight-tutorial .ft-actions{display:flex;gap:7px;margin-top:9px;pointer-events:auto}
-#flight-tutorial button{border:1px solid #4c789d;background:#132a40;color:white;border-radius:8px;padding:7px 11px;font-size:10px;font-weight:900}
-#flight-tutorial button.primary{background:#087da5;border-color:#4cc9f0}
-@media(max-width:700px){#flight-tutorial{top:calc(env(safe-area-inset-top) + 70px);padding:9px 11px;width:min(390px,calc(100vw - 16px))}#flight-tutorial .ft-title{font-size:15px}#flight-tutorial .ft-copy{font-size:11px}#flight-tutorial .ft-actions{margin-top:6px}}
-
-#tutorial-panel{
-  width:min(560px,94vw);background:var(--pn);border:1px solid #4c789d;
-  border-radius:18px;padding:20px;box-sizing:border-box;text-align:left;
-}
-#tutorial-step{font-size:clamp(17px,4vw,21px);font-weight:800;color:var(--fg);margin:10px 0;}
-#tutorial-copy{font-size:15px;line-height:1.55;color:var(--mut);}
-#tutorial-progress{font-size:12px;color:var(--cyan);font-weight:800;letter-spacing:.1em;}
-@media (pointer:coarse), (max-width:700px){
-  #hud{padding:calc(env(safe-area-inset-top) + 7px) 8px 8px;}
-  .top{gap:5px;font-size:11px;}
-  .hud-box{padding:5px 7px;border-radius:8px;}
-  .hud-center{max-width:44vw;}
-  #objbar{max-width:42vw;font-size:10px;line-height:1.2;}
-  #killfeed,#pvp-board{display:none!important;}
-  #big{top:22%;font-size:clamp(26px,8vw,48px);}
-  #subbig{top:32%;font-size:13px;padding:0 18px;box-sizing:border-box;}
-  #tc{display:flex;}
-  #tc div{gap:5px;}
-  #tc>div:last-child{display:grid;grid-template-columns:repeat(2, minmax(42px,1fr));gap:5px;}
-  #tc button{width:clamp(42px,11vw,50px);height:clamp(42px,11vw,50px);font-size:10px;}
-  #tc .altcol{gap:5px;}
-  #tc button.alt{width:48px;height:30px;font-size:9px;}
-  #zoom-controls{display:flex;}
-  #freebar{max-width:46vw;gap:4px;}
-  #freebar .btn{font-size:9px;padding:5px 7px;}
-}
-@media (max-width:390px){
-  #tc{padding:0 6px;gap:4px;}
-  #tc button{width:42px;height:42px;}
-  #tc>div:last-child{grid-template-columns:repeat(2,42px);}
-  #tc button.alt{width:43px;height:28px;}
-  #h3{display:none;}
-}
-#tc div{display:flex;gap:8px;align-items:center}
+#tc .pad{position:absolute;display:flex;gap:var(--gap);pointer-events:none}
+#tc .pad button{pointer-events:auto}
 #tc button{
-  pointer-events:auto;width:62px;height:62px;border-radius:50%;
-  border:2px solid #7fb4de;background:rgba(10,24,40,.6);
-  color:var(--fg);font-weight:800;font-size:11px;touch-action:none;
+  width:var(--btn);height:var(--btn);border-radius:50%;
+  border:2px solid rgba(127,180,222,.75);background:rgba(8,20,34,.55);
+  color:var(--fg);font-weight:800;font-size:clamp(10px,2.6vw,12px);
+  letter-spacing:.02em;touch-action:none;backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;line-height:1.05;
+  padding:0;transition:background .08s,border-color .08s,transform .08s;
 }
-#tc button:active{background:rgba(10,24,40,.6);border-color:#7fb4de;filter:none;}
+#tc button:active{background:rgba(255,209,102,.38);border-color:var(--acc);transform:scale(.96)}
 #tc button.ab{border-color:#ef476f;color:#ffd166}
-#tc .altcol{flex-direction:column;gap:6px}
-#tc button.alt{
-  width:56px;height:34px;border-radius:10px;font-size:10px;
-  border-color:#4cc9f0;color:#bfe9ff;
+#tc .steer{left:14px;bottom:var(--pad)}
+#tc .alts{left:14px;bottom:calc(var(--pad) + var(--btn) + var(--gap));flex-direction:column}
+#tc .alt{
+  width:calc(var(--btn) * .92);height:calc(var(--btn) * .58);
+  border-radius:14px;font-size:clamp(9px,2.3vw,11px);
+  border-color:#4cc9f0;color:#bfe9ff;background:rgba(8,26,42,.6);
+}
+#tc .thr{
+  right:14px;bottom:var(--pad);
+  display:grid;grid-template-columns:auto auto;gap:var(--gap);
+  justify-items:end;
+}
+#tc .zoom{
+  right:14px;bottom:calc(var(--pad) + var(--btn) * 2 + var(--gap) * 2 + 8px);
+  flex-direction:column;gap:8px;
+}
+#tc .zoom button{
+  width:calc(var(--btn) * .68);height:calc(var(--btn) * .68);
+  border-radius:12px;font-size:19px;font-weight:700;
+  border-color:rgba(127,180,222,.55);color:#bfe9ff;
+}
+#tc .zoom button:active{background:rgba(76,201,240,.35);border-color:#4cc9f0}
+#tc .steer button,#tc .thr button{font-size:clamp(11px,3vw,14px)}
+#tc.nofire .thr #btn-burn{grid-column:1 / -1;width:100%;border-radius:999px}
+
+/* Guided tutorial */
+#tut{position:fixed;inset:0;z-index:45;display:none;pointer-events:none}
+#tut.on{display:block}
+#tutSpot{
+  position:absolute;border-radius:18px;pointer-events:none;
+  box-shadow:0 0 0 9999px rgba(4,10,18,.5),0 0 0 3px rgba(255,209,102,.9),0 0 26px rgba(255,209,102,.55);
+  transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease;
+}
+#tutCard{
+  position:absolute;pointer-events:auto;width:min(340px,calc(100vw - 32px));
+  background:rgba(9,22,38,.97);border:2px solid var(--acc);border-radius:16px;
+  padding:14px 16px;text-align:left;box-shadow:0 16px 40px rgba(0,0,0,.6);
+  transition:left .25s ease,top .25s ease;
+}
+#tutStep{font-size:11px;font-weight:800;letter-spacing:.14em;color:#4cc9f0;margin-bottom:4px}
+#tutTitle{margin:0 0 5px;font-size:19px;letter-spacing:.01em}
+#tutText{margin:0;color:#c9dcef;font-size:13.5px;line-height:1.45;max-width:none}
+#tutDots{display:flex;gap:5px;margin:11px 0 12px}
+#tutDots i{width:6px;height:6px;border-radius:50%;background:#3a5f80;display:block;transition:background .2s,width .2s}
+#tutDots i.on{background:var(--acc);width:16px;border-radius:3px}
+#tutRow{display:flex;gap:8px;justify-content:flex-end}
+#tutRow .btn{min-width:0;padding:8px 16px;font-size:12.5px;border-width:2px}
+#tutSkip{color:#8fb0cc;border-color:#3a5f80;background:transparent}
+#tutSkip:hover{color:#eaf4ff;border-color:#7fb4de}
+
+@media (max-width:760px),(max-height:520px){
+  #hud{padding:8px 10px}
+  #hud .top{gap:6px;font-size:clamp(10px,3vw,13px)}
+  .hud-box{padding:4px 8px;border-radius:8px}
+  .mach-badge{font-size:10px;padding:1px 6px;letter-spacing:.06em}
+  #objbar{font-size:clamp(10px,2.8vw,12px);max-width:56vw;margin-left:auto;margin-right:auto;line-height:1.25;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #h3{min-width:58px}
+  #freebar{display:none!important}
+  #big{top:12%;font-size:clamp(23px,7.2vw,40px);letter-spacing:.02em;padding:0 14px}
+  #subbig{top:21%;font-size:clamp(11px,3vw,15px);padding:0 18px;line-height:1.3}
+  h2{font-size:clamp(21px,6vw,30px)}
+  .scr{gap:11px;padding:16px}
+  .row{max-height:60vh;gap:9px}
+  .card{width:min(46vw,190px);padding:11px}
+  .card b{font-size:15.5px}
+  .card span{font-size:12px}
+  #killfeed{top:calc(env(safe-area-inset-top,0px) + 68px);right:10px;font-size:10.5px;max-width:44vw}
+  #pvp-board{top:calc(env(safe-area-inset-top,0px) + 68px);left:10px;font-size:10.5px;min-width:0;padding:6px 9px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  /* Short landscape phones: start menus at the top and let the page scroll
+     instead of centring content that is taller than the screen. */
+  .scr{justify-content:flex-start;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+  h1{font-size:clamp(26px,7vh,46px);letter-spacing:.1em}
+  h2{font-size:clamp(17px,4.4vh,24px)}
+  .scr p{font-size:12px;line-height:1.35;max-width:600px}
+  .scr .btn{padding:9px 20px;min-width:180px;font-size:13.5px}
+  .row{max-height:none;overflow:visible;gap:8px;padding:2px}
+  .card{width:min(31vw,182px);padding:9px 11px}
+  .card b{font-size:14px;margin-bottom:3px}
+  .card span{font-size:11px;line-height:1.3}
+  .card em{font-size:11px;margin-top:6px}
+  #tc{--btn:clamp(48px,9.5vh,62px);--gap:8px;--pad:calc(10px + env(safe-area-inset-bottom,0px))}
+  #tc .alts{bottom:calc(var(--pad) + var(--btn) + var(--gap));flex-direction:row}
+  #tc .alt{width:calc(var(--btn) * .92);height:calc(var(--btn) * .62)}
+  #tc .zoom{bottom:calc(var(--pad) + var(--btn) * 2 + var(--gap) * 2 + 4px)}
+  #tc button{font-size:10px}
+  #tc .steer button,#tc .thr button{font-size:9px;letter-spacing:0}
+  #tc .alt{font-size:9px}
+  #tc .zoom button{font-size:16px}
+  #hud .top{font-size:11px}
+  #big{top:8%;font-size:clamp(20px,4.6vw,32px)}
+  #subbig{top:19%;font-size:12px}
+  #tutCard{width:min(330px,calc(100vw - 24px));padding:11px 13px;border-radius:14px}
+  #tutTitle{font-size:17px;margin-bottom:4px}
+  #tutText{font-size:12.5px;line-height:1.4}
+  #tutDots{margin:8px 0 9px}
+  #tutRow .btn{padding:7px 14px;font-size:12px}
+  /* Pause menu: two-up free-flight shortcuts so every button fits without scrolling. */
+  #pause{gap:7px}
+  #pause h2{font-size:clamp(16px,4.4vh,21px)}
+  #pause .btn{padding:7px 14px;font-size:12px;min-width:190px}
+  #pause-free{gap:6px;max-width:520px}
+  #pause-free .btn{flex:0 0 auto;width:calc(50% - 8px);max-width:none;min-width:0;font-size:11px;padding:7px 4px;line-height:1.15}
 }
 </style>
 </head>
@@ -252,8 +311,8 @@ button:focus-visible { outline:2px solid var(--cyan);outline-offset:3px; }
   <p>Supersonic air racing, tactical missions, dogfights, and open-world free flight across 14 cities & towns.</p>
   <button class="btn p" data-go="modes">PLAY</button>
   <button class="btn" data-go="hangar">HANGAR</button>
+  <button class="btn" id="home-tut">TUTORIAL</button>
   <button class="btn" data-go="how">HOW TO PLAY</button>
-  <button class="btn" data-go="tutorial">FLIGHT TUTORIAL</button>
 </div>
 
 <!-- Mode Selection -->
@@ -302,21 +361,6 @@ button:focus-visible { outline:2px solid var(--cyan);outline-offset:3px; }
   <button class="btn" data-go="home">BACK</button>
 </div>
 
-<!-- Guided tutorial -->
-<div class="scr dim" id="tutorial">
-  <h2>Flight School</h2>
-  <div id="tutorial-panel">
-    <div id="tutorial-progress">STEP 1 OF 5</div>
-    <div id="tutorial-step">Take control</div>
-    <div id="tutorial-copy">Use the controls to steer your aircraft and learn the basics.</div>
-  </div>
-  <div class="row" style="max-height:none;overflow:visible">
-    <button class="btn" id="tutorial-back">BACK</button>
-    <button class="btn p" id="tutorial-next">NEXT</button>
-    <button class="btn" id="tutorial-skip">FINISH</button>
-  </div>
-</div>
-
 <!-- In-Game HUD -->
 <div class="scr" id="hud">
   <div class="top">
@@ -336,41 +380,35 @@ button:focus-visible { outline:2px solid var(--cyan);outline-offset:3px; }
     </div>
     <div style="display:flex;gap:8px;align-items:center">
       <div class="hud-box" id="h3"></div>
-      <button class="btn sm" style="pointer-events:auto;padding:8px 14px;font-size:15px" data-go="pause">❚❚</button>
+      <button class="btn sm" id="pauseBtn" aria-label="Pause" style="pointer-events:auto;padding:8px 14px;font-size:15px" data-go="pause">❚❚</button>
     </div>
   </div>
   <div id="pvp-board"></div>
-  <div id="zoom-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div>
   <div id="killfeed"></div>
   <div id="big"></div>
   <div id="subbig"></div>
   <div id="tc">
-    <div>
-      <button data-k="ArrowLeft">◀</button>
-      <button data-k="ArrowRight">▶</button>
+    <div class="pad steer">
+      <button data-k="ArrowLeft" aria-label="Bank left">◀</button>
+      <button data-k="ArrowRight" aria-label="Bank right">▶</button>
     </div>
-    <div class="altcol">
+    <div class="pad alts">
       <button data-k="KeyQ" class="alt">ALT ▲</button>
       <button data-k="KeyE" class="alt">ALT ▼</button>
     </div>
-    <div>
-      <button data-k="ArrowDown">BRAKE</button>
-      <button data-k="ArrowUp">BOOST</button>
-      <button data-k="ShiftLeft" class="ab">BURN</button>
+    <div class="pad thr">
+      <button data-k="ArrowDown" id="btn-brake">BRAKE</button>
+      <button data-k="ArrowUp" id="btn-boost">BOOST</button>
+      <button data-k="ShiftLeft" id="btn-burn" class="ab">BURN</button>
       <button data-k="Space" id="fire">FIRE</button>
+    </div>
+    <div class="pad zoom">
+      <button id="zoom-in" aria-label="Zoom in">+</button>
+      <button id="zoom-out" aria-label="Zoom out">−</button>
     </div>
   </div>
 </div>
 
-
-<!-- Live flight-school guidance; controls remain active underneath. -->
-<div id="flight-tutorial" aria-live="polite">
-  <div class="ft-kicker" id="ft-progress">FLIGHT SCHOOL · OBJECTIVE 1/5</div>
-  <div class="ft-title" id="ft-title">Take off</div>
-  <div class="ft-copy" id="ft-copy">Hold BOOST to accelerate along the runway.</div>
-  <div class="ft-status" id="ft-status">WAITING FOR TAKEOFF</div>
-  <div class="ft-actions"><button class="primary" id="ft-next">NEXT OBJECTIVE</button><button id="ft-exit">EXIT FLIGHT SCHOOL</button></div>
-</div>
 
 <!-- Online PvP Lobby Screen -->
 <div class="scr dim" id="pvplobby">
@@ -429,6 +467,21 @@ button:focus-visible { outline:2px solid var(--cyan);outline-offset:3px; }
   <button class="btn" data-go="quit">MENU</button>
 </div>
 
+<!-- Guided Tutorial Overlay -->
+<div id="tut" aria-live="polite">
+  <div id="tutSpot"></div>
+  <div id="tutCard">
+    <div id="tutStep">STEP 1 OF 8</div>
+    <h3 id="tutTitle">Welcome, pilot</h3>
+    <p id="tutText"></p>
+    <div id="tutDots"></div>
+    <div id="tutRow">
+      <button class="btn" id="tutSkip">SKIP</button>
+      <button class="btn p" id="tutNext">NEXT</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
@@ -442,8 +495,6 @@ const rs = () => {
 };
 addEventListener('resize', rs);
 rs();
-document.addEventListener('selectstart', e => { if (!e.target.closest('input,textarea,.pvp-code')) e.preventDefault(); });
-document.addEventListener('contextmenu', e => { if (e.target.closest('button,canvas')) e.preventDefault(); });
 
 const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
 const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -543,7 +594,13 @@ let mode = 'attract', state = 'attract', misIdx = 0;
 let course = [], racers = [], me = null, en = [], bl = [], fx = [], balloons = [], radars = [], boostPads = [];
 let t = 0, cd = 0, score = 0, wave = 0, wt = 0, prev = 'run';
 let cam = { x: 0, y: 0, a: -Math.PI / 2, shake: 0, alt: 360 };
-let cameraZoom = 1; // 1 is the default chase-camera distance
+// Camera zoom: 1 = default chase distance. Lower = closer, higher = further.
+let camZoom = 1, camZoomTarget = 1;
+const ZOOM_MIN = 0.48, ZOOM_MAX = 2.6;
+function setZoom(v, instant = false) {
+  camZoomTarget = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, v));
+  if (instant) camZoom = camZoomTarget;
+}
 let LAPS = 1, mt, skyPreset = 'day';
 let abDoubleTap = 0, lastUpTap = 0, abToggle = false;
 let machBoomPlayed = false;
@@ -553,6 +610,8 @@ let serviceCooldown = 0;
 const K = {};
 addEventListener('keydown', e => {
   if (!K[e.code]) {
+    if (e.code === 'Equal' || e.code === 'NumpadAdd') setZoom(camZoomTarget * 0.88);
+    if (e.code === 'Minus' || e.code === 'NumpadSubtract') setZoom(camZoomTarget * 1.14);
     if (e.code === 'ArrowUp' || e.code === 'KeyW') {
       const now = performance.now();
       if (now - lastUpTap < 280) abDoubleTap = 1;
@@ -577,38 +636,57 @@ addEventListener('keyup', e => {
 
 document.querySelectorAll('#tc button').forEach(b => {
   const k = b.dataset.k;
+  if (!k) return;
+  b.addEventListener('pointerdown', e => { K[k] = 1; e.preventDefault(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(v => b.addEventListener(v, () => K[k] = 0));
+  // Stop the press from leaving a sticky highlight or text selection behind.
   b.addEventListener('contextmenu', e => e.preventDefault());
-  b.addEventListener('pointerdown', e => {
-    if (k) K[k] = 1;
-    e.preventDefault();
-    try { b.setPointerCapture(e.pointerId); } catch (_) {}
-  });
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(v => b.addEventListener(v, () => { if (k) K[k] = 0; }));
 });
 
-function setZoom(value) {
-  cameraZoom = Math.max(0.42, Math.min(3.2, value));
-  $('#zoom-in').style.opacity = cameraZoom >= 3.2 ? '.45' : '1';
-  $('#zoom-out').style.opacity = cameraZoom <= .42 ? '.45' : '1';
+function syncFireBtn() {
+  const f = $('#fire');
+  $('#tc').classList.toggle('nofire', !f || f.style.display === 'none');
 }
-$('#zoom-in').addEventListener('click', () => setZoom(cameraZoom + .16));
-$('#zoom-out').addEventListener('click', () => setZoom(cameraZoom - .16));
-// Pinch anywhere on the gameplay canvas to adjust chase-camera zoom.
-let pinchStart = 0, pinchZoom = 1;
-cv.addEventListener('touchstart', e => {
-  if (e.touches.length === 2) {
-    pinchStart = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
-    pinchZoom = cameraZoom;
+
+// ---------- Camera zoom: wheel, keys, pinch, on-screen buttons ----------
+$('#zoom-in').addEventListener('pointerdown', e => { e.preventDefault(); setZoom(camZoomTarget * 0.82); });
+$('#zoom-out').addEventListener('pointerdown', e => { e.preventDefault(); setZoom(camZoomTarget * 1.22); });
+document.addEventListener('wheel', e => {
+  if (state !== 'run' && state !== 'count') return;
+  if (e.target.closest('.scr:not(#hud)')) return;
+  e.preventDefault();
+  setZoom(camZoomTarget * (e.deltaY > 0 ? 1.09 : 0.92));
+}, { passive: false });
+
+const pinch = { pts: new Map(), startDist: 0, startZoom: 1 };
+addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch') return;
+  if (e.target.closest('#tc button,.btn,.card,input,select,label,#tut')) return;
+  pinch.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch.pts.size === 2) {
+    const [a, b] = [...pinch.pts.values()];
+    pinch.startDist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+    pinch.startZoom = camZoomTarget;
   }
-}, {passive:true});
-cv.addEventListener('touchmove', e => {
-  if (e.touches.length === 2 && pinchStart > 0) {
-    const d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
-    setZoom(pinchZoom * d / pinchStart);
-    e.preventDefault();
-  }
-}, {passive:false});
-cv.addEventListener('touchend', e => { if (e.touches.length < 2) pinchStart = 0; }, {passive:true});
+}, { passive: true });
+addEventListener('pointermove', e => {
+  if (!pinch.pts.has(e.pointerId)) return;
+  pinch.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch.pts.size !== 2) return;
+  const [a, b] = [...pinch.pts.values()];
+  const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+  // Spreading fingers widens the gap => zoom in (smaller chase distance).
+  setZoom(pinch.startZoom * (pinch.startDist / d));
+  e.preventDefault();
+}, { passive: false });
+const endPinch = e => {
+  pinch.pts.delete(e.pointerId);
+  if (pinch.pts.size < 2) pinch.startDist = 0;
+};
+['pointerup', 'pointercancel', 'pointerleave'].forEach(v => addEventListener(v, endPinch));
+document.addEventListener('contextmenu', e => {
+  if (e.target.closest('#c,#tc,#hud .top,#tut')) e.preventDefault();
+});
 
 const L = () => K.ArrowLeft || K.KeyA;
 const R = () => K.ArrowRight || K.KeyD;
@@ -620,7 +698,11 @@ const CLIMB = () => K.KeyQ || K.PageUp || K.KeyZ;
 const DESC  = () => K.KeyE || K.PageDown || K.KeyX;
 
 const nrm = a => { while (a > Math.PI) a -= 6.283185; while (a < -Math.PI) a += 6.283185; return a; };
-const show = (...a) => document.querySelectorAll('.scr').forEach(e => e.classList.toggle('on', a.includes(e.id)));
+const show = (...a) => {
+  document.querySelectorAll('.scr').forEach(e => e.classList.toggle('on', a.includes(e.id)));
+  // Any menu screen (pause, results, lobby) closes the tutorial overlay.
+  if (a.some(id => id !== 'hud')) tutHide();
+};
 const msg = (s, ms = 0, sub = '') => {
   $('#big').textContent = s;
   $('#subbig').textContent = sub;
@@ -734,7 +816,6 @@ function start(k, mIdx = 0, opt = null) {
   $('#pause-free').style.display = k === 'free' ? 'flex' : 'none';
   $('#enext').style.display = 'none';
   msg('');
-  $('#flight-tutorial').classList.remove('show');
 
   if (k === 'missions') {
     startMission(mIdx);
@@ -742,17 +823,17 @@ function start(k, mIdx = 0, opt = null) {
   }
 
   applySky('day');
-  $('#fire').style.display = (k === 'dog' || k === 'free' || k === 'tutorial') ? '' : 'none';
+  $('#fire').style.display = (k === 'dog' || k === 'free') ? '' : 'none';
+  syncFireBtn();
 
-  if (k === 'free' || k === 'tutorial') {
+  if (k === 'free') {
     LAPS = 0;
-    if (k === 'tutorial') { course = []; en = []; bl = []; balloons = []; radars = []; }
     me = mkr(0, PL[pi], PL[pi].col, 'You', 0, 0);
     racers = [me];
     state = 'run';
 
-    if (k === 'tutorial' || (opt && opt.indexOf('af') === 0)) {
-      const af = AIRFIELDS[k === 'tutorial' ? 0 : (+opt.slice(2))] || AIRFIELDS[0];
+    if (opt && opt.indexOf('af') === 0) {
+      const af = AIRFIELDS[+opt.slice(2)] || AIRFIELDS[0];
       const ca = Math.cos(af.ang), sa = Math.sin(af.ang);
       const startOff = (af.len || 1520) * 0.44;
       me.x = af.x - ca * startOff;
@@ -760,7 +841,7 @@ function start(k, mIdx = 0, opt = null) {
       me.a = af.ang;
       me.alt = 0; me.onGround = true; me.v = 0;
       cam.alt = 0;
-      msg(k === 'tutorial' ? 'FLIGHT SCHOOL' : 'TAKEOFF · ' + af.n.toUpperCase(), k === 'tutorial' ? 1500 : 2600, 'Hold BOOST / W to roll · press Q or ALT ▲ above 250 kt');
+      msg('TAKEOFF · ' + af.n.toUpperCase(), 2600, 'Hold BOOST / W to roll · press Q or ALT ▲ above 250 kt');
     } else {
       me.x = -7200 + 3200; me.y = -2400; me.a = Math.PI;
       me.alt = 900; me.v = PL[pi].max * 0.65;
@@ -792,8 +873,8 @@ function start(k, mIdx = 0, opt = null) {
   cam.x = me.x; cam.y = me.y; cam.a = me.a;
   cam.alt = me.alt == null ? 360 : me.alt;
   show('hud');
-  if (k === 'tutorial') beginFlightTutorial();
-  else $('#flight-tutorial').classList.remove('show');
+  // First ever free flight doubles as the guided tutorial.
+  if (k === 'free' && !ld('ct_tut', 0)) setTimeout(() => { if (!tutActive) tutStart(); }, 1100);
 }
 
 function startMission(idx) {
@@ -806,6 +887,7 @@ function startMission(idx) {
   racers = [me];
   state = 'run';
   $('#fire').style.display = ['balloons', 'aces', 'radars', 'gauntlet'].includes(mis.type) ? '' : 'none';
+  syncFireBtn();
 
   if (mis.type === 'slalom') {
     course = gates('canyon');
@@ -1110,8 +1192,7 @@ function step(r, dt) {
     }
   }
 
-  // Flight school is an open-ended training flight, never a lap/race.
-  if (mode === 'dog' || mode === 'tutorial' || !course.length) return;
+  if (mode === 'dog' || !course.length) return;
 
   const G = course[r.next];
   const hitRad = (G && G.rad ? G.rad : 165) + (r === me ? 35 : 20);
@@ -1176,7 +1257,7 @@ function finish() {
 
 function handleWeaponsAndCombat(dt) {
   me.cool -= dt;
-  const canShoot = mode === 'dog' || mode === 'free' || mode === 'tutorial' ||
+  const canShoot = mode === 'dog' || mode === 'free' ||
     (mode === 'missions' && ['balloons', 'aces', 'radars', 'gauntlet'].includes(MISSIONS[misIdx].type));
 
   if (canShoot && F() && me.cool <= 0) {
@@ -1220,7 +1301,7 @@ function handleWeaponsAndCombat(dt) {
     if (e.tr.length > 35) e.tr.shift();
     e.cool -= dt;
 
-    if (!e.trainingTarget && Math.abs(d) < 0.16 && dist < 950 && e.cool <= 0) {
+    if (Math.abs(d) < 0.16 && dist < 950 && e.cool <= 0) {
       e.cool = e.ace ? 0.85 : 1.35;
       const bSpd = 1250 + e.v * 0.4;
       bl.push({
@@ -1231,7 +1312,7 @@ function handleWeaponsAndCombat(dt) {
         l: 1.1, o: 1
       });
     }
-    if (dist < 46 && !e.trainingTarget) {
+    if (dist < 46) {
       e.hp = 0;
       me.hp -= 20;
     }
@@ -1346,19 +1427,27 @@ function hud() {
     return;
   }
 
-  if (mode === 'free' || mode === 'tutorial') {
+  if (mode === 'free') {
     const near = getNearestLocation();
-    const nearTxt = near ? ' · NEAR ' + near.n.toUpperCase() + ' (' + (near.d / 1000).toFixed(1) + ' KM)' : '';
+    // Compact phone layouts skip the proximity suffix so the HUD stays two lines tall.
+    const nearTxt = (near && W >= 640) ? ' · NEAR ' + near.n.toUpperCase() + ' (' + (near.d / 1000).toFixed(1) + ' KM)' : '';
     $('#h1').textContent = me.pl.n.toUpperCase() + ' · FUEL ' + Math.ceil(me.fuel) + '%';
     $('#h2').textContent = kmh + ' KM/H · ALT ' + altTxt + 'M' + nearTxt;
     $('#h3').textContent = 'HULL ' + Math.ceil(me.hp) + '% · SUP ' + Math.ceil(me.supplies) + '%';
+    const compact = W < 640;
     const rw = runwayAt(me.x, me.y);
     if (me.onGround && rw) {
-      $('#objbar').textContent = '🛬 ' + rw.af.n.toUpperCase() + ' · BRAKE TO REFUEL/REPAIR (F) · BOOST + Q TO TAKE OFF';
+      $('#objbar').textContent = compact
+        ? '🛬 ' + rw.af.n.toUpperCase() + ' · BRAKE TO REFUEL · BOOST + ALT ▲ TO TAKE OFF'
+        : '🛬 ' + rw.af.n.toUpperCase() + ' · BRAKE TO REFUEL/REPAIR (F) · BOOST + Q TO TAKE OFF';
     } else if (me.fuel < 25) {
-      $('#objbar').textContent = '⚠️ LOW FUEL — LAND AT ANY CITY OR TOWN RUNWAY TO REFUEL & RESUPPLY';
+      $('#objbar').textContent = compact
+        ? '⚠️ LOW FUEL — LAND AT A RUNWAY TO REFUEL'
+        : '⚠️ LOW FUEL — LAND AT ANY CITY OR TOWN RUNWAY TO REFUEL & RESUPPLY';
     } else {
-      $('#objbar').textContent = '14 CITIES & TOWNS · 10 RUNWAYS · LAND ANYWHERE TO REFUEL & RESUPPLY';
+      $('#objbar').textContent = compact
+        ? 'LAND AT ANY RUNWAY TO REFUEL & RESUPPLY'
+        : '14 CITIES & TOWNS · 10 RUNWAYS · LAND ANYWHERE TO REFUEL & RESUPPLY';
     }
     return;
   }
@@ -1412,11 +1501,10 @@ function upd(dt) {
     return;
   }
 
-  if (mode === 'free' || mode === 'tutorial') {
+  if (mode === 'free') {
     if (state === 'run') {
       step(me, dt);
       handleWeaponsAndCombat(dt);
-      if (mode === 'tutorial') updateFlightTutorial(dt);
     }
     hud();
     return;
@@ -3680,10 +3768,25 @@ function drawSpeedEffects(f) {
 function drawMinimap() {
   if (!me || state === 'attract') return;
 
-  const S = Math.min(194, Math.max(122, Math.round(Math.min(W, H) * 0.26)));
+  // Size the minimap to the free gap between the touch clusters so it never sits under a thumb.
+  let S, cx = W / 2, cy;
+  if (touch) {
+    if (W > H) {
+      // Landscape: small map tucked low so it never covers the aircraft at screen centre.
+      S = Math.max(62, Math.min(86, H * 0.21));
+      cy = H - 10 - S / 2;
+    } else {
+      const btn = Math.min(74, Math.max(54, W * 0.135));
+      const cluster = btn * 2 + 26;
+      const gap = W - cluster * 2 - 16;
+      S = Math.max(72, Math.min(126, gap, Math.min(W, H) * 0.27));
+      cy = H - 150 - S / 2;
+    }
+  } else {
+    S = Math.min(194, Math.max(122, Math.round(Math.min(W, H) * 0.26)));
+    cy = H - 20 - S / 2;
+  }
   const Rm = S / 2;
-  const cx = W / 2;
-  const cy = H - (touch ? 104 : 20) - Rm;
   const scale = Rm / 14500;
 
   const px = me.x, pz = me.y;
@@ -3715,13 +3818,15 @@ function drawMinimap() {
 
   g.font = '700 8.5px system-ui,sans-serif';
   g.textAlign = 'center';
+  // On compact maps the city names would pile on top of each other, so show dots only.
+  const showLabels = Rm >= 74;
   for (const c of CITIES) {
     const [x, y, cl] = mp(c.x, c.z);
     const isMajor = (c.blocks || 5) >= 7;
     g.globalAlpha = cl ? .42 : .95;
     g.fillStyle = isMajor ? 'rgba(175,190,210,.9)' : 'rgba(140,165,185,.8)';
     g.beginPath(); g.arc(x, y, isMajor ? 5.5 : 3.8, 0, 6.283185); g.fill();
-    if (!cl || isMajor) {
+    if (showLabels && (!cl || isMajor)) {
       g.fillStyle = isMajor ? '#eaf4ff' : '#b8d4ee';
       g.fillText(c.n.toUpperCase(), x, y - (isMajor ? 9 : 7));
     }
@@ -3779,7 +3884,7 @@ function drawMinimap() {
   g.textAlign = 'center';
   g.fillText('N', cx, cy - Rm + 13);
   g.fillStyle = 'rgba(143,176,204,.7)';
-  g.fillText('14.5 KM', cx, cy + Rm + 13);
+  if (Rm >= 74) g.fillText('14.5 KM', cx, (touch && W > H) ? cy + Rm - 8 : Math.min(cy + Rm + 13, H - 6));
   g.textAlign = 'left';
 }
 
@@ -3814,12 +3919,14 @@ function draw(dt = 1 / 60) {
   }
 
   const ca = Math.cos(cam.a), sa = Math.sin(cam.a);
-  const camDist = (205 + (f.ab ? 22 : 0)) / cameraZoom;
-  cam3.position.set(cam.x - ca * camDist + sxOff, cam.alt + 82 + syOff, cam.y - sa * camDist);
+  camZoom += (camZoomTarget - camZoom) * (1 - Math.exp(-dt * 9));
+  const camDist = (205 + (f.ab ? 22 : 0)) * camZoom;
+  const camLift = 82 * (0.55 + 0.45 * camZoom);
+  cam3.position.set(cam.x - ca * camDist + sxOff, cam.alt + camLift + syOff, cam.y - sa * camDist);
   cam3.lookAt(cam.x + ca * 200, cam.alt - 6, cam.y + sa * 200);
 
   const speedNorm = f.pl ? Math.min(1.4, f.v / f.pl.max) : 0.6;
-  cam3.fov = Math.max(42, Math.min(88, 62 + speedNorm * 24)); // Zoom changes camera position, not lens magnification.
+  cam3.fov = 62 + speedNorm * 24;
   cam3.updateProjectionMatrix();
 
   gr.position.set(0, 0, 0);
@@ -4277,6 +4384,7 @@ function enterPvpArena(payload) {
   $('#pause-free').style.display = 'none';
   $('#enext').style.display = 'none';
   $('#fire').style.display = '';
+  syncFireBtn();
   $('#killfeed').innerHTML = '';
   $('#pvp-board').style.display = 'flex';
   $('#objbar').textContent = '';
@@ -4651,84 +4759,6 @@ function pause() {
   if (state === 'run' || state === 'count') { prev = state; state = 'pause'; show('hud', 'pause'); }
 }
 
-const flightSchoolObjectives = [
-  {title:'Take off',copy:'Hold BOOST (W or ▲) to accelerate down the runway. Once you have enough speed, hold CLIMB (Q or ALT ▲) to lift off.',hint:'WAITING FOR TAKEOFF',done:()=>!!(me && !me.onGround && me.alt>25)},
-  {title:'Steer the aircraft',copy:'Use A / D or the ◀ ▶ buttons to bank and turn. Make a clear turn in either direction while keeping control.',hint:'MAKE A TURN',done:()=>!!(me && Math.abs(nrm(me.a-flightSchool.startHeading))>.42)},
-  {title:'Gain altitude',copy:'Hold Q or ALT ▲ to climb. Watch the altitude reading in the HUD as your aircraft gains height.',hint:'CLIMB 120 METRES',done:()=>!!(me && me.alt>flightSchool.startAlt+120)},
-  {title:'Build up speed',copy:'Hold BOOST to accelerate. Try BURN for extra acceleration once you are airborne.',hint:'REACH 600 KM/H',done:()=>!!(me && me.v*1.45>=600)},
-  {title:'Use the chase camera',copy:'Tap + to move the chase camera closer to your aircraft and − to pull it back. On a phone, you can also pinch on the flight view.',hint:'CHANGE CAMERA DISTANCE',done:()=>Math.abs(cameraZoom-flightSchool.startZoom)>.22},
-  {title:'Fire your cannons',copy:'Training drones are now ahead of you. Aim your aircraft towards them and hold SPACE or tap FIRE on mobile. Hit each drone until it is destroyed. They will not shoot back.',hint:'DESTROY THE 3 TRAINING DRONES',done:()=>en.filter(e=>e.trainingTarget).length===0}
-];
-let flightSchool={active:false,index:0,startHeading:0,startAlt:0,startZoom:1,completeDelay:0,completed:false};
-function renderFlightSchool(){
-  const o=flightSchoolObjectives[flightSchool.index];
-  $('#ft-progress').textContent=flightSchool.completed?'FLIGHT SCHOOL COMPLETE':'FLIGHT SCHOOL · OBJECTIVE '+(flightSchool.index+1)+'/'+flightSchoolObjectives.length;
-  $('#ft-title').textContent=flightSchool.completed?'You are cleared to fly':o.title;
-  $('#ft-copy').textContent=flightSchool.completed?'You have practised takeoff, steering, climbing, acceleration, chase-camera control and firing the cannons. Keep flying or exit to the menu.':o.copy;
-  $('#ft-status').textContent=flightSchool.completed?'ALL OBJECTIVES COMPLETED':o.hint;
-  $('#ft-next').textContent=flightSchool.completed?'FINISH':'SKIP OBJECTIVE';
-}
-function beginFlightTutorial(){
-  flightSchool={active:true,index:0,startHeading:me.a,startAlt:me.alt||0,startZoom:cameraZoom,completeDelay:0,completed:false};
-  $('#flight-tutorial').classList.add('show');
-  renderFlightSchool();
-}
-function spawnFlightSchoolTargets(){
-  // Harmless arcade practice drones: they move ahead of the player and never fire.
-  en = [];
-  const forwardX=Math.cos(me.a), forwardY=Math.sin(me.a);
-  const sideX=-forwardY, sideY=forwardX;
-  for(let i=0;i<3;i++){
-    const forward=620+i*190, lateral=(i-1)*82;
-    en.push({x:me.x+forwardX*forward+sideX*lateral,y:me.y+forwardY*forward+sideY*lateral,a:me.a,v:Math.max(100,me.v*.58),hp:3,maxHp:3,cool:999,tr:[],alt:me.alt,trainingTarget:true,ace:false});
-  }
-  msg('CANNON PRACTICE',1800,'Three training drones ahead · Hold SPACE / tap FIRE');
-}
-function advanceFlightTutorial(){
-  if(!flightSchool.active)return;
-  if(flightSchool.index<flightSchoolObjectives.length-1){
-    flightSchool.index++;flightSchool.startHeading=me.a;flightSchool.startAlt=me.alt||0;flightSchool.startZoom=cameraZoom;flightSchool.completeDelay=0;
-    if(flightSchool.index===5)spawnFlightSchoolTargets();
-  }else{flightSchool.completed=true;flightSchool.active=false;}
-  renderFlightSchool();
-}
-function updateFlightTutorial(dt){
-  if(!flightSchool.active||flightSchool.completed)return;
-  const o=flightSchoolObjectives[flightSchool.index];
-  if(o.done()){
-    flightSchool.completeDelay+=dt;
-    $('#ft-status').textContent='OBJECTIVE COMPLETE ✓';
-    if(flightSchool.completeDelay>.9)advanceFlightTutorial();
-  }else{flightSchool.completeDelay=0;$('#ft-status').textContent=o.hint;}
-}
-$('#ft-next').addEventListener('click',()=>{if(flightSchool.active)advanceFlightTutorial();else if(flightSchool.completed){$('#flight-tutorial').classList.remove('show');}});
-$('#ft-exit').addEventListener('click',()=>{flightSchool.active=false;$('#flight-tutorial').classList.remove('show');attract();menus();show('modes');});
-
-const tutorialSteps = [
-  ['Steer your aircraft','On mobile, use the ◀ and ▶ buttons at the bottom-left to turn. On a computer, use A / D or the arrow keys.'],
-  ['Control your speed','Hold BOOST to accelerate. Hold BRAKE to slow down. BURN gives you a powerful afterburner boost.'],
-  ['Change altitude','Use ALT ▲ to climb and ALT ▼ to descend. Keep an eye on your height when flying near the terrain.'],
-  ['Zoom the camera','Tap + or − on the right side of the screen, or pinch in and out on the gameplay view. Your aircraft stays under your control.'],
-  ['Take off and land','At an airfield, hold BOOST to build speed, then climb once you are moving fast enough. To land, descend slowly over a runway and brake after touchdown.']
-];
-let tutorialIndex = 0;
-function renderTutorial() {
-  const step = tutorialSteps[tutorialIndex];
-  $('#tutorial-progress').textContent = 'STEP ' + (tutorialIndex + 1) + ' OF ' + tutorialSteps.length;
-  $('#tutorial-step').textContent = step[0];
-  $('#tutorial-copy').textContent = step[1];
-  $('#tutorial-back').disabled = tutorialIndex === 0;
-  $('#tutorial-next').textContent = tutorialIndex === tutorialSteps.length - 1 ? 'DONE' : 'NEXT';
-  $('#tutorial-skip').textContent = 'SKIP';
-}
-function openTutorial() { tutorialIndex = 0; renderTutorial(); show('tutorial'); }
-$('#tutorial-next').addEventListener('click', () => {
-  if (tutorialIndex < tutorialSteps.length - 1) { tutorialIndex++; renderTutorial(); }
-  else { menus(); show('home'); }
-});
-$('#tutorial-back').addEventListener('click', () => { if (tutorialIndex > 0) { tutorialIndex--; renderTutorial(); } });
-$('#tutorial-skip').addEventListener('click', () => { menus(); show('home'); });
-
 $('#enext').addEventListener('click', () => {
   if (mode === 'missions' && misIdx < MISSIONS.length - 1) start('missions', misIdx + 1);
 });
@@ -4754,10 +4784,133 @@ document.addEventListener('click', e => {
     if (a === 'retry') { if (mode === 'pvp') { if (isHost) launchPvpMatch(); else openPvpLobby(); } else start(mode, misIdx); }
     else if (a === 'resume' || a === 'pause') pause();
     else if (a === 'quit') { cleanupPeer(); $('#pvp-board').style.display = 'none'; attract(); menus(); show('modes'); }
-    else if (a === 'tutorial') { start('tutorial'); }
     else { menus(); show(a); }
   }
 });
+
+// ---------- Guided tutorial ----------
+const TUT_STEPS = touch ? [
+  { t: 'Welcome, pilot', d: 'A quick tour of the controls. Tap NEXT to move along — you can still fly while this runs, and SKIP closes it any time.', sel: null },
+  { t: 'Steer', d: 'Bottom left: tap ◀ or ▶ to bank left and right. Hold to turn harder.', sel: '#tc .steer' },
+  { t: 'Throttle up', d: 'Bottom right: hold BOOST to accelerate. Let go and you coast — hold it again to keep the speed up.', sel: '#btn-boost' },
+  { t: 'Afterburner', d: 'Hold BURN for supersonic power. The mach badge at the top turns gold past Mach 1 and red near Mach 2.', sel: '#btn-burn' },
+  { t: 'Altitude', d: 'ALT ▲ climbs, ALT ▼ descends. Gain height before hills and buildings.', sel: '#tc .alts' },
+  { t: 'Guns and brakes', d: 'FIRE shoots your cannons. BRAKE bleeds speed fast — you need it to land on a runway.', sel: '#btn-fire' },
+  { t: 'Zoom the view', d: 'Pinch anywhere on the sky to zoom in or out, or tap + and − on the right edge. Wheel and + / − keys work on desktop.', sel: '#tc .zoom' },
+  { t: 'You are clear', d: 'The ❚❚ button up top pauses the flight and opens the menu. Good hunting, pilot.', sel: '#pauseBtn' }
+] : [
+  { t: 'Welcome, pilot', d: 'A quick tour of the controls. Click NEXT to step through it — the game keeps running behind this card.', sel: null },
+  { t: 'Steer and throttle', d: 'A / D or ◀ ▶ banks the aircraft. Hold W or ▲ to accelerate, release to coast.', sel: null },
+  { t: 'Afterburner', d: 'Hold SHIFT (or tap W twice, or press BURN on touch) to light the afterburner for Mach 2.', sel: null },
+  { t: 'Altitude and weapons', d: 'Q climbs, E descends. SPACE fires the cannons, S or ▼ is the airbrake.', sel: null },
+  { t: 'Zoom the view', d: 'Scroll the mouse wheel or press + / − to zoom the camera in and out. Pinch works on touch screens.', sel: null },
+  { t: 'Pause and menu', d: 'Click the pause button any time, or press ESC, to reach the menu and settings.', sel: '#pauseBtn' }
+];
+let tutIdx = 0;
+var tutActive = false; // var: hoisted so show() can safely close it before this block runs
+const tutEl = $('#tut'), tutSpot = $('#tutSpot'), tutCard = $('#tutCard');
+const tutDots = $('#tutDots');
+
+function tutHide() {
+  if (!tutActive) return;
+  tutActive = false;
+  tutEl.classList.remove('on');
+}
+
+function tutLayout() {
+  const step = TUT_STEPS[tutIdx];
+  let el = step.sel ? document.querySelector(step.sel) : null;
+  let r = null;
+  if (el) {
+    const b = el.getBoundingClientRect();
+    if (b.width > 1 && b.height > 1 && el.offsetParent !== null) r = b;
+  }
+  if (r) {
+    const pad = 8;
+    tutSpot.style.left = (r.left - pad) + 'px';
+    tutSpot.style.top = (r.top - pad) + 'px';
+    tutSpot.style.width = (r.width + pad * 2) + 'px';
+    tutSpot.style.height = (r.height + pad * 2) + 'px';
+    tutSpot.style.borderRadius = '18px';
+    tutSpot.style.boxShadow = '0 0 0 9999px rgba(4,10,18,.5),0 0 0 3px rgba(255,209,102,.9),0 0 26px rgba(255,209,102,.5)';
+  } else {
+    // No target: dim the whole screen from a tiny off-screen box.
+    tutSpot.style.left = '-30px'; tutSpot.style.top = '-30px';
+    tutSpot.style.width = '0px'; tutSpot.style.height = '0px';
+    tutSpot.style.borderRadius = '0px';
+    tutSpot.style.boxShadow = '0 0 0 9999px rgba(4,10,18,.45)';
+  }
+
+  const cw = tutCard.offsetWidth, ch = tutCard.offsetHeight;
+  const vw = innerWidth, vh = innerHeight;
+  const topBar = $('#hud .top');
+  const hudBottom = (topBar && topBar.offsetParent !== null) ? topBar.getBoundingClientRect().bottom : 0;
+  const minTop = Math.max(12, hudBottom + 12);
+  let x, y;
+  if (r) {
+    x = r.left + r.width / 2 - cw / 2;
+    if (r.top + r.height / 2 > vh * 0.5) {
+      y = minTop; // controls sit low: keep the card high so it never covers them or the plane
+    } else {
+      y = Math.max(minTop, r.bottom + 16);
+      if (y + ch > vh - 16) y = Math.max(minTop, r.top - ch - 16);
+    }
+  } else {
+    // No target: sit just under the HUD so the aircraft in the middle stays visible.
+    x = (vw - cw) / 2;
+    y = minTop;
+  }
+  x = Math.max(12, Math.min(vw - cw - 12, x));
+  y = Math.max(minTop, Math.min(vh - ch - 12, y));
+  // Slide clear of the zoom buttons so they never sit under the card.
+  const zoomEl = document.querySelector('#tc .zoom');
+  if (zoomEl && zoomEl.offsetParent !== null) {
+    const zr = zoomEl.getBoundingClientRect();
+    if (x < zr.right && x + cw > zr.left && y < zr.bottom && y + ch > zr.top) {
+      const nx = zr.left - cw - 8;
+      if (nx >= 12) x = nx;
+    }
+  }
+  tutCard.style.left = x + 'px';
+  tutCard.style.top = y + 'px';
+}
+
+function tutShow(i) {
+  tutIdx = Math.max(0, Math.min(TUT_STEPS.length - 1, i));
+  const step = TUT_STEPS[tutIdx];
+  $('#tutStep').textContent = 'STEP ' + (tutIdx + 1) + ' OF ' + TUT_STEPS.length;
+  $('#tutTitle').textContent = step.t;
+  $('#tutText').textContent = step.d;
+  tutDots.innerHTML = TUT_STEPS.map((_, k) => '<i class="' + (k === tutIdx ? 'on' : '') + '"></i>').join('');
+  $('#tutNext').textContent = tutIdx === TUT_STEPS.length - 1 ? 'DONE' : 'NEXT';
+  tutActive = true;
+  tutEl.classList.add('on');
+  tutLayout();
+  // Re-measure once the card has laid out at its new position.
+  requestAnimationFrame(tutLayout);
+}
+
+function tutStart() {
+  tutShow(0);
+}
+
+function tutNext() {
+  if (tutIdx >= TUT_STEPS.length - 1) {
+    tutHide();
+    sv('ct_tut', 1);
+  } else {
+    tutShow(tutIdx + 1);
+  }
+}
+
+$('#tutNext').addEventListener('click', tutNext);
+$('#tutSkip').addEventListener('click', () => { tutHide(); sv('ct_tut', 1); });
+$('#home-tut').addEventListener('click', () => {
+  start('free');
+  setTimeout(tutStart, 350);
+});
+addEventListener('resize', () => { if (tutActive) tutLayout(); });
+addEventListener('orientationchange', () => setTimeout(() => { if (tutActive) tutLayout(); }, 250));
 
 let last = 0;
 function loop(ts) {
