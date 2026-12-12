@@ -358,6 +358,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
   <p id="home-user"></p>
   <button class="btn" id="home-tut">TUTORIAL</button>
   <button class="btn" data-go="how">HOW TO PLAY</button>
+  <a class="btn" href="/legal" style="text-decoration:none;text-align:center">LEGAL &amp; PRIVACY</a>
 </div>
 
 <!-- Mode Selection -->
@@ -5685,7 +5686,9 @@ async function Xapi(path, method, body) {
   try { data = await res.json(); } catch (e) {}
   if (!res.ok) {
     if (res.status === 401 && XA.token && path !== '/login') XsetUser(null, null);
-    throw new Error((data && data.error) || ('Request failed (' + res.status + ')'));
+    const err = new Error((data && data.error) || ('Request failed (' + res.status + ')'));
+    err.status = res.status;
+    throw err;
   }
   return data;
 }
@@ -6262,12 +6265,36 @@ async function XbPublishDaily() {
   if (!XbValidate()) return;
   const date = $('#b-date').value;
   if (!date) { XbToast('Pick a date.'); return; }
+
+  // Refresh from the server so a stale account display cannot mislead the publisher.
+  await XrefreshMe();
+  if (!XA.user || !XA.user.dev) {
+    show('auth');
+    XupdateAccountUI();
+    if (!XA.user) {
+      $('#au-sub').textContent = 'Sign in with a developer account to publish a daily challenge. Tick “Developer login” and enter the developer password.';
+    } else if (XA.user.isDev) {
+      $('#au-sub').textContent = 'Your developer account is signed in, but developer perks are locked. Log out, then log in again with “Developer login” ticked and enter the developer password.';
+    } else {
+      $('#au-sub').textContent = 'This account is not a developer account. Log out and sign in with a developer account to publish daily challenges.';
+    }
+    XbToast('Developer access is required. See the account screen for the next step.');
+    return;
+  }
+
   const c = Xclone(XB.c); c.kind = 'daily'; c.name = c.name;
   try {
     const r = await Xapi('/daily', 'POST', { date, challenge: c });
     XB.dirty = false;
-    XbToast('Daily challenge set for ' + date + (r.reset ? ' (that day\'s leaderboard was reset)' : '') + '!');
-  } catch (e) { XbToast(e.message); }
+    XbToast('Daily challenge set for ' + date + (r.reset ? ' (that day\\'s leaderboard was reset)' : '') + '!');
+  } catch (e) {
+    if (e.status === 403 || e.status === 401) {
+      show('auth');
+      XupdateAccountUI();
+      $('#au-sub').textContent = 'The server did not accept developer access. Log out, then log in again with “Developer login” ticked and enter the developer password.';
+    }
+    XbToast(e.message);
+  }
 }
 function XbLoop() {
   if (XB.raf) return;

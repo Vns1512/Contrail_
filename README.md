@@ -21,3 +21,11 @@ Run: `npm install` then `npm start` (Node 18+). Open the game from the server ad
 - Only `index.html` is public now; `server.js` and the data folder are no longer exposed by the static server.
 - Daily/course scores are reported by the player's browser (no anti-cheat).
 - Online CTF server code is unchanged (the game page still uses the existing PeerJS PvP for the PvP arena).
+
+
+## Legal pages and daily-challenge publishing fix
+
+- Added `legal.html`, served at `/legal` and shortcuts `/privacy`, `/terms`, `/cookies`, and `/community-guidelines`.
+- Added a link to the legal section on the home screen.
+- Daily-challenge publishing now refreshes the account from the server first. If developer privileges are missing or locked, it opens the account screen and explains how to unlock the correct account. API errors retain their HTTP status for clearer handling.
+- The legal text is a starter template, not legal advice. Complete all square-bracket placeholders and have a parent/guardian or UK legal/privacy adviser review it before public launch. Verify the live deployment and every third-party provider.

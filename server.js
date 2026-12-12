@@ -138,7 +138,9 @@ function cleanCourse(c, kindHint) {
 app.use(express.json({ limit: '200kb' }));
 // Only the game page is public. (server.js and ./data are never served.)
 const INDEX = path.join(__dirname, 'index.html');
+const LEGAL = path.join(__dirname, 'legal.html');
 app.get(['/', '/index.html'], (_req, res) => res.sendFile(INDEX));
+app.get(['/legal', '/privacy', '/terms', '/cookies', '/community-guidelines'], (_req, res) => res.sendFile(LEGAL));
 
 app.get('/health', (_req, res) => res.json({ ok: true, game: 'Contrail', rooms: rooms.size, rtRooms: rtRooms.size, users: Object.keys(db.users).length }));
 
