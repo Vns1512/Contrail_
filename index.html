@@ -6286,7 +6286,7 @@ async function XbPublishDaily() {
   try {
     const r = await Xapi('/daily', 'POST', { date, challenge: c });
     XB.dirty = false;
-    XbToast('Daily challenge set for ' + date + (r.reset ? ' (that day\\'s leaderboard was reset)' : '') + '!');
+    XbToast('Daily challenge set for ' + date + (r.reset ? ' (that day\'s leaderboard was reset)' : '') + '!');
   } catch (e) {
     if (e.status === 403 || e.status === 401) {
       show('auth');
