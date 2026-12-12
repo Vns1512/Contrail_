@@ -299,6 +299,48 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
   #pause-free{gap:6px;max-width:520px}
   #pause-free .btn{flex:0 0 auto;width:calc(50% - 8px);max-width:none;min-width:0;font-size:11px;padding:7px 4px;line-height:1.15}
 }
+/* ===== Contrail extensions ===== */
+input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:manipulation}
+.au-msg{min-height:16px;font-size:13px;color:#8fb0cc;text-align:center;max-width:520px}
+.au-chk{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mut);cursor:pointer}
+.au-sel{display:flex;flex-direction:column;gap:3px;font-size:11px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.au-sel .pvp-in{min-width:110px;padding:7px 9px;font-size:13px}
+#home-user{min-height:14px;font-size:12px;color:#ffd166;margin:-4px 0 0}
+#chub .row,#chub{max-width:100vw}
+#ch-list .card{text-align:left}
+#builder{padding:0;gap:0;justify-content:flex-start;align-items:stretch;background:#071320;overflow:hidden;touch-action:none;z-index:25}
+#bcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#b-top{position:absolute;left:0;right:0;top:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;background:linear-gradient(rgba(7,19,32,.92),rgba(7,19,32,0));z-index:3}
+#b-top .btn{min-width:0;padding:7px 11px;font-size:12px}
+#b-top .pvp-in{min-width:0;flex:1 1 130px;max-width:260px;padding:7px 10px;font-size:13px;text-align:left}
+#b-title{font-size:11px;font-weight:800;letter-spacing:.12em;color:#4cc9f0;white-space:nowrap}
+#b-tools{position:absolute;left:8px;top:calc(56px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:5px;z-index:3;max-height:calc(100% - 150px);overflow-y:auto}
+#b-tools button{background:rgba(9,22,38,.88);border:2px solid #3a5f80;color:#dbeafe;border-radius:10px;padding:7px 10px;font:700 11.5px system-ui,sans-serif;text-align:left;cursor:pointer;min-width:84px}
+#b-tools button.sel{border-color:#ffd166;color:#ffd166;background:rgba(60,45,10,.9)}
+#b-pop{position:absolute;right:8px;top:calc(56px + env(safe-area-inset-top,0px));width:min(340px,calc(100vw - 16px));max-height:calc(100% - 150px);overflow-y:auto;background:rgba(9,22,38,.97);border:2px solid var(--acc);border-radius:14px;padding:12px;z-index:4;display:none;flex-direction:column;gap:10px}
+#b-pop .b-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+#b-pop label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mut);letter-spacing:.06em}
+#b-pop label.au-chk{flex-direction:row;align-items:center}
+#b-pop .pvp-in{min-width:0;padding:6px 8px;font-size:13px;text-align:left}
+#b-toast{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:rgba(9,22,38,.96);border:2px solid #4cc9f0;color:#eaf4ff;border-radius:12px;padding:8px 14px;font-size:13px;z-index:5;display:none;max-width:min(560px,92vw);text-align:center}
+#b-bottom{position:absolute;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(7,19,32,0),rgba(7,19,32,.94));z-index:3;display:flex;flex-direction:column;gap:6px;align-items:center}
+#b-params{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.06em;color:#bfe9ff}
+#b-params label{display:flex;align-items:center;gap:6px}
+#b-params input[type=range]{width:110px}
+#b-params span{min-width:30px;color:#ffd166}
+#b-info{font-size:12px;color:#8fb0cc;text-align:center}
+@media (max-width:640px){
+  #b-title{display:none}
+  #b-top{gap:5px}
+  #b-top .btn{padding:7px 8px;font-size:11px}
+  #b-top .pvp-in{flex:1 1 100%;max-width:none;order:9}
+  #b-tools{top:calc(100px + env(safe-area-inset-top,0px));max-height:calc(100% - 200px)}
+  #b-tools button{min-width:74px;padding:6px 8px;font-size:11px}
+  #b-pop{top:calc(100px + env(safe-area-inset-top,0px));max-height:calc(100% - 200px)}
+  #b-params{gap:8px}
+  #b-params input[type=range]{width:90px}
+}
+
 </style>
 </head>
 <body>
@@ -310,7 +352,10 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
   <h1>CONTRAIL</h1>
   <p>Supersonic air racing, tactical missions, dogfights, and open-world free flight across 14 cities & towns.</p>
   <button class="btn p" data-go="modes">PLAY</button>
+  <button class="btn p" id="home-daily">DAILY CHALLENGE</button>
   <button class="btn" data-go="hangar">HANGAR</button>
+  <button class="btn" id="home-acct">LOG IN / SIGN UP</button>
+  <p id="home-user"></p>
   <button class="btn" id="home-tut">TUTORIAL</button>
   <button class="btn" data-go="how">HOW TO PLAY</button>
 </div>
@@ -356,7 +401,7 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
     <b>Airbrake:</b> ▼ or S &nbsp;|&nbsp; <b>Cannons:</b> Space or <b>FIRE</b><br>
     <b>Takeoff:</b> Hold BOOST / W on any runway, then press Q above 250 kt<br>
     <b>Landing, Fuel & Supplies:</b> Descend to any city or town runway at low speed to touch down, brake to a stop, and automatically refuel, repair hull, and restock supplies (or press <b>F</b> on ground)<br>
-    <b>Free Flight Hotkeys:</b> <b>B</b> Balloons · <b>R</b> Ring · <b>T</b> Sky · <b>P</b> Plane
+    <b>Free Flight Hotkeys:</b> <b>B</b> Balloons · <b>R</b> Ring · <b>T</b> Sky · <b>P</b> Plane<br><b>Buildings & mountains are solid:</b> if you head toward one, <b>AUTO PULL-UP</b> lifts you over it.<br><b>Obstacle courses:</b> pass gates in order (match their altitude), dodge striped pylons and orange walls (each hit = +3 s), shoot targets with <b>Space</b>.
   </p>
   <button class="btn" data-go="home">BACK</button>
 </div>
@@ -467,6 +512,148 @@ p{margin:0;color:var(--mut);max-width:580px;line-height:1.5;font-size:clamp(14px
   <button class="btn" data-go="quit">MENU</button>
 </div>
 
+<!-- ===== Account ===== -->
+<div class="scr dim" id="auth">
+  <h2>Pilot Account</h2>
+  <p id="au-sub">Log in to save courses, post daily-challenge scores and keep your streak.</p>
+  <div class="pvp-panel" id="au-form">
+    <div class="pvp-row"><button class="btn sm p" id="au-tab-login">LOG IN</button><button class="btn sm" id="au-tab-signup">SIGN UP</button></div>
+    <input class="pvp-in" id="au-user" maxlength="16" placeholder="USERNAME" autocomplete="username" autocapitalize="off" spellcheck="false" style="text-transform:none">
+    <input class="pvp-in" id="au-pass" type="password" maxlength="64" placeholder="PASSWORD" autocomplete="current-password" style="text-transform:none">
+    <label class="au-chk"><input type="checkbox" id="au-dev"> <span id="au-dev-lbl">Developer login (unlock developer perks)</span></label>
+    <input class="pvp-in" id="au-devpw" type="password" maxlength="40" placeholder="DEVELOPER PASSWORD" autocomplete="off" style="display:none;text-transform:none">
+    <div class="au-msg" id="au-msg"></div>
+    <button class="btn p" id="au-go">LOG IN</button>
+  </div>
+  <div class="pvp-panel" id="au-out" style="display:none">
+    <div id="au-who" style="text-align:center;line-height:1.6"></div>
+    <button class="btn" id="au-logout">LOG OUT</button>
+  </div>
+  <button class="btn" data-go="home">BACK</button>
+</div>
+
+<!-- ===== Course hub (draw race / obstacle courses) ===== -->
+<div class="scr dim" id="chub">
+  <h2 id="ch-title">Courses</h2>
+  <p id="ch-sub"></p>
+  <div class="pvp-row">
+    <button class="btn p" id="ch-new">＋ NEW COURSE</button>
+    <button class="btn" id="ch-join">JOIN ONLINE ROOM</button>
+  </div>
+  <div class="pvp-row">
+    <button class="btn sm p" data-ht="official">OFFICIAL</button>
+    <button class="btn sm" data-ht="mine">MY COURSES</button>
+    <button class="btn sm" data-ht="community">COMMUNITY</button>
+    <input class="pvp-in" id="ch-code" maxlength="6" placeholder="COURSE CODE" style="min-width:110px;width:128px;text-transform:uppercase">
+    <button class="btn sm" id="ch-load">LOAD</button>
+  </div>
+  <div class="au-msg" id="ch-msg"></div>
+  <div class="row" id="ch-list"></div>
+  <button class="btn" data-go="modes">BACK</button>
+</div>
+
+<!-- ===== Course detail ===== -->
+<div class="scr dim" id="cdetail">
+  <h2 id="cd-name">Course</h2>
+  <p id="cd-info"></p>
+  <div class="pvp-panel">
+    <div class="pvp-row">
+      <label class="au-sel">Opponents <select class="pvp-in" id="cd-ai"><option value="0">None (solo)</option><option value="1">1 AI</option><option value="2" selected>2 AI</option><option value="3">3 AI</option><option value="4">4 AI</option><option value="5">5 AI</option></select></label>
+      <label class="au-sel">AI skill <select class="pvp-in" id="cd-diff"><option value="0">Rookie</option><option value="1" selected>Pro</option><option value="2">Ace</option></select></label>
+      <label class="au-sel" id="cd-laps-l">Laps <select class="pvp-in" id="cd-laps"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    </div>
+    <div class="pvp-row"><button class="btn p" id="cd-play">FLY</button><button class="btn" id="cd-host">HOST ONLINE (FRIENDS)</button></div>
+    <div class="pvp-row" id="cd-manage"><button class="btn sm" id="cd-edit">EDIT</button><button class="btn sm" id="cd-share">PUBLISH ONLINE</button><button class="btn sm" id="cd-del">DELETE</button></div>
+    <div class="pvp-roster" id="cd-board" style="width:100%;box-sizing:border-box"></div>
+  </div>
+  <div class="au-msg" id="cd-msg"></div>
+  <button class="btn" id="cd-back">BACK</button>
+</div>
+
+<!-- ===== Online room lobby (races / obstacle courses) ===== -->
+<div class="scr dim" id="rtlobby">
+  <h2 id="rl-title">Online Race Room</h2>
+  <p id="rl-sub"></p>
+  <div class="pvp-panel">
+    <div id="rl-setup" class="pvp-row">
+      <input class="pvp-in" id="rl-name" maxlength="16" placeholder="CALLSIGN" style="text-transform:none">
+      <input class="pvp-in" id="rl-code" maxlength="5" placeholder="ROOM CODE" style="text-transform:uppercase;width:130px;min-width:110px">
+      <button class="btn" id="rl-join">JOIN ROOM</button>
+    </div>
+    <div id="rl-room" style="display:none;flex-direction:column;gap:10px;align-items:center;width:100%">
+      <div>ROOM CODE: <span class="pvp-code" id="rl-code-disp">-----</span> <button class="btn sm" id="rl-copy">COPY CODE</button></div>
+      <div id="rl-status" style="color:#4cc9f0;font-weight:700;font-size:13.5px"></div>
+      <div class="pvp-roster" id="rl-roster" style="width:100%;box-sizing:border-box"></div>
+      <div id="rl-host" class="pvp-row">
+        <label class="au-sel" id="rl-laps-l">Laps <select class="pvp-in" id="rl-laps"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <button class="btn p" id="rl-start">START RACE</button>
+      </div>
+      <div id="rl-wait" style="color:var(--mut);font-size:13px">Waiting for the host to start…</div>
+    </div>
+  </div>
+  <div class="au-msg" id="rl-msg"></div>
+  <button class="btn" id="rl-back">LEAVE</button>
+</div>
+
+<!-- ===== Daily challenge ===== -->
+<div class="scr dim" id="daily">
+  <h2>Daily Challenge</h2>
+  <div class="pvp-panel" style="text-align:center">
+    <div id="dy-date" style="color:var(--mut);font-size:12.5px"></div>
+    <div id="dy-name" style="font-size:24px;font-weight:800;letter-spacing:.03em"></div>
+    <div id="dy-desc" style="color:#c9dcef;font-size:13.5px"></div>
+    <ul id="dy-goals" style="text-align:left;margin:6px auto;padding-left:20px;font-size:13.5px;line-height:1.5"></ul>
+    <div id="dy-me" style="font-size:13.5px"></div>
+  </div>
+  <button class="btn p" id="dy-play">PLAY TODAY'S CHALLENGE</button>
+  <div class="pvp-panel pvp-roster" id="dy-board" style="width:min(460px,92vw);box-sizing:border-box"></div>
+  <div class="pvp-panel" id="dy-dev" style="display:none;border-color:#ffd166">
+    <b style="color:#ffd166">DEVELOPER · SET DAILY CHALLENGE</b>
+    <div class="pvp-row"><label class="au-sel">Date <input class="pvp-in" type="date" id="dy-setdate"></label></div>
+    <div class="pvp-row"><button class="btn sm p" id="dy-make">CREATE / EDIT CHALLENGE</button><button class="btn sm" id="dy-revert">REVERT DAY TO AUTO</button></div>
+    <div id="dy-upcoming" class="pvp-roster" style="width:100%;box-sizing:border-box;font-size:12.5px"></div>
+  </div>
+  <div class="au-msg" id="dy-msg"></div>
+  <button class="btn" data-go="modes">BACK</button>
+</div>
+
+<!-- ===== Course builder ===== -->
+<div class="scr" id="builder">
+  <canvas id="bcv"></canvas>
+  <div id="b-top">
+    <button class="btn sm" id="b-back">◀ BACK</button>
+    <span id="b-title"></span>
+    <input class="pvp-in" id="b-name" maxlength="30" placeholder="NAME" style="text-transform:none">
+    <button class="btn sm" id="b-test">▶ TEST FLY</button>
+    <button class="btn sm p" id="b-save">SAVE</button>
+    <button class="btn sm p" id="b-pub">PUBLISH DAILY</button>
+    <button class="btn sm" id="b-set">⚙ RULES</button>
+  </div>
+  <div id="b-tools"></div>
+  <div id="b-pop">
+    <div class="b-row"><label>Sky <select class="pvp-in" id="b-sky"><option value="day">Day</option><option value="sunset">Sunset</option><option value="night">Night</option></select></label></div>
+    <div id="b-racerow" class="b-row"><label>Laps <select class="pvp-in" id="b-laps"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+      <label class="au-chk"><input type="checkbox" id="b-loop"> Closed loop</label></div>
+    <div id="b-goalrow" class="b-row"><label>Time limit (s) <input class="pvp-in" id="b-time" type="number" min="0" max="900" placeholder="none"></label>
+      <label>Max hits <input class="pvp-in" id="b-hits" type="number" min="0" max="99" placeholder="unlimited"></label></div>
+    <div id="b-planerow" class="b-row"><label>Aircraft <select class="pvp-in" id="b-plane"><option value="-1">Player's choice</option><option value="0">Falcon only</option><option value="1">Stunt only</option><option value="2">Jet only</option></select></label></div>
+    <div class="b-row"><label style="width:100%">What players must do (shown on the challenge card)<textarea class="pvp-in" id="b-desc" rows="2" maxlength="200" style="width:100%;box-sizing:border-box;text-transform:none"></textarea></label></div>
+    <div id="b-dailyrow" class="b-row"><label>Challenge date <input class="pvp-in" type="date" id="b-date"></label></div>
+    <div id="b-sharerow" class="b-row"><label class="au-chk"><input type="checkbox" id="b-share"> <span id="b-sharelbl"></span></label></div>
+    <div style="color:var(--mut);font-size:11.5px">Gates must be passed in order. Obstacle hits add 3 s. Time limit and max-hits are objectives players must meet.</div>
+  </div>
+  <div id="b-toast"></div>
+  <div id="b-bottom">
+    <div id="b-params">
+      <label id="b-p-alt">ALT <input type="range" id="b-alt" min="60" max="1500" step="20" value="360"><span id="b-alt-v">360</span></label>
+      <label id="b-p-size"><span id="b-size-l">GATE SIZE</span> <input type="range" id="b-size" min="100" max="300" step="5" value="165"><span id="b-size-v">165</span></label>
+      <label id="b-p-ph">HEIGHT <input type="range" id="b-ph" min="150" max="1400" step="10" value="520"><span id="b-ph-v">520</span></label>
+      <label id="b-p-space">SPACING <input type="range" id="b-space" min="500" max="1600" step="50" value="900"><span id="b-space-v">900</span></label>
+    </div>
+    <div id="b-info"></div>
+  </div>
+</div>
+
 <!-- Guided Tutorial Overlay -->
 <div id="tut" aria-live="polite">
   <div id="tutSpot"></div>
@@ -508,6 +695,9 @@ const PL = [
 const MODES = {
   missions: { n: 'Missions',    d: '5 tactical campaigns: Canyon Slalom, Balloon Blitz, Ace Intercept, Radar Strike & Gauntlet.' },
   free:     { n: 'Free Flight', d: 'Explore 14 cities & towns, land at 10 airfields, refuel, repair & resupply.' },
+  daily:    { n: 'Daily Challenge', d: 'A fresh obstacle challenge every day. Beat the leaderboard and build a streak.' },
+  draw:     { n: 'Draw Race',   d: 'Draw your own race path on the map. Race smart AI pilots or friends online.' },
+  obstacle: { n: 'Obstacle Courses', d: 'Build courses with gates, pylons, walls and targets. Fly them solo, vs AI or with friends.' },
   race:     { n: 'Air Race',    d: 'Three high-speed laps around the sky circuit against five rival pilots.', gates: 'loop', laps: 3, ai: 5 },
   trial:    { n: 'Time Trial',  d: 'Fly solo at supersonic speeds and chase your personal best lap record.', gates: 'loop', laps: 3, ai: 0 },
   sprint:   { n: 'Sprint',      d: 'All-out drag run through 14 gates. Beat three rivals to the finish line.', gates: 'line', laps: 1, ai: 3 },
@@ -609,6 +799,7 @@ let serviceCooldown = 0;
 // Input handling
 const K = {};
 addEventListener('keydown', e => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   if (!K[e.code]) {
     if (e.code === 'Equal' || e.code === 'NumpadAdd') setZoom(camZoomTarget * 0.88);
     if (e.code === 'Minus' || e.code === 'NumpadSubtract') setZoom(camZoomTarget * 1.14);
@@ -630,6 +821,7 @@ addEventListener('keydown', e => {
   if (e.code === 'Escape') pause();
 });
 addEventListener('keyup', e => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   K[e.code] = 0;
   if (e.code === 'ArrowUp' || e.code === 'KeyW') abDoubleTap = 0;
 });
@@ -771,7 +963,7 @@ function mkr(i, pl, col, name, ai, loop) {
 
 function clearEntities() {
   course = []; racers = []; en = []; bl = []; fx = [];
-  balloons = []; radars = []; boostPads = [];
+  balloons = []; radars = []; boostPads = []; obst = [];
   abDoubleTap = 0; abToggle = false; machBoomPlayed = false;
 }
 
@@ -1070,7 +1262,7 @@ function step(r, dt) {
   const p = r.pl;
   let s, tg;
   const hasFuel = r !== me || mode !== 'free' || r.fuel > 0;
-  const isAB = (r === me) && hasFuel && (AB() || r.boostTimer > 0);
+  const isAB = ((r === me) && hasFuel && (AB() || r.boostTimer > 0)) || !!r.aiAB;
   r.ab = isAB;
   if (r.boostTimer > 0) r.boostTimer -= dt;
 
@@ -1097,6 +1289,9 @@ function step(r, dt) {
         r.fuelWarned = false;
       }
     }
+  } else if (r.smart) {
+    const ac = aiControl(r, dt);
+    s = ac.s; tg = ac.tg; r.aiAB = ac.ab; r.ta = ac.ta;
   } else {
     const G = course[r.next];
     if (G) {
@@ -1141,6 +1336,10 @@ function step(r, dt) {
     }
   }
 
+  if (r !== me) {
+    const cur = r.alt == null ? ALT : r.alt, ta = r.ta == null ? ALT : r.ta;
+    r.alt = cur + Math.max(-300 * dt, Math.min(300 * dt, ta - cur));
+  }
   r.x += Math.cos(r.a) * r.v * dt;
   r.y += Math.sin(r.a) * r.v * dt;
   r.tr.push({ x: r.x, y: r.y, ab: isAB, alt: r.alt == null ? 360 : r.alt });
@@ -1175,28 +1374,15 @@ function step(r, dt) {
     }
   }
 
-  // Low-altitude terrain and urban collisions. Runway ground operations are safe.
-  if (r === me && !r.onGround) {
-    const groundY = terrainHeight(r.x, r.y);
-    if (r.alt <= groundY + 14) {
-      crashAircraft('Terrain impact · Avoid hills and maintain safe altitude.');
-      return;
-    }
-    for (const city of CITIES) {
-      const dx = r.x - city.x, dz = r.y - city.z;
-      const cityRadius = (city.blocks || 7) * 172;
-      if (Math.abs(dx) < cityRadius && Math.abs(dz) < cityRadius && r.alt < 82) {
-        crashAircraft('Urban collision · You flew into buildings. Keep clear of rooftops.');
-        return;
-      }
-    }
-  }
+  // Terrain, mountains and buildings are solid: the flight computer lifts you over them.
+  if (!r.onGround) applyTerrainSafety(r, dt);
 
-  if (mode === 'dog' || !course.length) return;
+  if (mode === 'dog' || !course.length || r.gatesDone) return;
 
   const G = course[r.next];
   const hitRad = (G && G.rad ? G.rad : 165) + (r === me ? 35 : 20);
-  if (G && Math.hypot(G.x - r.x, G.y - r.y) < hitRad) {
+  if (G && Math.hypot(G.x - r.x, G.y - r.y) < hitRad &&
+      (!G.alt3d || Math.abs((r.alt == null ? ALT : r.alt) - G.alt) < (G.rad || 165) + 55)) {
     if (G.boost && r === me) {
       r.boostTimer = 1.6;
       spark(G.x, G.y, '#4cc9f0', 20, 300);
@@ -1212,8 +1398,11 @@ function step(r, dt) {
       r.next = 0;
       r.lap++;
       if (r.lap >= LAPS && !r.fin) {
-        r.fin = t || 1;
-        if (r === me) finish();
+        if (mode === 'course') XgatesDone(r);
+        else {
+          r.fin = t || 1;
+          if (r === me) finish();
+        }
       }
     }
   }
@@ -1257,7 +1446,7 @@ function finish() {
 
 function handleWeaponsAndCombat(dt) {
   me.cool -= dt;
-  const canShoot = mode === 'dog' || mode === 'free' ||
+  const canShoot = mode === 'dog' || mode === 'free' || XhasTargets() ||
     (mode === 'missions' && ['balloons', 'aces', 'radars', 'gauntlet'].includes(MISSIONS[misIdx].type));
 
   if (canShoot && F() && me.cool <= 0) {
@@ -1418,6 +1607,7 @@ function hud() {
   badge.className = 'mach-badge' + (machNum >= 2.0 ? ' hyper' : (machNum >= 1.0 ? ' super' : ''));
 
   if (mode === 'pvp') return;
+  if (mode === 'course') { XhudCourse(); return; }
 
   if (mode === 'dog') {
     $('#h1').textContent = 'DOGFIGHT · WAVE ' + wave;
@@ -1482,6 +1672,7 @@ function upd(dt) {
   for (const bal of balloons) bal.bob += dt * 2.5;
 
   if (mode === 'pvp') { updatePvp(dt); return; }
+  if (mode === 'course') { XupdCourse(dt); return; }
 
   if (mode === 'dog') {
     if (state === 'run') {
@@ -2600,6 +2791,120 @@ function streetTexture(N, BS, ST, PITCH, seed) {
   return t;
 }
 
+// ==========================================
+// COLLISION AVOIDANCE: terrain, mountains and buildings are solid.
+// Aircraft are never allowed inside them; the flight computer lifts
+// the plane over anything in its path ("AUTO PULL-UP").
+// ==========================================
+const BLD_CELL = 180;
+const BLD = new Map();
+function regBld(city, x, z, w, d, top) {
+  const wx = city.x + x, wz = city.z + z, hw = w / 2 + 32, hd = d / 2 + 32;
+  const box = { x: wx, z: wz, hw, hd, top };
+  const x0 = Math.floor((wx - hw) / BLD_CELL), x1 = Math.floor((wx + hw) / BLD_CELL);
+  const z0 = Math.floor((wz - hd) / BLD_CELL), z1 = Math.floor((wz + hd) / BLD_CELL);
+  for (let i = x0; i <= x1; i++) for (let j = z0; j <= z1; j++) {
+    const k = i + ',' + j;
+    let a = BLD.get(k);
+    if (!a) BLD.set(k, a = []);
+    a.push(box);
+  }
+}
+function regLandmark(city, kind, maxH) {
+  if (kind === 'spire') regBld(city, 0, 0, 80, 80, maxH * 1.5 * 1.26 + 12);
+  else if (kind === 'tower') regBld(city, 0, 0, 64, 64, maxH * 0.9 * 1.1 + 12);
+  else regBld(city, 0, 0, 640, 640, 215);
+}
+function bldFloor(x, z) {
+  const a = BLD.get(Math.floor(x / BLD_CELL) + ',' + Math.floor(z / BLD_CELL));
+  if (!a) return 0;
+  let m = 0;
+  for (const b of a) if (b.top > m && Math.abs(x - b.x) < b.hw && Math.abs(z - b.z) < b.hd) m = b.top;
+  return m;
+}
+
+// Mountains are placed on a deterministic grid (same maths as the renderer).
+const MTN_C = 1400;
+function mtnInfo(i, j) {
+  const lh = hs(i * 3 + 17, j * 5 + 23);
+  if (lh <= .82) return null;
+  const lx = i * MTN_C + hs(i, j) * 900, lz = j * MTN_C + hs(j, i) * 900;
+  if (nearSettlement(lx, lz, 1550)) return null;
+  return {
+    lx, lz, scXZ: 240 + lh * 340, scY: 180 + lh * 290,
+    g: Math.floor(hs(i * 5 + 3, j * 11 + 7) * 3) % 3,
+    rot: hs(j * 13 + 1, i * 7 + 5) * 6.283185
+  };
+}
+// Peak layout of each massif (mirrors massifGeo's random sequence)
+function massifPeaks(seed) {
+  const R = mulberry32(seed * 7717);
+  const list = [{ x: 0, z: 0, rad: .62, hg: 1 }];
+  const n = 5 + Math.floor(R() * 3);
+  for (let i = 0; i < n; i++) {
+    const a = R() * 6.283, d = .22 + R() * .62;
+    const rad = .20 + R() * .30, hg = .38 + R() * .56;
+    list.push({ x: Math.cos(a) * d, z: Math.sin(a) * d, rad, hg });
+  }
+  return list;
+}
+const MTN_PEAKS = [3, 11, 29].map(massifPeaks);
+function mtnFloor(x, z) {
+  const i0 = Math.ceil((x - 1910) / MTN_C), i1 = Math.floor((x + 1010) / MTN_C);
+  const j0 = Math.ceil((z - 1910) / MTN_C), j1 = Math.floor((z + 1010) / MTN_C);
+  let best = 0;
+  for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+    const m = mtnInfo(i, j);
+    if (!m) continue;
+    const dx = x - m.lx, dz = z - m.lz;
+    const reach = m.scXZ * 1.85;
+    if (dx * dx + dz * dz > reach * reach) continue;
+    const c = Math.cos(m.rot), s = Math.sin(m.rot);
+    const gx = (dx * c - dz * s) / m.scXZ, gz = (dx * s + dz * c) / m.scXZ;
+    let top = 0;
+    for (const p of MTN_PEAKS[m.g]) {
+      const r = p.rad * 1.3, d = Math.hypot(gx - p.x, gz - p.z);
+      if (d < r) top = Math.max(top, p.hg * (1 - d / r) * 1.12);
+    }
+    if (top > 0) best = Math.max(best, terrainHeight(m.lx, m.lz) + top * m.scY);
+  }
+  return best;
+}
+// Lowest safe altitude at a point on the map
+function floorAt(x, z) {
+  let f = terrainHeight(x, z) + 18;
+  const m = mtnFloor(x, z);
+  if (m > 0) f = Math.max(f, m + 20);
+  const b = bldFloor(x, z);
+  if (b > 0) f = Math.max(f, b + 24);
+  return f;
+}
+let pullWarn = 0;
+function applyTerrainSafety(r, dt) {
+  if (r === me && pullWarn > 0) pullWarn -= dt;
+  const v = r.v || 0, ca = Math.cos(r.a), sa = Math.sin(r.a);
+  const here = floorAt(r.x, r.y);
+  let need = here;
+  const look = Math.min(1.3, 0.55 + v / 1400);
+  for (let k = 1; k <= 4; k++) {
+    const d = v * look * k / 4;
+    need = Math.max(need, floorAt(r.x + ca * d, r.y + sa * d));
+  }
+  const wx = -sa * 60, wy = ca * 60;
+  need = Math.max(need, floorAt(r.x + wx, r.y + wy), floorAt(r.x - wx, r.y - wy));
+  let alt = r.alt == null ? 360 : r.alt;
+  const gap = need - alt;
+  if (gap > 0) {
+    alt = Math.min(need, alt + 640 * dt);
+    if (gap > 30) r.climb = 1;
+    if (r === me && gap > 40 && pullWarn <= 0) {
+      pullWarn = 2.6;
+      msg('AUTO PULL-UP', 900, 'Terrain / building avoidance');
+    }
+  }
+  r.alt = Math.max(alt, here);
+}
+
 function buildCity(city) {
   const grp = new THREE.Group();
   grp.position.set(city.x, 0, city.z);
@@ -2634,6 +2939,7 @@ function buildCity(city) {
 
   const pushTier = (type, x, z, w, d, h, y0, tint) => {
     lists[type].push({ x, z, w, d, h, y0, tint });
+    regBld(city, x, z, w, d, y0 + h);
   };
 
   const makeBuilding = (type, x, z, w, d, h, tint, opts = {}) => {
@@ -2663,6 +2969,7 @@ function buildCity(city) {
     pushTier(type, x, z, w, d, h, y0, tint);
     if (opts.pitched) {
       const rh = Math.min(w, d) * (.28 + R() * .16);
+      regBld(city, x, z, w * 1.05, d * 1.05, y0 + h + rh);
       roofs.push({ x, z, w: w * 1.05, d: d * 1.05, h: rh, y: y0 + h, tint: R() < .55 ? 0xa8503c : (R() < .5 ? 0x6b4a3a : 0x5a6470), ry: opts.ry || 0 });
     } else {
       // flat roof clutter
@@ -2844,6 +3151,9 @@ function buildCity(city) {
       m4.setPosition(s.x, s.y, s.z + 0);
     }, true);
   }
+
+  antennas.forEach(a => regBld(city, a.x, a.z, 10, 10, a.y + a.h));
+  regLandmark(city, style.landmark, maxH);
 
   // ---- landmark
   const lx = 0, lz = 0;
@@ -3700,8 +4010,6 @@ function buildAirfield(af) {
 }
 
 CITIES.forEach(buildCity);
-
-CITIES.forEach(buildCity);
 AIRFIELDS.forEach(buildAirfield);
 
 // ------------------------------------------------------------------
@@ -3859,6 +4167,7 @@ function drawMinimap() {
   g.fillStyle = '#ff5d7a';
   for (const e of en) { const [x, y] = mp(e.x, e.y); g.beginPath(); g.arc(x, y, 3, 0, 6.283185); g.fill(); }
   if (mode === 'pvp') { pvpPlayers.forEach(p => { if (p.id === myPeerId) return; g.fillStyle = p.col || '#ef476f'; const [x, y] = mp(p.x, p.y); g.beginPath(); g.arc(x, y, 3.6, 0, 6.283185); g.fill(); }); }
+  Xmini(mp);
   for (const b of balloons) { const [x, y] = mp(b.x, b.y); g.fillStyle = b.col; g.beginPath(); g.arc(x, y, 2.4, 0, 6.283185); g.fill(); }
   g.fillStyle = '#4cc9f0';
   for (const rr of radars) { const [x, y] = mp(rr.x, rr.y); g.fillRect(x - 2, y - 2, 4, 4); }
@@ -3947,13 +4256,14 @@ function draw(dt = 1 / 60) {
         new THREE.TorusGeometry(rad, 12, 12, 44),
         new THREE.MeshBasicMaterial({ color: G.boost ? 0x4cc9f0 : 0x3aa0ff })
       );
-      o.position.set(G.x, ALT, G.y);
+      o.position.set(G.x, G.alt == null ? ALT : G.alt, G.y);
       o.rotation.y = Math.PI / 2 - a;
       sc.add(o);
       gM.push(o);
     });
   }
 
+  Xsync();
   const race = me && mode !== 'dog' && state !== 'attract';
   gM.forEach((o, i) => {
     const G = course[i];
@@ -4079,6 +4389,8 @@ function draw(dt = 1 / 60) {
         if (lh > .72) {
           if (lh > .82) {
             const o = pool(pMtns, mn++, buildMountain);
+            const mi = mtnInfo(i, j);
+            if (mi) { o.geometry = mtnGeos[mi.g]; o.rotation.y = mi.rot; }
             o.position.set(lx, terrainHeight(lx, lz), lz);
             const scXZ = 240 + lh * 340;
             const scY = 180 + lh * 290;
@@ -4128,6 +4440,8 @@ function draw(dt = 1 / 60) {
         }
         arrow3(bestAf.x, bestAf.z, '#06d6a0');
       }
+    } else if (mode === 'course') {
+      Xarrows();
     } else if (state !== 'done' && course[me.next]) {
       arrow3(course[me.next].x, course[me.next].y, '#ffd166');
     }
@@ -4711,6 +5025,12 @@ function menus() {
     if (k === 'missions') {
       const totalStars = MISSIONS.reduce((acc, ms) => acc + ld('ct_mis_' + ms.id, 0), 0);
       tag = 'Stars Earned: ' + totalStars + ' / ' + (MISSIONS.length * 3);
+    } else if (k === 'daily') {
+      tag = XdailyTag();
+    } else if (k === 'draw') {
+      tag = 'Draw tracks · Smart AI · Online';
+    } else if (k === 'obstacle') {
+      tag = 'Build & share · Solo · AI · Friends';
     } else if (k === 'pvp') {
       tag = 'WebRTC P2P Room Codes · Killfeed · Leaderboard';
     } else if (k === 'free') {
@@ -4770,6 +5090,9 @@ document.addEventListener('click', e => {
     if (c.dataset.m === 'missions') { menus(); show('missions'); }
     else if (c.dataset.m === 'free') { showLaunch(); }
     else if (c.dataset.m === 'pvp') { openPvpLobby(); }
+    else if (c.dataset.m === 'daily') { XopenDaily(); }
+    else if (c.dataset.m === 'draw') { XopenHub('race'); }
+    else if (c.dataset.m === 'obstacle') { XopenHub('obstacle'); }
     else start(c.dataset.m);
   } else if (c.dataset.l) {
     start('free', 0, c.dataset.l);
@@ -4781,9 +5104,9 @@ document.addEventListener('click', e => {
     menus();
   } else {
     const a = c.dataset.go;
-    if (a === 'retry') { if (mode === 'pvp') { if (isHost) launchPvpMatch(); else openPvpLobby(); } else start(mode, misIdx); }
+    if (a === 'retry') { if (mode === 'course') XretryCourse(); else if (mode === 'pvp') { if (isHost) launchPvpMatch(); else openPvpLobby(); } else start(mode, misIdx); }
     else if (a === 'resume' || a === 'pause') pause();
-    else if (a === 'quit') { cleanupPeer(); $('#pvp-board').style.display = 'none'; attract(); menus(); show('modes'); }
+    else if (a === 'quit') { if (Xquit()) return; cleanupPeer(); $('#pvp-board').style.display = 'none'; attract(); menus(); show('modes'); }
     else { menus(); show(a); }
   }
 });
@@ -4911,6 +5234,1387 @@ $('#home-tut').addEventListener('click', () => {
 });
 addEventListener('resize', () => { if (tutActive) tutLayout(); });
 addEventListener('orientationchange', () => setTimeout(() => { if (tutActive) tutLayout(); }, 250));
+
+// ==========================================================
+// CONTRAIL EXTENSIONS
+//   core: custom course runtime, obstacles, smart AI
+// ==========================================================
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const todayUTC = () => new Date().toISOString().slice(0, 10);
+const hashStr = s => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+const ordinal = n => ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'][n] || (n + 'th');
+
+let obst = [];                    // pylons + walls of the current course
+const XC = { cd: null, opt: null, hits: 0, done: false, netT: 0, hasTargets: false, targetsTotal: 0 };
+const AI_LEVELS = [
+  { n: 'Rookie', speed: .80, gain: 2.5, burn: 0,  line: .25 },
+  { n: 'Pro',    speed: .91, gain: 3.2, burn: .5, line: .5 },
+  { n: 'Ace',    speed: .985, gain: 3.9, burn: 1, line: .62 }
+];
+const TARGET_COLS = ['#ef476f', '#ffd166', '#06d6a0', '#4cc9f0', '#c77dff'];
+
+// Normalise any course object (from storage / server / builder)
+function Xnorm(c) {
+  c = c || {};
+  const num = (v, d) => Number.isFinite(+v) ? +v : d;
+  const g = c.goal || {};
+  return {
+    v: 1,
+    kind: ['race', 'obstacle', 'daily'].includes(c.kind) ? c.kind : 'obstacle',
+    name: String(c.name || 'Untitled').slice(0, 40),
+    desc: String(c.desc || '').slice(0, 240),
+    sky: ['day', 'sunset', 'night'].includes(c.sky) ? c.sky : 'day',
+    laps: cl(num(c.laps, 1) | 0, 1, 9),
+    loop: !!c.loop,
+    start: c.start ? { x: num(c.start.x, 0), y: num(c.start.y, 0), a: num(c.start.a, 0), alt: num(c.start.alt, 360) } : null,
+    gates: (c.gates || []).map(q => ({ x: num(q.x, 0), y: num(q.y, 0), alt: num(q.alt, 360), rad: num(q.rad, 165), boost: !!q.boost })),
+    pylons: (c.pylons || []).map(q => ({ x: num(q.x, 0), y: num(q.y, 0), r: num(q.r, 60), h: num(q.h, 520) })),
+    walls: (c.walls || []).map(q => ({ x1: num(q.x1, 0), y1: num(q.y1, 0), x2: num(q.x2, 0), y2: num(q.y2, 0), h: num(q.h, 420) })),
+    targets: (c.targets || []).map(q => ({ x: num(q.x, 0), y: num(q.y, 0), alt: num(q.alt, 360) })),
+    goal: { timeLimit: num(g.timeLimit, 0), maxHits: g.maxHits == null ? -1 : num(g.maxHits, -1), plane: g.plane == null ? -1 : num(g.plane, -1), text: String(g.text || '').slice(0, 200) }
+  };
+}
+const Xclone = c => JSON.parse(JSON.stringify(c));
+
+// Start position: behind the first gate (or between last and first on a loop)
+function XdefaultStart(cd) {
+  const G = cd.gates;
+  if (!G.length) return { x: 0, y: 0, a: -Math.PI / 2, alt: ALT };
+  if (cd.kind === 'race' && cd.loop && G.length > 2) {
+    const p = G[G.length - 1], n = G[0];
+    const x = (p.x + n.x) / 2, y = (p.y + n.y) / 2;
+    return { x, y, a: Math.atan2(n.y - y, n.x - x), alt: ALT };
+  }
+  const a0 = G[0], a1 = G[1] || { x: a0.x + 1, y: a0.y };
+  const a = Math.atan2(a1.y - a0.y, a1.x - a0.x);
+  const toFirst = G.length > 1 ? a : 0;
+  return { x: a0.x - Math.cos(toFirst) * 900, y: a0.y - Math.sin(toFirst) * 900, a: toFirst, alt: Math.max(ALT, a0.alt || ALT) };
+}
+
+function XhasTargets() { return mode === 'course' && XC.hasTargets; }
+
+// ---------------------------------------------------------------
+// Start a custom course (draw race, obstacle course or daily)
+// opt: { ai, diff, laps, planeIdx, rt:{slots,you,startIn}, back:fn, id, code, daily }
+// ---------------------------------------------------------------
+function XstartCourse(cdIn, opt) {
+  opt = opt || {};
+  const cdat = Xnorm(cdIn);
+  mode = 'course'; misIdx = 0;
+  clearEntities();
+  t = 0; score = 0; wave = 0; wt = 0; serviceCooldown = 0;
+  XC.cd = cdat; XC.opt = opt; XC.hits = 0; XC.done = false; XC.netT = 0;
+  $('#tc').style.display = touch ? 'flex' : 'none';
+  $('#freebar').style.display = 'none';
+  $('#pause-free').style.display = 'none';
+  $('#enext').style.display = 'none';
+  $('#pvp-board').style.display = 'none';
+  msg('');
+  applySky(cdat.sky || 'day');
+
+  const isRace = cdat.kind === 'race';
+  course = cdat.gates.map(q => ({
+    x: q.x, y: q.y, rad: q.rad || 165, boost: q.boost,
+    alt: Math.max(isRace ? ALT : (q.alt || ALT), floorAt(q.x, q.y) + 70),
+    alt3d: !isRace
+  }));
+  LAPS = isRace ? cl(opt.laps || cdat.laps || 1, 1, 9) : Math.max(1, cdat.laps || 1);
+  obst = [];
+  for (const p of cdat.pylons) obst.push({ k: 'p', x: p.x, y: p.y, r: p.r, h: p.h });
+  for (const w of cdat.walls) obst.push({ k: 'w', x1: w.x1, y1: w.y1, x2: w.x2, y2: w.y2, h: w.h });
+  balloons = cdat.targets.map((q, i) => ({ x: q.x, y: q.y, alt: Math.max(q.alt, floorAt(q.x, q.y) + 60), r: 72, col: TARGET_COLS[i % 5], bob: i * 1.3 }));
+  XC.hasTargets = balloons.length > 0;
+  XC.targetsTotal = balloons.length;
+  $('#fire').style.display = XC.hasTargets ? '' : 'none';
+  syncFireBtn();
+
+  const st = cdat.start ? Object.assign({ alt: ALT }, cdat.start) : XdefaultStart(cdat);
+  const planeIdx = opt.planeIdx != null ? opt.planeIdx : pi;
+  const place = (r, slot) => {
+    const a = st.a, o = (slot % 3 - 1) * 130, b = -Math.floor(slot / 3) * 170;
+    r.x = st.x - Math.sin(a) * o + Math.cos(a) * b;
+    r.y = st.y + Math.cos(a) * o + Math.sin(a) * b;
+    r.a = a; r.v = 0; r.next = 0; r.lap = 0;
+    r.alt = Math.max(st.alt || ALT, floorAt(r.x, r.y) + 40);
+    r.tr = [];
+  };
+
+  racers = [];
+  if (opt.rt) {
+    for (const s of opt.rt.slots) {
+      const isMe = s.id === opt.rt.you;
+      const r = mkr(s.slot, PL[s.plane] || PL[0], isMe ? (PL[s.plane] || PL[0]).col : COL[s.slot % 5], s.name, 0, 0);
+      place(r, s.slot);
+      if (isMe) me = r; else { r.remote = true; r.netId = s.id; r.net = null; }
+      racers.push(r);
+    }
+  } else {
+    me = mkr(0, PL[planeIdx], PL[planeIdx].col, 'You', 0, 0);
+    place(me, 0);
+    racers.push(me);
+    const nAI = cl(opt.ai | 0, 0, 5), lvl = cl(opt.diff == null ? 1 : opt.diff, 0, 2);
+    for (let i = 0; i < nAI; i++) {
+      const r = mkr(i + 1, PL[(i + 1) % 3], COL[i % 5], NM[i % 5], 1, 0);
+      place(r, i + 1);
+      r.smart = true; r.lvl = lvl;
+      r.skill = AI_LEVELS[lvl].speed * (.97 + Math.random() * .06);
+      r.pen = 0;
+      racers.push(r);
+    }
+  }
+  me.gatesDone = !course.length;
+  me.pen = 0;
+  state = 'count';
+  cd_set(opt.rt ? 1 + (opt.rt.startIn || 6500) / 1000 : 3.99);
+  cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
+  setZoom(1, true);
+  show('hud');
+}
+const cd_set = v => { cd = v; };   // `cd` is the main script's countdown variable
+
+// ---------------------------------------------------------------
+// Per-frame update
+// ---------------------------------------------------------------
+function XupdCourse(dt) {
+  if (!me) return;
+  if (state === 'count') {
+    cd -= dt;
+    if (cd <= 1) {
+      state = 'run'; t = 0; msg('GO!', 900);
+      racers.forEach(r => { if (!r.remote) r.v = r.pl.max * .55; });
+    } else msg(Math.ceil(cd - 1));
+  }
+  if (state === 'run') {
+    t += dt;
+    for (const r of racers) {
+      if (r.remote) { XremoteStep(r, dt); continue; }
+      step(r, dt);
+      if (state !== 'run') break;
+      XobstStep(r, dt);
+    }
+    if (state === 'run') {
+      if (XC.hasTargets) handleWeaponsAndCombat(dt);
+      XcheckDone();
+      const g = XC.cd.goal;
+      if (state === 'run' && g.timeLimit && t >= g.timeLimit) Xfail('TIME EXPIRED', 'You needed to finish within ' + g.timeLimit + ' seconds.');
+    }
+    XnetSend(dt);
+  } else if (state === 'done' && XC.opt && XC.opt.rt) {
+    for (const r of racers) if (r.remote) XremoteStep(r, dt);
+  }
+  hud();
+}
+
+function XremoteStep(r, dt) {
+  const n = r.net;
+  if (!n) return;
+  if (!r.netInit) { r.x = n.x; r.y = n.y; r.a = n.a; r.alt = n.alt; r.netInit = true; }
+  const age = Math.min(.25, (performance.now() - n.at) / 1000);
+  const tx = n.x + Math.cos(n.a) * n.v * age, ty = n.y + Math.sin(n.a) * n.v * age;
+  const k = Math.min(1, dt * 12);
+  r.x += (tx - r.x) * k; r.y += (ty - r.y) * k;
+  const da = nrm(n.a - r.a);
+  r.a += da * Math.min(1, dt * 14);
+  r.alt += (n.alt - r.alt) * k;
+  r.v = n.v; r.ab = !!n.ab;
+  r.s = cl(da * 4, -1, 1);
+  r.tr.push({ x: r.x, y: r.y, ab: r.ab, alt: r.alt });
+  if (r.tr.length > 75) r.tr.shift();
+}
+
+// Pylon / wall collisions (player and AI). Hits cost +3 s and bounce you off.
+function XobstStep(r, dt) {
+  if (!obst.length) return;
+  r.inv = Math.max(0, (r.inv || 0) - dt);
+  const alt = r.alt == null ? ALT : r.alt;
+  for (const o of obst) {
+    if (alt > o.h + 14) continue;
+    let nx, ny, d, rad;
+    if (o.k === 'p') {
+      nx = r.x - o.x; ny = r.y - o.y; d = Math.hypot(nx, ny); rad = o.r + 28;
+    } else {
+      const sx = o.x2 - o.x1, sy = o.y2 - o.y1, L2 = sx * sx + sy * sy || 1;
+      const u = cl(((r.x - o.x1) * sx + (r.y - o.y1) * sy) / L2, 0, 1);
+      nx = r.x - (o.x1 + sx * u); ny = r.y - (o.y1 + sy * u); d = Math.hypot(nx, ny); rad = 50;
+    }
+    if (d >= rad) continue;
+    if (d > .001) { nx /= d; ny /= d; } else { nx = -Math.sin(r.a); ny = Math.cos(r.a); }
+    r.x += nx * (rad - d + 2); r.y += ny * (rad - d + 2);
+    r.a += nrm(Math.atan2(ny, nx) - r.a) * .25;
+    if (!r.inv) {
+      r.inv = 1.1;
+      r.v *= .45;
+      spark(r.x, r.y, '#ff6b6b', 14, 240);
+      if (r === me) {
+        XC.hits++;
+        cam.shake = Math.max(cam.shake, 16);
+        msg('OBSTACLE HIT  +3s', 1000, 'Hits: ' + XC.hits + (XC.cd.goal.maxHits >= 0 ? ' / ' + XC.cd.goal.maxHits + ' allowed' : ''));
+        const mh = XC.cd.goal.maxHits;
+        if (mh >= 0 && XC.hits > mh) { Xfail('TOO MANY HITS', 'This challenge allows ' + (mh === 0 ? 'no hits' : mh + ' hit' + (mh === 1 ? '' : 's')) + '.'); return; }
+      } else r.pen = (r.pen || 0) + 3;
+    }
+  }
+}
+
+// Called from step() when a racer passes the last gate of the last lap
+function XgatesDone(r) {
+  r.gatesDone = true;
+  if (r === me) { XcheckDone(); return; }
+  r.fin = (t || 1) + (r.pen || 0) + XC.targetsTotal * 1.4;
+}
+function XcheckDone() {
+  if (state !== 'run' || !me || !me.gatesDone) return;
+  if (balloons.length > 0) {
+    if (!me.warnedT) { me.warnedT = 1; msg('GATES CLEAR', 1800, 'Shoot the remaining ' + balloons.length + ' target' + (balloons.length === 1 ? '' : 's')); }
+    return;
+  }
+  XfinishCourse();
+}
+
+function Xscore() { return t + XC.hits * 3; }
+
+function XfinishCourse() {
+  if (state !== 'run') return;
+  const goal = XC.cd.goal, sco = Xscore();
+  if (goal.timeLimit && sco > goal.timeLimit) { Xfail('TOO SLOW', 'Final time ' + fmt(sco) + ' is over the ' + goal.timeLimit + 's limit.'); return; }
+  me.fin = sco;
+  state = 'done';
+  XC.done = true;
+  const o = XC.opt || {};
+  const bk = 'ct_cb_' + (o.daily ? 'daily_' + (o.date || '') : (o.id || o.code || XC.cd.name));
+  const best = ld(bk, 1e9);
+  const pb = sco < best;
+  if (pb) sv(bk, +sco.toFixed(2));
+  const others = racers.filter(r => r !== me);
+  const place = 1 + others.filter(r => r.fin && r.fin < sco).length;
+  const solo = others.length === 0;
+  const pen = XC.hits ? ' (+' + (XC.hits * 3) + 's for ' + XC.hits + ' hit' + (XC.hits === 1 ? '' : 's') + ')' : '';
+  const title = solo ? 'COURSE COMPLETE' : (place === 1 ? '1st · YOU WIN!' : ordinal(place) + ' PLACE');
+  XC.endSub = 'Time ' + fmt(sco) + pen + ' · Best ' + fmt(Math.min(best, sco)) + (pb && best < 1e9 ? ' · NEW PERSONAL BEST!' : '');
+  end(title, XC.endSub);
+  if (o.rt && XR.sock) XR.sock.emit('rt:fin', { time: sco });
+  XsubmitScore(sco, o);
+}
+function Xfail(title, why) {
+  if (state === 'done') return;
+  state = 'done';
+  boom(me.x, me.y, true);
+  end(title, why + ' Try again!');
+}
+
+// ---------------------------------------------------------------
+// Smart AI: racing line, corner braking, afterburner on straights,
+// obstacle + traffic avoidance, rubber-banding, altitude following.
+// ---------------------------------------------------------------
+function aiControl(r, dt) {
+  const p = r.pl, L = AI_LEVELS[r.lvl == null ? 1 : r.lvl];
+  const n = course.length;
+  const G = course[r.next];
+  if (!G || r.gatesDone) return { s: 0, tg: p.max * .6, ab: false, ta: r.alt == null ? ALT : r.alt };
+  const loopy = XC.cd && (XC.cd.loop || LAPS > 1);
+  const hasNext = loopy || r.next + 1 < n;
+  const N = hasNext ? course[(r.next + 1) % n] : G;
+  const dG = Math.hypot(G.x - r.x, G.y - r.y);
+  const dIn = Math.atan2(G.y - r.y, G.x - r.x);
+  const dOut = hasNext ? Math.atan2(N.y - G.y, N.x - G.x) : dIn;
+  const turn = nrm(dOut - dIn);
+  // aim slightly toward the inside of the next corner (racing line)
+  const off = (G.rad || 165) * L.line * Math.min(1, Math.abs(turn) / 1.1) * Math.sign(turn);
+  let ax = G.x - Math.sin(dIn) * off, ay = G.y + Math.cos(dIn) * off;
+  // obstacle avoidance
+  let avoid = 0, climb = 0;
+  const look = 420 + r.v * .55, ca = Math.cos(r.a), sa = Math.sin(r.a);
+  const ralt = r.alt == null ? ALT : r.alt;
+  for (const o of obst) {
+    if (ralt > o.h + 60) continue;
+    let px, py, rad;
+    if (o.k === 'p') { px = o.x; py = o.y; rad = o.r + 120; }
+    else {
+      const sx = o.x2 - o.x1, sy = o.y2 - o.y1, L2 = sx * sx + sy * sy || 1;
+      const u = cl(((r.x - o.x1) * sx + (r.y - o.y1) * sy) / L2, 0, 1);
+      px = o.x1 + sx * u; py = o.y1 + sy * u; rad = 130;
+    }
+    const dx = px - r.x, dy = py - r.y;
+    const along = dx * ca + dy * sa, side = -dx * sa + dy * ca;
+    if (along > 0 && along < look && Math.abs(side) < rad) {
+      if (o.k === 'w' && o.h < 1300) climb = Math.max(climb, o.h + 90);          // walls: hop over
+      else {
+        avoid -= Math.sign(side || 1) * (1 - along / look) * 2.4;                // pylons: weave around
+        if (along < 330 && o.h < 1100 && Math.abs(side) < rad * .6) climb = Math.max(climb, o.h + 90);
+      }
+    }
+  }
+  // keep clear of other aircraft
+  for (const o of racers) {
+    if (o === r) continue;
+    const dx = o.x - r.x, dy = o.y - r.y;
+    const along = dx * ca + dy * sa, side = -dx * sa + dy * ca;
+    if (along > 0 && along < 300 && Math.abs(side) < 110 && Math.abs((o.alt || ALT) - ralt) < 120) avoid -= Math.sign(side || 1) * .7;
+  }
+  const want = nrm(Math.atan2(ay - r.y, ax - r.x) - r.a);
+  const s = cl(want * L.gain + avoid, -1, 1);
+  // speed: brake for sharp corners, burn on clean straights
+  let cf = 1 - cl(Math.abs(turn) / Math.PI, 0, 1) * (dG < 800 ? .5 : .15);
+  let ab = false;
+  let tg = p.max * r.skill * cf;
+  if (L.burn && Math.abs(want) < .12 && Math.abs(turn) < .55 && dG > 1000 && Math.abs(avoid) < .2 && (L.burn === 1 || (r.lap + r.next) % 2 === 0)) {
+    ab = true; tg = p.ab * Math.min(1, r.skill * 1.02) * .9;
+  }
+  // rubber band against the human
+  if (me && me.gatesDone !== undefined && me !== r) {
+    const gap = (key(me) - key(r)) / 1e6;
+    if (gap > 1.6) tg *= 1.06; else if (gap < -1.6) tg *= (r.lvl === 2 ? .97 : .92);
+  }
+  // altitude: follow the gate, ease toward the next one
+  const nAlt = N.alt != null ? N.alt : G.alt;
+  let ta = G.alt + (nAlt - G.alt) * cl(1 - dG / 900, 0, .6);
+  if (climb) ta = Math.max(ta, climb);
+  return { s, tg, ab, ta };
+}
+
+// ---------------------------------------------------------------
+// 3D meshes for pylons / walls (synced from draw())
+// ---------------------------------------------------------------
+let obstMeshes = [], obstSrc = null, stripeTex = null;
+function XstripeTexture() {
+  if (stripeTex) return stripeTex;
+  const c = document.createElement('canvas'); c.width = 8; c.height = 64;
+  const x = c.getContext('2d');
+  x.fillStyle = '#e63946'; x.fillRect(0, 0, 8, 64);
+  x.fillStyle = '#f8f9fa'; x.fillRect(0, 16, 8, 16);
+  x.fillStyle = '#e63946'; x.fillRect(0, 32, 8, 16);
+  x.fillStyle = '#f8f9fa'; x.fillRect(0, 48, 8, 16);
+  stripeTex = new THREE.CanvasTexture(c);
+  stripeTex.wrapS = stripeTex.wrapT = THREE.RepeatWrapping;
+  return stripeTex;
+}
+function Xsync() {
+  if (obstSrc === obst && obstMeshes.length === obst.length) return;
+  obstMeshes.forEach(o => { sc.remove(o); o.traverse(c => { if (c.geometry) c.geometry.dispose(); if (c.material && c.material.map && c.material.map !== stripeTex) c.material.map.dispose(); if (c.material) c.material.dispose(); }); });
+  obstMeshes = []; obstSrc = obst;
+  for (const o of obst) {
+    let m;
+    if (o.k === 'p') {
+      const tex = XstripeTexture().clone(); tex.needsUpdate = true; tex.repeat.set(1, Math.max(1, o.h / 90));
+      m = new THREE.Mesh(new THREE.CylinderGeometry(o.r, o.r * 1.08, o.h, 18), new THREE.MeshLambertMaterial({ map: tex }));
+      m.position.set(o.x, o.h / 2, o.y);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(o.r * .5, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
+      cap.position.y = o.h / 2 + o.r * .3; m.add(cap);
+    } else {
+      const len = Math.hypot(o.x2 - o.x1, o.y2 - o.y1) + 40;
+      const tex = XstripeTexture().clone(); tex.needsUpdate = true; tex.repeat.set(Math.max(1, len / 90), 1);
+      tex.rotation = Math.PI / 2;
+      m = new THREE.Mesh(new THREE.BoxGeometry(len, o.h, 28), new THREE.MeshLambertMaterial({ color: 0xff8a3d }));
+      m.position.set((o.x1 + o.x2) / 2, o.h / 2, (o.y1 + o.y2) / 2);
+      m.rotation.y = -Math.atan2(o.y2 - o.y1, o.x2 - o.x1);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(len, 8, 34), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
+      top.position.y = o.h / 2; m.add(top);
+    }
+    sc.add(m); obstMeshes.push(m);
+  }
+}
+
+// ---------------------------------------------------------------
+// HUD, arrows, minimap extras
+// ---------------------------------------------------------------
+function Xrank() { return course.length ? rank() : 1; }
+function XhudCourse() {
+  const cdat = XC.cd; if (!cdat) return;
+  const kmh = Math.round(me.v * 1.45), alt = Math.round(me.alt == null ? ALT : me.alt);
+  let prog = '';
+  if (course.length) {
+    if (me.gatesDone) prog = 'GATES CLEAR';
+    else prog = (LAPS > 1 ? 'LAP ' + Math.min(me.lap + 1, LAPS) + '/' + LAPS + ' · ' : '') + 'GATE ' + Math.min(me.next + 1, course.length) + '/' + course.length;
+  }
+  $('#h1').textContent = (cdat.name || 'COURSE').toUpperCase().slice(0, 24) + (prog ? ' · ' + prog : '');
+  $('#h2').textContent = (racers.length > 1 ? 'P' + Xrank() + '/' + racers.length + ' · ' : '') + kmh + ' KM/H · ALT ' + alt;
+  $('#h3').textContent = fmt(t) + (XC.hits ? ' +' + (XC.hits * 3) + 's' : '');
+  const bits = [];
+  if (XC.hasTargets) bits.push('🎯 ' + balloons.length + '/' + XC.targetsTotal + ' TARGETS');
+  const g = cdat.goal;
+  if (g.maxHits >= 0) bits.push('HITS ' + XC.hits + '/' + g.maxHits);
+  else if (obst.length) bits.push('HITS ' + XC.hits);
+  if (g.timeLimit) bits.push('⏱ ' + Math.max(0, Math.ceil(g.timeLimit - t)) + 's LEFT');
+  $('#objbar').textContent = bits.length ? bits.join('  ·  ') : (me.ab ? '🔥 AFTERBURNER ENGAGED 🔥' : '');
+}
+function Xarrows() {
+  if (!me || state === 'done') return;
+  if (!me.gatesDone && course[me.next]) arrow3(course[me.next].x, course[me.next].y, '#ffd166');
+  else balloons.slice(0, 5).forEach(b => arrow3(b.x, b.y, b.col));
+}
+function Xmini(mp) {
+  if (mode !== 'course') return;
+  g.fillStyle = '#ff5d7a'; g.strokeStyle = '#ff8a3d'; g.lineWidth = 2;
+  for (const o of obst) {
+    if (o.k === 'p') { const [x, y] = mp(o.x, o.y); g.fillRect(x - 1.8, y - 1.8, 3.6, 3.6); }
+    else { const [x1, y1] = mp(o.x1, o.y1), [x2, y2] = mp(o.x2, o.y2); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+  }
+  for (const r of racers) {
+    if (r === me) continue;
+    const [x, y] = mp(r.x, r.y);
+    g.fillStyle = r.col; g.beginPath(); g.arc(x, y, 3, 0, 6.283185); g.fill();
+  }
+}
+
+// Send my state to the room (about 15 times a second)
+function XnetSend(dt) {
+  const o = XC.opt;
+  if (!o || !o.rt || !XR.sock || !me) return;
+  XC.netT -= dt;
+  if (XC.netT > 0) return;
+  XC.netT = .066;
+  XR.sock.emit('rt:s', { x: me.x, y: me.y, a: me.a, v: me.v, alt: me.alt, next: me.next, lap: me.lap, ab: me.ab ? 1 : 0, hits: XC.hits });
+}
+
+// ==========================================================
+// CONTRAIL EXTENSIONS
+//   ui: accounts · course hub · builder · daily challenge · online rooms
+// ==========================================================
+
+// ---------------- Accounts ----------------
+const XA = { token: ld('ct_token', null), user: null };
+async function Xapi(path, method, body) {
+  const opt = { method: method || 'GET', headers: {} };
+  if (XA.token) opt.headers.Authorization = 'Bearer ' + XA.token;
+  if (body) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+  let res;
+  try { res = await fetch('/api' + path, opt); }
+  catch (e) { throw new Error('Cannot reach the Contrail server. Online features need the game to be opened from your server address.'); }
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    if (res.status === 401 && XA.token && path !== '/login') XsetUser(null, null);
+    throw new Error((data && data.error) || ('Request failed (' + res.status + ')'));
+  }
+  return data;
+}
+function XsetUser(u, token) {
+  XA.user = u;
+  if (token !== undefined) {
+    XA.token = token;
+    if (token) sv('ct_token', token); else { try { localStorage.removeItem('ct_token'); } catch (e) {} }
+    if (XR.sock) { try { XR.sock.disconnect(); } catch (e) {} XR.sock = null; }
+  }
+  XupdateAccountUI();
+}
+async function XrefreshMe() {
+  if (!XA.token) { XupdateAccountUI(); return; }
+  try { const r = await Xapi('/me'); XA.user = r.user; } catch (e) {}
+  XupdateAccountUI();
+}
+function XupdateAccountUI() {
+  const u = XA.user;
+  $('#home-acct').textContent = u ? ('ACCOUNT · ' + u.username.toUpperCase() + (u.dev ? ' · DEV' : '')) : 'LOG IN / SIGN UP';
+  $('#home-user').textContent = u ? (u.dev ? 'Developer perks unlocked' : (u.isDev ? 'Developer account (perks locked — log in with the developer password)' : '')) : '';
+  $('#au-form').style.display = u ? 'none' : '';
+  $('#au-out').style.display = u ? '' : 'none';
+  if (u) {
+    $('#au-who').innerHTML = '<b>' + esc(u.username) + '</b>' + (u.dev ? ' <span class="pvp-tag" style="background:rgba(255,209,102,.25);color:#ffd166">DEVELOPER</span>' : '') +
+      '<br><span style="color:var(--mut);font-size:13px">Daily streak: ' + (u.streak || 0) + ' · best ' + (u.bestStreak || 0) + '</span>' +
+      (u.isDev && !u.dev ? '<br><span style="color:#ef476f;font-size:13px">Developer perks are locked. Log out and log in again with the developer password.</span>' : '');
+  }
+  menus();
+}
+let auMode = 'login';
+function XauMode(m) {
+  auMode = m;
+  $('#au-tab-login').classList.toggle('p', m === 'login');
+  $('#au-tab-signup').classList.toggle('p', m === 'signup');
+  $('#au-go').textContent = m === 'login' ? 'LOG IN' : 'CREATE ACCOUNT';
+  $('#au-dev-lbl').textContent = m === 'login' ? 'Developer login (unlock developer perks)' : 'Create a developer account';
+  $('#au-msg').textContent = '';
+}
+async function XauGo() {
+  const msgEl = $('#au-msg');
+  msgEl.style.color = '#4cc9f0'; msgEl.textContent = 'Working…';
+  const body = { username: $('#au-user').value.trim(), password: $('#au-pass').value };
+  const dev = $('#au-dev').checked;
+  if (dev) { body.devPassword = $('#au-devpw').value; if (auMode === 'signup') body.developer = true; }
+  try {
+    const r = await Xapi(auMode === 'login' ? '/login' : '/signup', 'POST', body);
+    XsetUser(r.user, r.token);
+    $('#au-pass').value = ''; $('#au-devpw').value = '';
+    msgEl.textContent = '';
+    if (r.devLocked) $('#au-sub').textContent = 'Logged in. This is a developer account — log in again with the developer password to unlock developer perks.';
+    else $('#au-sub').textContent = 'Log in to save courses, post daily-challenge scores and keep your streak.';
+  } catch (e) { msgEl.style.color = '#ef476f'; msgEl.textContent = e.message; }
+}
+
+// ---------------- Course storage + official courses ----------------
+const XlocalCourses = () => ld('ct_courses', []);
+function XsaveLocal(rec) {
+  const L = XlocalCourses();
+  const i = L.findIndex(c => c.id === rec.id);
+  if (i >= 0) L[i] = rec; else L.unshift(rec);
+  sv('ct_courses', L.slice(0, 80));
+}
+function XdelLocal(id) { sv('ct_courses', XlocalCourses().filter(c => c.id !== id)); }
+
+let _off = null;
+function XofficialCourses() {
+  if (_off) return _off;
+  const gl = (k) => gates(k).map(q => ({ x: q.x, y: q.y, alt: ALT, rad: q.rad || 165, boost: !!q.boost }));
+  const mk = (id, kind, name, desc, o) => ({ id, official: true, author: 'Contrail', kind, data: Object.assign({ kind, name, desc, sky: 'day', gates: [], pylons: [], walls: [], targets: [], laps: 1, loop: false, goal: {} }, o) });
+  // pylon slalom
+  const sl = { gates: [], pylons: [] };
+  for (let i = 0; i < 10; i++) {
+    sl.gates.push({ x: (i % 2 ? 1 : -1) * 430, y: -1700 - i * 1300, alt: 300 + (i % 3) * 110, rad: 160 });
+    if (i) sl.pylons.push({ x: 0, y: -1700 - i * 1300 + 650, r: 70, h: 700 });
+  }
+  // balloon alley
+  const ba = { gates: [], targets: [] };
+  for (let i = 0; i < 8; i++) {
+    const a = -1.2 + i * .34;
+    ba.gates.push({ x: Math.cos(a) * 2600 + 600, y: Math.sin(a) * 2600 - 2600 + i * 400, alt: 260 + (i % 4) * 90, rad: 170 });
+    ba.targets.push({ x: Math.cos(a) * 2600 + 600 + (i % 2 ? 420 : -420), y: Math.sin(a) * 2600 - 2600 + i * 400 + 260, alt: 220 + (i * 70) % 420 });
+  }
+  ba.targets.push({ x: 4200, y: -800, alt: 500 }, { x: 2400, y: 400, alt: 300 });
+  // the walls
+  const wl = { gates: [], walls: [] };
+  for (let i = 0; i < 6; i++) {
+    wl.gates.push({ x: (i % 2 ? 260 : -260), y: -2000 - i * 1900, alt: 360, rad: 170 });
+    wl.walls.push({ x1: -850, y1: -2000 - i * 1900 + 950, x2: 850, y2: -2000 - i * 1900 + 950, h: 440 });
+  }
+  _off = [
+    mk('off_aurora', 'race', 'Aurora Circuit', 'A three-lap loop around the sky circuit.', { gates: gl('loop'), loop: true, laps: 3 }),
+    mk('off_sprint', 'race', 'Skyline Sprint', 'A long drag run, point to point.', { gates: gl('line') }),
+    mk('off_canyon', 'race', 'Canyon Twister', 'Twisting canyon run, 16 gates.', { gates: gl('canyon') }),
+    mk('off_slalom', 'obstacle', 'Pylon Slalom', 'Weave between gates and striped pylons. Every hit costs 3 seconds.', Object.assign({ goal: { text: 'Fly the gates in order. Go around — or over — the pylons.' } }, sl)),
+    mk('off_balloon', 'obstacle', 'Balloon Alley', 'Pass every gate AND shoot all targets. Use FIRE.', Object.assign({ goal: { text: 'Pass all gates and pop every target balloon.' }, sky: 'sunset' }, ba)),
+    mk('off_walls', 'obstacle', 'The Wall Hopper', 'Orange walls block the way. Climb over them or slip around the ends.', Object.assign({ sky: 'night' }, wl))
+  ];
+  return _off;
+}
+
+// Deterministic "today's" challenge when no developer has set one
+function XdefaultDaily(date) {
+  const R = mulberry32(hashStr('contrail-daily-' + date));
+  const types = [
+    { name: 'Pylon Run', pyl: 1, tgt: 0, wall: 0, hits: -1, text: 'Fly every gate in order and dodge the pylons.' },
+    { name: 'Balloon Rush', pyl: 0, tgt: 1, wall: 0, hits: -1, text: 'Pass the gates and pop every balloon.' },
+    { name: 'Clean Lines', pyl: 1, tgt: 0, wall: 0, hits: 1, text: 'A precision run. At most one obstacle hit allowed.' },
+    { name: 'Wall Hopper', pyl: 0, tgt: 0, wall: 1, hits: -1, text: 'Walls block the route. Climb over or go around.' },
+    { name: 'Mixed Ops', pyl: 1, tgt: 1, wall: 1, hits: 3, text: 'Gates, pylons, walls and targets. Keep it tidy.' }
+  ];
+  const T = types[Math.floor(R() * types.length)];
+  let x = (R() - .5) * 5000, y = (R() - .5) * 5000, a = R() * 6.283;
+  const gts = [], pylons = [], walls = [], targets = [];
+  const n = 9 + Math.floor(R() * 5);
+  let len = 0;
+  for (let i = 0; i < n; i++) {
+    a += (R() - .5) * 1.2;
+    const d = 1100 + R() * 700;
+    const px = x, py = y;
+    x += Math.cos(a) * d; y += Math.sin(a) * d; len += d;
+    gts.push({ x, y, alt: 220 + Math.floor(R() * 9) * 70, rad: 150 + Math.floor(R() * 3) * 15, boost: i % 5 === 3 });
+    if (i) {
+      const mx = (x + px) / 2, my = (y + py) / 2, off = (R() - .5) * 160;
+      if (T.pyl) pylons.push({ x: mx - Math.sin(a) * off, y: my + Math.cos(a) * off, r: 55 + Math.floor(R() * 4) * 8, h: 400 + Math.floor(R() * 5) * 70 });
+      if (T.wall && R() < .55) {
+        const hl = 420;
+        walls.push({ x1: mx - Math.sin(a) * (off + hl), y1: my + Math.cos(a) * (off + hl), x2: mx - Math.sin(a) * (off - hl), y2: my + Math.cos(a) * (off - hl), h: 380 + Math.floor(R() * 3) * 40 });
+      }
+    }
+    if (T.tgt && i % 1 === 0 && targets.length < 10) targets.push({ x: x + Math.cos(a + 1.57) * (320 + R() * 380) * (R() < .5 ? 1 : -1), y: y + Math.sin(a + 1.57) * (320 + R() * 380), alt: 200 + Math.floor(R() * 8) * 70 });
+  }
+  const skies = ['day', 'sunset', 'night'];
+  const limit = Math.round(len / 740 * 1.4 + 18 + (T.tgt ? 20 : 0));
+  return Xnorm({ kind: 'daily', name: T.name, desc: T.text, sky: skies[Math.floor(R() * 3)], gates: gts, pylons, walls, targets, goal: { timeLimit: limit, maxHits: T.hits, plane: -1, text: '' } });
+}
+function XgoalList(ch) {
+  const L = [], g = ch.goal || {};
+  if (ch.gates.length) L.push('Pass all ' + ch.gates.length + ' gates in order' + (ch.laps > 1 ? ' (' + ch.laps + ' laps)' : ''));
+  if (ch.targets.length) L.push('Shoot all ' + ch.targets.length + ' targets');
+  if (g.timeLimit) L.push('Finish within ' + g.timeLimit + ' seconds');
+  if (g.maxHits === 0) L.push('No obstacle hits allowed');
+  else if (g.maxHits > 0) L.push('At most ' + g.maxHits + ' obstacle hit' + (g.maxHits === 1 ? '' : 's'));
+  if (g.plane >= 0 && PL[g.plane]) L.push('Aircraft: ' + PL[g.plane].n + ' only');
+  if (ch.pylons.length || ch.walls.length) L.push('Each obstacle hit adds 3 seconds');
+  if (g.text) L.push(g.text);
+  return L;
+}
+
+// ---------------- Course hub ----------------
+const XH = { kind: 'race', tab: 'official', list: [], seq: 0 };
+const kindLabel = k => k === 'race' ? 'Draw Race' : (k === 'daily' ? 'Daily' : 'Obstacle Course');
+function XopenHub(kind) {
+  XH.kind = kind;
+  $('#ch-title').textContent = kind === 'race' ? 'Draw Race' : 'Obstacle Courses';
+  $('#ch-sub').textContent = kind === 'race'
+    ? 'Draw your own race path on the map, then race smart AI pilots or friends online.'
+    : 'Build obstacle courses with gates, pylons, walls and targets. Play solo, against AI or with friends.';
+  $('#ch-msg').textContent = '';
+  show('chub');
+  XhubTab(XH.tab === 'mine' ? 'mine' : 'official');
+}
+function XhubTab(tab) {
+  XH.tab = tab;
+  document.querySelectorAll('[data-ht]').forEach(b => b.classList.toggle('p', b.dataset.ht === tab));
+  XrenderHub();
+}
+async function XrenderHub() {
+  const seq = ++XH.seq, kind = XH.kind;
+  const listEl = $('#ch-list');
+  const msgEl = $('#ch-msg');
+  msgEl.style.color = '#8fb0cc'; msgEl.textContent = '';
+  let list = [];
+  if (XH.tab === 'official') list = XofficialCourses().filter(c => c.kind === kind);
+  else if (XH.tab === 'mine') {
+    list = XlocalCourses().filter(c => c.kind === kind).map(c => Object.assign({}, c, { author: XA.user ? XA.user.username : 'You', local: true }));
+    if (XA.user) {
+      try {
+        const r = await Xapi('/courses?mine=1&kind=' + kind);
+        if (seq !== XH.seq) return;
+        for (const m of r.courses) {
+          const ex = list.find(c => c.code === m.code);
+          if (ex) { ex.mine = true; continue; }
+          list.push({ id: 'srv_' + m.code, code: m.code, kind: m.kind, name: m.name, author: m.author, gates: m.gates, hasTargets: m.hasTargets, mine: true });
+        }
+      } catch (e) { msgEl.style.color = '#ef476f'; msgEl.textContent = e.message; }
+    } else { msgEl.textContent = 'Courses saved on this device. Log in to publish courses online and use them from any device.'; }
+  } else {
+    listEl.innerHTML = '<p>Loading community courses…</p>';
+    try {
+      const r = await Xapi('/courses?kind=' + kind);
+      if (seq !== XH.seq) return;
+      list = r.courses.map(m => ({ id: 'srv_' + m.code, code: m.code, kind: m.kind, name: m.name, author: m.author, gates: m.gates, hasTargets: m.hasTargets, plays: m.plays }));
+      if (!list.length) msgEl.textContent = 'No community courses yet — be the first to publish one!';
+    } catch (e) { msgEl.style.color = '#ef476f'; msgEl.textContent = e.message; }
+  }
+  if (seq !== XH.seq) return;
+  XH.list = list;
+  if (!list.length && XH.tab === 'mine' && !msgEl.textContent) msgEl.textContent = 'You have not saved any courses yet. Tap NEW COURSE to make one.';
+  listEl.innerHTML = list.map((c, i) => {
+    const d = c.data, nG = d ? d.gates.length : c.gates, nT = d ? d.targets.length : (c.hasTargets ? '+' : 0);
+    const best = ld('ct_cb_' + (c.id || c.code), 0);
+    const bits = [esc(c.author || ''), nG + ' gates'];
+    if (d && d.pylons.length + d.walls.length) bits.push((d.pylons.length + d.walls.length) + ' obstacles');
+    if (nT) bits.push(nT + ' targets');
+    return '<button class="card" data-cx="' + i + '"><div><b>' + esc(c.name || (c.data && c.data.name)) + '</b><span>' + bits.join(' · ') + '</span></div><em>' +
+      (best && best < 1e9 ? 'Best ' + fmt(best) : (c.code ? 'Code ' + esc(c.code) : (c.official ? 'Official' : 'Not played'))) + (c.code && best ? ' · ' + esc(c.code) : '') + '</em></button>';
+  }).join('');
+}
+
+// ---------------- Course detail / setup ----------------
+const XD = { rec: null, data: null, seq: 0 };
+async function XopenDetail(rec) {
+  XD.rec = rec; XD.data = rec.data ? Xnorm(rec.data) : null;
+  const seq = ++XD.seq;
+  $('#cd-msg').textContent = '';
+  show('cdetail');
+  XrenderDetail();
+  if (!XD.data && rec.code) {
+    try {
+      const r = await Xapi('/courses/' + rec.code);
+      if (seq !== XD.seq) return;
+      XD.data = Xnorm(r.course.data);
+      XD.top = r.top || [];
+    } catch (e) { $('#cd-msg').style.color = '#ef476f'; $('#cd-msg').textContent = e.message; return; }
+    XrenderDetail();
+  } else if (rec.code) {
+    Xapi('/courses/' + rec.code).then(r => { if (seq === XD.seq) { XD.top = r.top || []; XrenderBoard(); } }).catch(() => {});
+  }
+  XrenderBoard();
+}
+function XrenderBoard() {
+  const el = $('#cd-board');
+  const top = XD.top || [];
+  el.style.display = (XD.rec && XD.rec.code) ? '' : 'none';
+  el.innerHTML = '<b>Leaderboard</b>' + (top.length ? top.map((t, i) => '<div>' + (i + 1) + '. ' + esc(t.user) + ' — ' + fmt(t.score) + '</div>').join('') : '<div style="color:var(--mut)">No scores yet</div>');
+}
+function XrenderDetail() {
+  const rec = XD.rec, d = XD.data;
+  $('#cd-name').textContent = rec.name || (d && d.name) || 'Course';
+  const bits = [kindLabel(rec.kind)];
+  if (rec.author) bits.push('by ' + rec.author);
+  if (d) {
+    bits.push(d.gates.length + ' gates');
+    if (d.pylons.length) bits.push(d.pylons.length + ' pylons');
+    if (d.walls.length) bits.push(d.walls.length + ' walls');
+    if (d.targets.length) bits.push(d.targets.length + ' targets');
+  }
+  if (rec.code) bits.push('code ' + rec.code);
+  $('#cd-info').textContent = bits.join(' · ') + (d && d.desc ? ' — ' + d.desc : '');
+  const isRace = rec.kind === 'race';
+  $('#cd-laps-l').style.display = (isRace && d && (d.loop || d.laps > 1)) ? '' : 'none';
+  if (d) $('#cd-laps').value = String(cl(d.laps || 1, 1, 5));
+  $('#cd-play').disabled = !d;
+  $('#cd-host').disabled = !d;
+  const mineish = rec.local || rec.mine;
+  $('#cd-edit').style.display = (mineish && d) ? '' : 'none';
+  $('#cd-share').style.display = (rec.local && !rec.code && XA.user && d) ? '' : 'none';
+  $('#cd-del').style.display = (mineish || (XA.user && XA.user.dev && rec.code)) ? '' : 'none';
+  $('#cd-manage').style.display = ($('#cd-edit').style.display === 'none' && $('#cd-share').style.display === 'none' && $('#cd-del').style.display === 'none') ? 'none' : '';
+}
+function XplayDetail() {
+  if (!XD.data) return;
+  const rec = XD.rec;
+  XstartCourse(XD.data, {
+    ai: +$('#cd-ai').value, diff: +$('#cd-diff').value, laps: +$('#cd-laps').value,
+    id: rec.id, code: rec.code, back: () => { show('cdetail'); XrenderDetail(); Xapi && rec.code && Xapi('/courses/' + rec.code).then(r => { XD.top = r.top || []; XrenderBoard(); }).catch(() => {}); }
+  });
+}
+
+// ---------------- Builder ----------------
+const XB = { c: null, meta: {}, tool: 'draw', cx: 0, cy: 0, k: .02, w: 0, h: 0, alt: 360, size: 165, ph: 520, space: 900, ptr: new Map(), stroke: null, wall: null, startDrag: false, undo: [], raf: 0, pinch: null, hover: null, dirty: false, toast: '', toastT: 0 };
+const XBTOOLS = [
+  ['draw', '✏ DRAW', 'race,obstacle,daily'], ['gate', '◎ GATE', 'obstacle,daily'], ['boost', '⚡ BOOST', 'obstacle,daily'],
+  ['pylon', '▮ PYLON', 'obstacle,daily'], ['wall', '▬ WALL', 'obstacle,daily'], ['target', '● TARGET', 'obstacle,daily'],
+  ['start', '⚑ START', 'race,obstacle,daily'], ['pan', '✋ PAN', 'race,obstacle,daily'], ['erase', '⌫ ERASE', 'race,obstacle,daily']
+];
+const Xw2s = (x, y) => [(x - XB.cx) * XB.k + XB.w / 2, (y - XB.cy) * XB.k + XB.h / 2];
+const Xs2w = (px, py) => [(px - XB.w / 2) / XB.k + XB.cx, (py - XB.h / 2) / XB.k + XB.cy];
+function XbToast(s) { XB.toast = s; XB.toastT = performance.now() + 3600; const el = $('#b-toast'); el.textContent = s; el.style.display = 'block'; clearTimeout(XB._tt); XB._tt = setTimeout(() => { el.style.display = 'none'; }, 3600); }
+
+function XopenBuilder(kind, data, meta) {
+  XB.meta = meta || {};
+  const base = data ? Xnorm(data) : Xnorm({ kind, name: '', sky: 'day', laps: kind === 'race' ? 3 : 1, goal: { timeLimit: 0, maxHits: -1, plane: -1 } });
+  base.kind = kind === 'daily' ? 'daily' : (base.kind === 'race' ? 'race' : (kind === 'race' ? 'race' : 'obstacle'));
+  XB.c = base;
+  XB.tool = 'draw'; XB.undo = []; XB.stroke = null; XB.wall = null; XB.dirty = false;
+  XB.k = Math.min(innerWidth, innerHeight) / 28000;
+  XB.cx = 0; XB.cy = 0;
+  if (base.gates.length) {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const q of base.gates.concat(base.targets)) { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
+    XB.cx = (x0 + x1) / 2; XB.cy = (y0 + y1) / 2;
+    XB.k = cl(Math.min(innerWidth * .7 / Math.max(2500, x1 - x0), innerHeight * .6 / Math.max(2500, y1 - y0)), .004, .2);
+  }
+  $('#b-name').value = base.name === 'Untitled' ? '' : base.name;
+  $('#b-sky').value = base.sky; $('#b-laps').value = String(cl(base.laps, 1, 9));
+  $('#b-loop').checked = base.loop;
+  $('#b-time').value = base.goal.timeLimit || ''; $('#b-hits').value = base.goal.maxHits >= 0 ? base.goal.maxHits : '';
+  $('#b-plane').value = String(base.goal.plane == null ? -1 : base.goal.plane);
+  $('#b-desc').value = base.goal.text || '';
+  const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  $('#b-date').value = meta && meta.date ? meta.date : todayUTC();
+  $('#b-date').min = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const isDaily = base.kind === 'daily', isRace = base.kind === 'race';
+  $('#b-title').textContent = isDaily ? 'SET DAILY CHALLENGE' : (isRace ? 'DRAW RACE TRACK' : 'OBSTACLE COURSE');
+  $('#b-save').style.display = isDaily ? 'none' : '';
+  $('#b-pub').style.display = isDaily ? '' : 'none';
+  $('#b-dailyrow').style.display = isDaily ? '' : 'none';
+  $('#b-racerow').style.display = isRace ? '' : 'none';
+  $('#b-goalrow').style.display = isRace ? 'none' : '';
+  $('#b-planerow').style.display = isDaily ? '' : 'none';
+  $('#b-sharerow').style.display = isDaily ? 'none' : '';
+  $('#b-share').checked = !!XA.user;
+  $('#b-share').disabled = !XA.user;
+  $('#b-sharelbl').textContent = XA.user ? 'Publish online (get a share code)' : 'Log in to publish online';
+  $('#b-pop').style.display = 'none';
+  XbTools();
+  show('builder');
+  XbResize();
+  XbLoop();
+  XbToast(isRace ? 'Drag on the map to draw your race path. Pinch / scroll to zoom.' : 'Pick a tool on the left. Draw a path for gates, or tap to place items.');
+}
+function XbTools() {
+  const kind = XB.c.kind;
+  const host = $('#b-tools');
+  host.innerHTML = XBTOOLS.filter(t => t[2].split(',').includes(kind)).map(t => '<button data-bt="' + t[0] + '" class="' + (XB.tool === t[0] ? 'sel' : '') + '">' + t[1] + '</button>').join('') +
+    '<button data-bt="_undo">↶ UNDO</button><button data-bt="_clear">🗑 CLEAR</button><button data-bt="_zin">＋</button><button data-bt="_zout">－</button>';
+  const t = XB.tool;
+  $('#b-p-alt').style.display = (kind !== 'race' && ['draw', 'gate', 'boost', 'target'].includes(t)) ? '' : 'none';
+  $('#b-p-size').style.display = ['draw', 'gate', 'boost', 'pylon'].includes(t) ? '' : 'none';
+  $('#b-p-ph').style.display = ['pylon', 'wall'].includes(t) ? '' : 'none';
+  $('#b-p-space').style.display = t === 'draw' ? '' : 'none';
+  $('#b-size-l').textContent = t === 'pylon' ? 'RADIUS' : 'GATE SIZE';
+}
+function XbPush() { XB.undo.push(JSON.stringify({ g: XB.c.gates, p: XB.c.pylons, w: XB.c.walls, t: XB.c.targets, s: XB.c.start, l: XB.c.loop })); if (XB.undo.length > 40) XB.undo.shift(); XB.dirty = true; }
+function XbUndo() {
+  const s = XB.undo.pop();
+  if (!s) { XbToast('Nothing to undo'); return; }
+  const o = JSON.parse(s);
+  XB.c.gates = o.g; XB.c.pylons = o.p; XB.c.walls = o.w; XB.c.targets = o.t; XB.c.start = o.s; XB.c.loop = o.l;
+  $('#b-loop').checked = o.l;
+}
+function XbClear() {
+  XbPush();
+  XB.c.gates = []; XB.c.pylons = []; XB.c.walls = []; XB.c.targets = []; XB.c.start = null; XB.c.loop = false;
+  $('#b-loop').checked = false;
+  XbToast('Cleared (UNDO to bring it back)');
+}
+function XbZoom(f, px, py) {
+  const [wx, wy] = Xs2w(px == null ? XB.w / 2 : px, py == null ? XB.h / 2 : py);
+  XB.k = cl(XB.k * f, Math.min(XB.w, XB.h) / 60000, .5);
+  const [nx, ny] = Xw2s(wx, wy);
+  XB.cx += (nx - (px == null ? XB.w / 2 : px)) / XB.k; XB.cy += (ny - (py == null ? XB.h / 2 : py)) / XB.k;
+}
+function XbResize() {
+  const cv = $('#bcv'), dpr = Math.min(devicePixelRatio || 1, 2);
+  XB.w = innerWidth; XB.h = innerHeight;
+  cv.width = Math.round(XB.w * dpr); cv.height = Math.round(XB.h * dpr);
+  cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener('resize', () => { if ($('#builder').classList.contains('on')) XbResize(); });
+
+function XpathToGates(pts, spacing) {
+  const out = [{ x: pts[0].x, y: pts[0].y }];
+  let acc = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], seg = Math.hypot(b.x - a.x, b.y - a.y);
+    if (seg < 1e-6) continue;
+    let pos = 0;
+    while (acc + (seg - pos) >= spacing) {
+      pos += spacing - acc; acc = 0;
+      const f = pos / seg;
+      out.push({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f });
+    }
+    acc += seg - pos;
+  }
+  return out;
+}
+function XbCommitPath(raw) {
+  if (raw.length < 5) return;
+  let pts = raw;
+  for (let pass = 0; pass < 2; pass++) pts = pts.map((p, i) => (i === 0 || i === pts.length - 1) ? p : { x: (pts[i - 1].x + p.x + pts[i + 1].x) / 3, y: (pts[i - 1].y + p.y + pts[i + 1].y) / 3 });
+  let L = 0;
+  for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+  let sp = cl(XB.space, 400, 2000);
+  if (L / sp > 40) sp = L / 40;
+  if (L < sp * 2.2) { XbToast('That path is too short — draw a longer one (zoom out for more room).'); return; }
+  let gs = XpathToGates(pts, sp);
+  const c = XB.c;
+  XbPush();
+  if (c.kind === 'race') {
+    const closing = Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y) < Math.max(sp * 1.5, 60 / XB.k) && L > sp * 5;
+    if (closing && gs.length > 3 && Math.hypot(gs[gs.length - 1].x - gs[0].x, gs[gs.length - 1].y - gs[0].y) < sp * .6) gs.pop();
+    c.gates = gs.map(q => ({ x: q.x, y: q.y, alt: ALT, rad: XB.size, boost: false }));
+    c.loop = closing; c.start = null;
+    $('#b-loop').checked = closing;
+    XbToast(c.gates.length + ' gates · ' + (closing ? 'closed loop' : 'point to point') + (c.gates.length < 3 ? ' — draw a bigger shape' : ''));
+  } else {
+    const room = 64 - c.gates.length;
+    gs.slice(0, Math.max(0, room)).forEach(q => c.gates.push({ x: q.x, y: q.y, alt: XB.alt, rad: XB.size, boost: false }));
+    XbToast(Math.min(gs.length, room) + ' gates added' + (room < gs.length ? ' (limit 64)' : ''));
+  }
+}
+function XbNearest(wx, wy, maxPx) {
+  const c = XB.c; let best = null, bd = maxPx / XB.k;
+  const test = (d, what) => { if (d < bd) { bd = d; best = what; } };
+  c.gates.forEach((q, i) => test(Math.hypot(q.x - wx, q.y - wy), { t: 'gates', i }));
+  c.pylons.forEach((q, i) => test(Math.hypot(q.x - wx, q.y - wy), { t: 'pylons', i }));
+  c.targets.forEach((q, i) => test(Math.hypot(q.x - wx, q.y - wy), { t: 'targets', i }));
+  c.walls.forEach((q, i) => {
+    const sx = q.x2 - q.x1, sy = q.y2 - q.y1, L2 = sx * sx + sy * sy || 1;
+    const u = cl(((wx - q.x1) * sx + (wy - q.y1) * sy) / L2, 0, 1);
+    test(Math.hypot(wx - (q.x1 + sx * u), wy - (q.y1 + sy * u)), { t: 'walls', i });
+  });
+  if (c.start) test(Math.hypot(c.start.x - wx, c.start.y - wy), { t: 'start' });
+  return best;
+}
+function XbTap(px, py) {
+  const [wx, wy] = Xs2w(px, py), c = XB.c, t = XB.tool;
+  if (t === 'erase') {
+    const n = XbNearest(wx, wy, 26);
+    if (!n) return;
+    XbPush();
+    if (n.t === 'start') c.start = null; else c[n.t].splice(n.i, 1);
+    return;
+  }
+  if (t === 'gate' || t === 'boost') {
+    if (c.gates.length >= 64) { XbToast('Gate limit reached (64)'); return; }
+    XbPush(); c.gates.push({ x: wx, y: wy, alt: XB.alt, rad: XB.size, boost: t === 'boost' });
+  } else if (t === 'pylon') {
+    if (c.pylons.length >= 80) { XbToast('Pylon limit reached (80)'); return; }
+    XbPush(); c.pylons.push({ x: wx, y: wy, r: Math.round(XB.size * .4), h: XB.ph });
+  } else if (t === 'target') {
+    if (c.targets.length >= 40) { XbToast('Target limit reached (40)'); return; }
+    XbPush(); c.targets.push({ x: wx, y: wy, alt: XB.alt });
+  }
+}
+(function bindBuilder() {
+  const cv = $('#bcv');
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  cv.addEventListener('pointerdown', e => {
+    cv.setPointerCapture(e.pointerId);
+    const p = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: 0 };
+    XB.ptr.set(e.pointerId, p);
+    if (XB.ptr.size === 2) {
+      XB.stroke = null; XB.wall = null; XB.startDrag = false;
+      const [a, b] = [...XB.ptr.values()];
+      XB.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, k: XB.k, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+      return;
+    }
+    if (XB.ptr.size > 1) return;
+    p.tool = (e.button === 1 || e.button === 2) ? 'pan' : XB.tool;
+    const [wx, wy] = Xs2w(e.clientX, e.clientY);
+    if (p.tool === 'draw') XB.stroke = { pts: [{ x: wx, y: wy }], last: [e.clientX, e.clientY] };
+    else if (p.tool === 'wall') XB.wall = { x1: wx, y1: wy, x2: wx, y2: wy };
+    else if (p.tool === 'start') { XbPush(); XB.c.start = { x: wx, y: wy, a: XB.c.start ? XB.c.start.a : 0, alt: ALT }; XB.startDrag = true; }
+  });
+  cv.addEventListener('pointermove', e => {
+    const p = XB.ptr.get(e.pointerId);
+    XB.hover = [e.clientX, e.clientY];
+    if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    p.moved += Math.abs(dx) + Math.abs(dy);
+    p.x = e.clientX; p.y = e.clientY;
+    if (XB.pinch && XB.ptr.size >= 2) {
+      const [a, b] = [...XB.ptr.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y) || 1, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const [wx, wy] = Xs2w(XB.pinch.mx, XB.pinch.my);
+      XB.k = cl(XB.pinch.k * d / XB.pinch.d, Math.min(XB.w, XB.h) / 60000, .5);
+      XB.cx = wx - (mx - XB.w / 2) / XB.k; XB.cy = wy - (my - XB.h / 2) / XB.k;
+      XB.pinch.mx = mx; XB.pinch.my = my; XB.pinch.d = d; XB.pinch.k = XB.k;
+      return;
+    }
+    if (XB.ptr.size > 1) return;
+    const [wx, wy] = Xs2w(e.clientX, e.clientY);
+    if (p.tool === 'pan') { XB.cx -= dx / XB.k; XB.cy -= dy / XB.k; }
+    else if (p.tool === 'draw' && XB.stroke) {
+      if (Math.hypot(e.clientX - XB.stroke.last[0], e.clientY - XB.stroke.last[1]) >= 9) { XB.stroke.pts.push({ x: wx, y: wy }); XB.stroke.last = [e.clientX, e.clientY]; }
+    } else if (p.tool === 'wall' && XB.wall) { XB.wall.x2 = wx; XB.wall.y2 = wy; }
+    else if (p.tool === 'start' && XB.startDrag && XB.c.start) {
+      if (Math.hypot(wx - XB.c.start.x, wy - XB.c.start.y) > 40 / XB.k * .2) XB.c.start.a = Math.atan2(wy - XB.c.start.y, wx - XB.c.start.x);
+    }
+  });
+  const up = e => {
+    const p = XB.ptr.get(e.pointerId);
+    XB.ptr.delete(e.pointerId);
+    if (XB.ptr.size < 2) XB.pinch = null;
+    if (!p || XB.ptr.size > 0) { return; }
+    if (p.tool === 'draw' && XB.stroke) { const s = XB.stroke; XB.stroke = null; XbCommitPath(s.pts); }
+    else if (p.tool === 'wall' && XB.wall) {
+      const w = XB.wall; XB.wall = null;
+      if (Math.hypot(w.x2 - w.x1, w.y2 - w.y1) >= 150) {
+        if (XB.c.walls.length >= 40) XbToast('Wall limit reached (40)'); else { XbPush(); XB.c.walls.push({ x1: w.x1, y1: w.y1, x2: w.x2, y2: w.y2, h: XB.ph }); }
+      }
+    } else if (p.tool === 'start') XB.startDrag = false;
+    else if (p.moved < 10 && ['gate', 'boost', 'pylon', 'target', 'erase'].includes(p.tool)) XbTap(p.sx, p.sy);
+  };
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', e => { XB.ptr.delete(e.pointerId); XB.pinch = null; XB.stroke = null; XB.wall = null; });
+  cv.addEventListener('pointerleave', () => { XB.hover = null; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); XbZoom(e.deltaY > 0 ? .88 : 1.14, e.clientX, e.clientY); }, { passive: false });
+  $('#b-tools').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const t = b.dataset.bt;
+    if (t === '_undo') XbUndo(); else if (t === '_clear') XbClear();
+    else if (t === '_zin') XbZoom(1.35); else if (t === '_zout') XbZoom(1 / 1.35);
+    else { XB.tool = t; XbTools(); }
+  });
+  [['b-alt', 'alt', 'b-alt-v'], ['b-size', 'size', 'b-size-v'], ['b-ph', 'ph', 'b-ph-v'], ['b-space', 'space', 'b-space-v']].forEach(([id, key, vid]) => {
+    $('#' + id).addEventListener('input', e => { XB[key] = +e.target.value; $('#' + vid).textContent = e.target.value; });
+  });
+  ['b-sky', 'b-laps', 'b-loop', 'b-time', 'b-hits', 'b-plane', 'b-desc', 'b-name'].forEach(id => $('#' + id).addEventListener('input', XbReadSettings));
+  $('#b-set').addEventListener('click', () => { const p = $('#b-pop'); p.style.display = p.style.display === 'block' ? 'none' : 'block'; });
+  $('#b-back').addEventListener('click', XbBack);
+  $('#b-test').addEventListener('click', XbTest);
+  $('#b-save').addEventListener('click', XbSave);
+  $('#b-pub').addEventListener('click', XbPublishDaily);
+})();
+function XbReadSettings() {
+  const c = XB.c; if (!c) return;
+  c.name = $('#b-name').value.trim().slice(0, 40) || 'Untitled';
+  c.sky = $('#b-sky').value; c.laps = cl(+$('#b-laps').value || 1, 1, 9);
+  c.loop = $('#b-loop').checked;
+  const tl = parseFloat($('#b-time').value); c.goal.timeLimit = tl > 0 ? Math.min(900, tl) : 0;
+  const mh = $('#b-hits').value.trim(); c.goal.maxHits = mh === '' ? -1 : cl(parseInt(mh, 10) || 0, 0, 99);
+  c.goal.plane = +$('#b-plane').value;
+  c.goal.text = $('#b-desc').value.trim().slice(0, 200);
+  XB.dirty = true;
+}
+function XbLength() {
+  let L = 0; const g = XB.c.gates;
+  for (let i = 1; i < g.length; i++) L += Math.hypot(g[i].x - g[i - 1].x, g[i].y - g[i - 1].y);
+  if (XB.c.loop && g.length > 2) L += Math.hypot(g[0].x - g[g.length - 1].x, g[0].y - g[g.length - 1].y);
+  return L;
+}
+function XbValidate() {
+  XbReadSettings();
+  const c = XB.c;
+  if (c.kind === 'race' && c.gates.length < 3) { XbToast('A race track needs at least 3 gates — draw a path first.'); return false; }
+  if (c.kind !== 'race' && c.gates.length < 2 && c.targets.length < 1) { XbToast('Add at least 2 gates or 1 target first.'); return false; }
+  if (!$('#b-name').value.trim() && c.kind !== 'daily') { XbToast('Give your course a name (top bar).'); $('#b-name').focus(); return false; }
+  if (c.kind === 'daily' && !$('#b-name').value.trim()) { XbToast('Give the challenge a title (top bar).'); $('#b-name').focus(); return false; }
+  return true;
+}
+function XbStop() { cancelAnimationFrame(XB.raf); XB.raf = 0; }
+function XbBack() {
+  if (XB.dirty && !confirm('Leave the builder? Unsaved changes will be lost.')) return;
+  XbStop();
+  const k = XB.c.kind;
+  if (k === 'daily') XopenDaily(); else XopenHub(k);
+}
+function XbTest() {
+  if (!XbValidate()) return;
+  XbStop();
+  XstartCourse(Xclone(XB.c), { ai: 0, laps: XB.c.laps, id: 'test', test: true, back: () => { show('builder'); XbResize(); XbLoop(); XbToast('Back in the builder'); } });
+}
+async function XbSave() {
+  if (!XbValidate()) return;
+  const c = Xclone(XB.c);
+  const id = XB.meta.id || ('c' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36));
+  const rec = { id, kind: c.kind, name: c.name, data: c, code: XB.meta.code || null, at: Date.now() };
+  XB.meta.id = id;
+  XsaveLocal(rec); XB.dirty = false;
+  if (XA.user && $('#b-share').checked) {
+    try {
+      const r = await Xapi('/courses', 'POST', { data: c, kind: c.kind, code: XB.meta.code || undefined, public: true });
+      rec.code = r.code; XB.meta.code = r.code; XsaveLocal(rec);
+      XbToast('Saved & published · share code: ' + r.code);
+    } catch (e) { XbToast('Saved on this device. Publishing failed: ' + e.message); }
+  } else XbToast('Saved on this device' + (XA.user ? '' : ' — log in to publish online and share a code') + '.');
+}
+async function XbPublishDaily() {
+  if (!XbValidate()) return;
+  const date = $('#b-date').value;
+  if (!date) { XbToast('Pick a date.'); return; }
+  const c = Xclone(XB.c); c.kind = 'daily'; c.name = c.name;
+  try {
+    const r = await Xapi('/daily', 'POST', { date, challenge: c });
+    XB.dirty = false;
+    XbToast('Daily challenge set for ' + date + (r.reset ? ' (that day\'s leaderboard was reset)' : '') + '!');
+  } catch (e) { XbToast(e.message); }
+}
+function XbLoop() {
+  if (XB.raf) return;
+  const tick = () => {
+    if (!$('#builder').classList.contains('on')) { XB.raf = 0; return; }
+    Xbdraw();
+    XB.raf = requestAnimationFrame(tick);
+  };
+  XB.raf = requestAnimationFrame(tick);
+}
+function Xbdraw() {
+  const cv = $('#bcv'), x = cv.getContext('2d'), c = XB.c, k = XB.k, w = XB.w, h = XB.h;
+  x.fillStyle = '#08182a'; x.fillRect(0, 0, w, h);
+  // grid
+  const step = k * 2000 < 14 ? 10000 : (k * 2000 < 30 ? 4000 : 2000);
+  const [wx0, wy0] = Xs2w(0, 0), [wx1, wy1] = Xs2w(w, h);
+  x.lineWidth = 1;
+  for (let gx = Math.floor(wx0 / step) * step; gx <= wx1; gx += step) { const [sx] = Xw2s(gx, 0); x.strokeStyle = gx === 0 ? 'rgba(76,201,240,.35)' : 'rgba(127,180,222,.12)'; x.beginPath(); x.moveTo(sx, 0); x.lineTo(sx, h); x.stroke(); }
+  for (let gy = Math.floor(wy0 / step) * step; gy <= wy1; gy += step) { const [, sy] = Xw2s(0, gy); x.strokeStyle = gy === 0 ? 'rgba(76,201,240,.35)' : 'rgba(127,180,222,.12)'; x.beginPath(); x.moveTo(0, sy); x.lineTo(w, sy); x.stroke(); }
+  // cities + airfields for orientation
+  x.font = '700 11px system-ui,sans-serif'; x.textAlign = 'center';
+  for (const ct of CITIES) {
+    const [sx, sy] = Xw2s(ct.x, ct.z), r = Math.max(4, (ct.blocks || 6) * 172 * k);
+    x.fillStyle = 'rgba(60,110,160,.30)'; x.strokeStyle = 'rgba(120,180,230,.55)'; x.lineWidth = 1.5;
+    x.beginPath(); x.arc(sx, sy, r, 0, 6.283); x.fill(); x.stroke();
+    if (k > .006) { x.fillStyle = 'rgba(190,220,245,.8)'; x.fillText(ct.n, sx, sy - r - 4); }
+  }
+  for (const af of AIRFIELDS) {
+    const [sx, sy] = Xw2s(af.x, af.z);
+    x.save(); x.translate(sx, sy); x.rotate(af.ang); x.strokeStyle = af.mil ? '#ff9f1c' : '#06d6a0'; x.lineWidth = 2.5;
+    x.beginPath(); x.moveTo(-Math.max(4, (af.len || 1500) * .5 * k), 0); x.lineTo(Math.max(4, (af.len || 1500) * .5 * k), 0); x.stroke(); x.restore();
+  }
+  // path
+  const G = c.gates;
+  if (G.length > 1) {
+    x.strokeStyle = 'rgba(255,209,102,.55)'; x.lineWidth = 2; x.setLineDash([7, 6]);
+    x.beginPath();
+    G.forEach((q, i) => { const [sx, sy] = Xw2s(q.x, q.y); if (i) x.lineTo(sx, sy); else x.moveTo(sx, sy); });
+    if (c.loop && G.length > 2) { const [sx, sy] = Xw2s(G[0].x, G[0].y); x.lineTo(sx, sy); }
+    x.stroke(); x.setLineDash([]);
+    for (let i = 1; i < G.length; i++) {
+      const a = G[i - 1], b = G[i], [mx, my] = Xw2s((a.x + b.x) / 2, (a.y + b.y) / 2), ang = Math.atan2(b.y - a.y, b.x - a.x);
+      x.save(); x.translate(mx, my); x.rotate(ang); x.fillStyle = 'rgba(255,209,102,.8)'; x.beginPath(); x.moveTo(6, 0); x.lineTo(-4, -4); x.lineTo(-4, 4); x.fill(); x.restore();
+    }
+  }
+  // obstacles
+  for (const q of c.walls) { const [a, b] = Xw2s(q.x1, q.y1), [e, f] = Xw2s(q.x2, q.y2); x.strokeStyle = '#ff8a3d'; x.lineWidth = Math.max(4, 28 * k); x.lineCap = 'round'; x.beginPath(); x.moveTo(a, b); x.lineTo(e, f); x.stroke(); x.lineCap = 'butt'; }
+  for (const q of c.pylons) { const [sx, sy] = Xw2s(q.x, q.y), r = Math.max(4, q.r * k); x.fillStyle = '#e63946'; x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.arc(sx, sy, r, 0, 6.283); x.fill(); x.stroke(); }
+  for (const q of c.targets) { const [sx, sy] = Xw2s(q.x, q.y), r = Math.max(5, 72 * k); x.fillStyle = '#4cc9f0'; x.beginPath(); x.moveTo(sx, sy - r); x.lineTo(sx + r, sy); x.lineTo(sx, sy + r); x.lineTo(sx - r, sy); x.closePath(); x.fill(); }
+  // gates
+  G.forEach((q, i) => {
+    const [sx, sy] = Xw2s(q.x, q.y), r = Math.max(6, q.rad * k);
+    x.strokeStyle = q.boost ? '#00f5d4' : '#ffd166'; x.fillStyle = q.boost ? 'rgba(0,245,212,.18)' : 'rgba(255,209,102,.16)'; x.lineWidth = 2.5;
+    x.beginPath(); x.arc(sx, sy, r, 0, 6.283); x.fill(); x.stroke();
+    x.fillStyle = '#fff'; x.font = '700 ' + Math.max(10, Math.min(15, r * .9)) + 'px system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(i + 1, sx, sy);
+    if (c.kind !== 'race' && r > 9) { x.fillStyle = 'rgba(255,255,255,.65)'; x.font = '600 9px system-ui,sans-serif'; x.fillText(Math.round(q.alt) + 'm', sx, sy + r + 9); }
+  });
+  x.textBaseline = 'alphabetic';
+  // start marker (explicit or implied)
+  const st = c.start || (G.length > 1 ? XdefaultStart(Object.assign({}, c, { gates: G })) : null);
+  if (st) {
+    const [sx, sy] = Xw2s(st.x, st.y);
+    x.save(); x.translate(sx, sy); x.rotate(st.a); x.fillStyle = c.start ? '#06d6a0' : 'rgba(6,214,160,.5)'; x.strokeStyle = '#fff'; x.lineWidth = 1.5;
+    x.beginPath(); x.moveTo(13, 0); x.lineTo(-9, -9); x.lineTo(-5, 0); x.lineTo(-9, 9); x.closePath(); x.fill(); x.stroke(); x.restore();
+  }
+  // live strokes
+  if (XB.stroke && XB.stroke.pts.length > 1) {
+    x.strokeStyle = '#fff'; x.lineWidth = 3; x.lineJoin = 'round'; x.beginPath();
+    XB.stroke.pts.forEach((q, i) => { const [sx, sy] = Xw2s(q.x, q.y); if (i) x.lineTo(sx, sy); else x.moveTo(sx, sy); });
+    x.stroke();
+  }
+  if (XB.wall) { const wl = XB.wall, [a, b] = Xw2s(wl.x1, wl.y1), [e, f] = Xw2s(wl.x2, wl.y2); x.strokeStyle = 'rgba(255,138,61,.8)'; x.lineWidth = 6; x.beginPath(); x.moveTo(a, b); x.lineTo(e, f); x.stroke(); }
+  // hover ghost for tap tools
+  if (XB.hover && ['gate', 'boost', 'pylon', 'target'].includes(XB.tool) && !XB.ptr.size) {
+    const [hx, hy] = XB.hover; x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1.5;
+    x.beginPath(); x.arc(hx, hy, Math.max(6, (XB.tool === 'pylon' ? XB.size * .4 : (XB.tool === 'target' ? 72 : XB.size)) * k), 0, 6.283); x.stroke();
+  }
+  // info
+  const km = (XbLength() / 1000).toFixed(1);
+  $('#b-info').textContent = G.length + ' gates · ' + c.pylons.length + ' pylons · ' + c.walls.length + ' walls · ' + c.targets.length + ' targets · path ' + km + ' km' + (c.kind === 'race' ? (c.loop ? ' · LOOP' : ' · POINT TO POINT') : '');
+}
+
+// ---------------- Daily challenge ----------------
+const XDY = { date: todayUTC(), ch: null, custom: false, top: [], mine: null, setBy: null };
+function XlocalStreak() {
+  const s = ld('ct_dstreak', { last: '', n: 0 });
+  const d = XDY.date || todayUTC();
+  if (s.last === d) return s.n;
+  const y = new Date(Date.parse(d + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10);
+  const n = s.last === y ? s.n + 1 : 1;
+  sv('ct_dstreak', { last: d, n });
+  return n;
+}
+async function XopenDaily() {
+  show('daily');
+  $('#dy-msg').textContent = '';
+  $('#dy-dev').style.display = (XA.user && XA.user.dev) ? '' : 'none';
+  let info = null;
+  try { info = await Xapi('/daily'); } catch (e) { $('#dy-msg').style.color = '#8fb0cc'; $('#dy-msg').textContent = 'Offline mode: playing today\'s automatic challenge. Scores stay on this device.'; }
+  XDY.date = info ? info.today : todayUTC();
+  XDY.custom = !!(info && info.challenge);
+  XDY.ch = info && info.challenge ? Xnorm(info.challenge) : XdefaultDaily(XDY.date);
+  XDY.setBy = info ? info.setBy : null;
+  XDY.top = info ? info.top : []; XDY.mine = info ? info.mine : null;
+  if (info && info.user) XA.user = Object.assign(XA.user || {}, info.user);
+  XrenderDaily();
+  if (XA.user && XA.user.dev) XloadUpcoming();
+}
+function XrenderDaily() {
+  const ch = XDY.ch;
+  $('#dy-date').textContent = XDY.date + (XDY.custom ? ' · set by ' + (XDY.setBy || 'a developer') : ' · automatic challenge');
+  $('#dy-name').textContent = ch.name;
+  $('#dy-desc').textContent = ch.desc || '';
+  $('#dy-goals').innerHTML = XgoalList(ch).map(s => '<li>' + esc(s) + '</li>').join('');
+  const local = ld('ct_cb_daily_' + XDY.date, 0);
+  const myBest = XDY.mine ? XDY.mine.score : (local && local < 1e9 ? local : null);
+  const streak = XA.user ? (XA.user.streak || 0) : ld('ct_dstreak', { n: 0 }).n;
+  $('#dy-me').innerHTML = 'Your best today: <b>' + (myBest ? fmt(myBest) : '—') + '</b> · Streak: <b>' + streak + '</b> 🔥' + (XA.user ? '' : '<br><span style="color:var(--mut);font-size:12px">Log in to join the leaderboard and keep your streak across devices.</span>');
+  $('#dy-board').innerHTML = '<b>Today\'s leaderboard</b>' + (XDY.top.length ? XDY.top.map((t, i) => '<div>' + (i + 1) + '. ' + esc(t.user) + ' — ' + fmt(t.score) + (t.hits ? ' (' + t.hits + ' hit' + (t.hits === 1 ? '' : 's') + ')' : '') + '</div>').join('') : '<div style="color:var(--mut)">No scores yet — be first!</div>');
+}
+async function XloadUpcoming() {
+  try {
+    const r = await Xapi('/daily/upcoming');
+    $('#dy-upcoming').innerHTML = r.list.length ? r.list.map(d => '<div>' + esc(d.date) + ' — ' + esc(d.name) + ' <span style="color:var(--mut)">(' + esc(d.setBy) + ')</span></div>').join('') : '<div style="color:var(--mut)">No challenges scheduled. Days without one use the automatic challenge.</div>';
+  } catch (e) {}
+}
+function XplayDaily() {
+  const ch = XDY.ch;
+  XstartCourse(Xclone(ch), { ai: 0, daily: true, date: XDY.date, id: 'daily', planeIdx: ch.goal.plane >= 0 ? ch.goal.plane : pi, back: () => XopenDaily() });
+}
+async function XsubmitScore(score, o) {
+  const add = txt => { if (mode === 'course' && state === 'done' && XC.endSub != null) $('#es').textContent = XC.endSub + ' · ' + txt; };
+  try {
+    if (o.daily) {
+      const n = XlocalStreak();
+      if (XA.user) {
+        const r = await Xapi('/daily/score', 'POST', { score, time: t, hits: XC.hits });
+        XA.user = Object.assign(XA.user, r.user);
+        add('Daily rank #' + r.rank + ' of ' + r.of + ' · streak ' + (r.user.streak || 1) + ' 🔥');
+      } else add('Streak ' + n + ' 🔥 · log in to join the leaderboard');
+    } else if (o.code && XA.user) {
+      await Xapi('/courses/' + o.code + '/score', 'POST', { score, time: t, hits: XC.hits });
+      add('score posted to the course leaderboard');
+    }
+  } catch (e) {}
+}
+
+// ---------------- Online rooms ----------------
+const XR = { sock: null, code: '', isHost: false, you: '', lobby: null, fins: [], course: null, back: null, pending: null };
+function XloadSocketLib() {
+  return new Promise((res, rej) => {
+    if (window.io) return res();
+    const s = document.createElement('script');
+    s.src = '/socket.io/socket.io.js';
+    s.onload = () => window.io ? res() : rej(new Error('Online server library missing.'));
+    s.onerror = () => rej(new Error('Cannot reach the Contrail server. Online rooms need the game to be opened from your server address.'));
+    document.head.appendChild(s);
+  });
+}
+async function XrtConnect() {
+  await XloadSocketLib();
+  if (XR.sock && XR.sock.connected) return XR.sock;
+  if (XR.sock) { try { XR.sock.disconnect(); } catch (e) {} XR.sock = null; }
+  const s = io({ auth: { token: XA.token || '' } });
+  XR.sock = s;
+  XrtBind(s);
+  await new Promise((res, rej) => {
+    const to = setTimeout(() => rej(new Error('Could not connect to the online server.')), 7000);
+    s.once('connect', () => { clearTimeout(to); res(); });
+  });
+  return s;
+}
+function XrtMsg(t, good) { const el = $('#rl-msg'); el.style.color = good ? '#4cc9f0' : '#ef476f'; el.textContent = t || ''; }
+function XrtBind(s) {
+  s.on('rt:error', d => XrtMsg(d.message));
+  s.on('rt:lobby', d => {
+    XR.lobby = d; XR.code = d.code; XR.isHost = d.isHost; XR.you = d.you;
+    XR.course = XR.course || null;
+    if (mode === 'course' && (state === 'run' || state === 'count')) return;
+    if ($('#rtlobby').classList.contains('on') || state === 'done' || !XR.inGameShown) { XrenderLobby(); }
+  });
+  s.on('rt:go', d => {
+    XR.fins = []; XR.inGameShown = true;
+    XstartCourse(d.course, { rt: { slots: d.slots, you: d.you, startIn: d.startIn }, laps: d.laps, planeIdx: pi, id: 'rt_' + d.course.name, back: () => { XR.sock && XR.sock.emit('rt:leave'); XR.code = ''; XR.lobby = null; XR.inGameShown = false; XopenHub(d.course.kind === 'race' ? 'race' : 'obstacle'); } });
+  });
+  s.on('rt:p', arr => {
+    if (mode !== 'course' || !XC.opt || !XC.opt.rt) return;
+    for (const a of arr) {
+      if (a[0] === XR.you) continue;
+      const r = racers.find(q => q.netId === a[0]);
+      if (!r) continue;
+      r.net = { x: a[1], y: a[2], a: a[3], v: a[4], alt: a[5], ab: a[8], at: performance.now() };
+      r.next = Math.min(a[6], Math.max(0, course.length - 1)); r.lap = a[7];
+      if (a[10] >= 0 && !r.fin) r.fin = a[10];
+    }
+  });
+  s.on('rt:fin', d => { XR.fins.push(d); XrtStandings(); });
+  s.on('rt:results', d => { XR.fins = d.results.filter(r => r.time != null); XrtStandings(true, d.results); });
+  s.on('rt:left', d => { const r = racers.find(q => q.netId === d.id); if (r && mode === 'course') { r.x = r.y = 1e7; r.left = true; } });
+  s.on('disconnect', () => { if (mode !== 'course') XrtMsg('Disconnected from the online server.'); });
+}
+function XrtStandings(final, results) {
+  if (mode !== 'course' || state !== 'done' || !XC.opt || !XC.opt.rt) return;
+  const list = (results || XR.fins).slice().sort((a, b) => (a.time == null) - (b.time == null) || a.time - b.time);
+  $('#es').textContent = XC.endSub + '  |  ' + (final ? 'FINAL: ' : 'Standings: ') + list.map((r, i) => (i + 1) + '. ' + r.name + ' ' + (r.time == null ? 'DNF' : fmt(r.time))).join('  ');
+}
+function XmyName() { return XA.user ? XA.user.username : ($('#rl-name').value.trim() || ld('ct_callsign', 'Pilot')).slice(0, 16); }
+function XopenRtLobby(hostCourse, back) {
+  XR.back = back || (() => XopenHub(XH.kind));
+  XR.pending = hostCourse || null;
+  $('#rl-name').value = XA.user ? XA.user.username : ld('ct_callsign', 'Viper');
+  $('#rl-name').disabled = !!XA.user;
+  XrtMsg('');
+  XR.lobby = null;
+  show('rtlobby');
+  XrenderLobby();
+  if (hostCourse) XrtHost(hostCourse);
+}
+async function XrtHost(course) {
+  XrtMsg('Connecting…', true);
+  try {
+    const s = await XrtConnect();
+    if (!XA.user) sv('ct_callsign', XmyName());
+    s.emit('rt:create', { name: XmyName(), plane: pi, course, laps: course.laps });
+    XrtMsg('');
+  } catch (e) { XrtMsg(e.message); }
+}
+async function XrtJoin() {
+  const code = $('#rl-code').value.trim().toUpperCase();
+  if (code.length < 4) { XrtMsg('Enter the room code your friend gave you.'); return; }
+  XrtMsg('Connecting…', true);
+  try {
+    const s = await XrtConnect();
+    if (!XA.user) sv('ct_callsign', XmyName());
+    s.emit('rt:join', { code, name: XmyName(), plane: pi });
+    XrtMsg('');
+  } catch (e) { XrtMsg(e.message); }
+}
+function XrenderLobby() {
+  const L = XR.lobby;
+  $('#rl-setup').style.display = L ? 'none' : '';
+  $('#rl-room').style.display = L ? '' : 'none';
+  $('#rl-title').textContent = 'Online Race Room';
+  $('#rl-sub').textContent = L ? ('Course: ' + L.course.name + ' · ' + L.course.gates + ' gates') : 'Join a friend\'s room with the code they share, or host one from a course\'s page (pick a course → HOST ONLINE).';
+  if (!L) return;
+  $('#rl-code-disp').textContent = L.code;
+  $('#rl-roster').innerHTML = L.players.map(p => '<div>✈ ' + esc(p.name) + (p.id === L.you ? ' <span class="pvp-tag">YOU</span>' : '') + (p.dev ? ' <span class="pvp-tag" style="background:rgba(255,209,102,.25);color:#ffd166">DEV</span>' : '') + '</div>').join('');
+  const isRace = XR.lobby.course.kind === 'race';
+  $('#rl-host').style.display = L.isHost ? '' : 'none';
+  $('#rl-wait').style.display = L.isHost ? 'none' : '';
+  $('#rl-laps-l').style.display = (L.isHost && isRace) ? '' : 'none';
+  $('#rl-laps').value = String(L.laps);
+  const done = L.status !== 'lobby';
+  $('#rl-status').textContent = L.status === 'lobby' ? (L.players.length + ' / ' + L.max + ' pilots in the room') : 'Race finished — waiting for the host to start a rematch…';
+  $('#rl-start').textContent = 'START RACE (' + L.players.length + ' PILOT' + (L.players.length === 1 ? '' : 'S') + ')';
+  $('#rl-start').disabled = L.players.length < 2;
+}
+function XrtLeave() { if (XR.sock) XR.sock.emit('rt:leave'); XR.lobby = null; XR.code = ''; XR.inGameShown = false; }
+
+// ---------------- Wiring ----------------
+function Xquit() {
+  if (mode !== 'course') return false;
+  const o = XC.opt || {};
+  if (o.rt && XR.sock) { XR.sock.emit('rt:leave'); XR.lobby = null; XR.code = ''; XR.inGameShown = false; }
+  const back = o.back;
+  XC.cd = null;
+  attract(); menus();
+  if (back) back(); else show('modes');
+  return true;
+}
+function XretryCourse() {
+  const o = XC.opt || {};
+  if (o.rt) {
+    if (XR.isHost && XR.sock) XR.sock.emit('rt:rematch');
+    XR.inGameShown = false;
+    show('rtlobby'); XrenderLobby();
+    return;
+  }
+  XstartCourse(XC.cd, o);
+}
+function XdailyTag() { return (XA.user ? 'Streak ' + (XA.user.streak || 0) + ' 🔥 · ' : '') + 'A new challenge every day'; }
+
+$('#home-acct').addEventListener('click', () => { XauMode('login'); show('auth'); XupdateAccountUI(); });
+$('#home-daily').addEventListener('click', XopenDaily);
+$('#au-tab-login').addEventListener('click', () => XauMode('login'));
+$('#au-tab-signup').addEventListener('click', () => XauMode('signup'));
+$('#au-go').addEventListener('click', XauGo);
+$('#au-pass').addEventListener('keydown', e => { if (e.key === 'Enter') XauGo(); });
+$('#au-dev').addEventListener('change', e => { $('#au-devpw').style.display = e.target.checked ? '' : 'none'; });
+$('#au-logout').addEventListener('click', () => { XsetUser(null, null); $('#au-sub').textContent = 'Log in to save courses, post daily-challenge scores and keep your streak.'; });
+$('#ch-new').addEventListener('click', () => XopenBuilder(XH.kind, null, {}));
+$('#ch-join').addEventListener('click', () => XopenRtLobby(null, () => XopenHub(XH.kind)));
+document.querySelectorAll('[data-ht]').forEach(b => b.addEventListener('click', () => XhubTab(b.dataset.ht)));
+$('#ch-list').addEventListener('click', e => { const b = e.target.closest('[data-cx]'); if (b) XopenDetail(XH.list[+b.dataset.cx]); });
+$('#ch-load').addEventListener('click', async () => {
+  const code = $('#ch-code').value.trim().toUpperCase();
+  if (code.length < 4) { $('#ch-msg').style.color = '#ef476f'; $('#ch-msg').textContent = 'Enter a 6-character course code.'; return; }
+  try {
+    const r = await Xapi('/courses/' + code);
+    XD.top = r.top || [];
+    XopenDetail({ id: 'srv_' + code, code, kind: r.course.kind, name: r.course.name, author: r.course.author, data: r.course.data });
+  } catch (e) { $('#ch-msg').style.color = '#ef476f'; $('#ch-msg').textContent = e.message; }
+});
+$('#cd-play').addEventListener('click', XplayDetail);
+$('#cd-back').addEventListener('click', () => XopenHub(XD.rec ? (XD.rec.kind === 'race' ? 'race' : 'obstacle') : XH.kind));
+$('#cd-host').addEventListener('click', () => { if (XD.data) XopenRtLobby(Xclone(XD.data), () => { show('cdetail'); XrenderDetail(); }); });
+$('#cd-edit').addEventListener('click', () => XopenBuilder(XD.rec.kind, XD.data, { id: XD.rec.local ? XD.rec.id : undefined, code: XD.rec.code }));
+$('#cd-del').addEventListener('click', async () => {
+  const rec = XD.rec;
+  if (!confirm('Delete "' + (rec.name || XD.data.name) + '"? This cannot be undone.')) return;
+  try {
+    if (rec.code && (rec.mine || (XA.user && XA.user.dev))) await Xapi('/courses/' + rec.code, 'DELETE');
+    if (rec.local) XdelLocal(rec.id);
+    XopenHub(rec.kind === 'race' ? 'race' : 'obstacle');
+  } catch (e) { $('#cd-msg').style.color = '#ef476f'; $('#cd-msg').textContent = e.message; }
+});
+$('#cd-share').addEventListener('click', async () => {
+  try {
+    const r = await Xapi('/courses', 'POST', { data: XD.data, kind: XD.data.kind, public: true });
+    XD.rec.code = r.code; XsaveLocal({ id: XD.rec.id, kind: XD.rec.kind, name: XD.rec.name, data: XD.data, code: r.code, at: Date.now() });
+    $('#cd-msg').style.color = '#4cc9f0'; $('#cd-msg').textContent = 'Published! Share code: ' + r.code;
+    XrenderDetail(); XrenderBoard();
+  } catch (e) { $('#cd-msg').style.color = '#ef476f'; $('#cd-msg').textContent = e.message; }
+});
+$('#dy-play').addEventListener('click', XplayDaily);
+$('#dy-make').addEventListener('click', () => {
+  const d = XDY.ch ? Xclone(XDY.ch) : null;
+  const date = $('#dy-setdate').value || XDY.date;
+  XopenBuilder('daily', d && date === XDY.date ? d : null, { date });
+});
+$('#dy-setdate').value = todayUTC();
+$('#dy-revert').addEventListener('click', async () => {
+  const date = $('#dy-setdate').value || XDY.date;
+  if (!confirm('Remove the custom challenge for ' + date + '? That day will use the automatic challenge and its leaderboard resets.')) return;
+  try { await Xapi('/daily?date=' + date, 'DELETE'); $('#dy-msg').style.color = '#4cc9f0'; $('#dy-msg').textContent = 'Reverted ' + date + ' to the automatic challenge.'; XopenDaily(); }
+  catch (e) { $('#dy-msg').style.color = '#ef476f'; $('#dy-msg').textContent = e.message; }
+});
+$('#rl-join').addEventListener('click', XrtJoin);
+$('#rl-code').addEventListener('keydown', e => { if (e.key === 'Enter') XrtJoin(); });
+$('#rl-back').addEventListener('click', () => { XrtLeave(); const b = XR.back; if (b) b(); else show('modes'); });
+$('#rl-start').addEventListener('click', () => XR.sock && XR.sock.emit('rt:start'));
+$('#rl-laps').addEventListener('change', e => XR.sock && XR.sock.emit('rt:settings', { laps: +e.target.value }));
+$('#rl-copy').addEventListener('click', () => { if (XR.code && navigator.clipboard) { navigator.clipboard.writeText(XR.code); $('#rl-copy').textContent = 'COPIED!'; setTimeout(() => { $('#rl-copy').textContent = 'COPY CODE'; }, 1400); } });
+XauMode('login');
+XrefreshMe();
+
 
 let last = 0;
 function loop(ts) {
