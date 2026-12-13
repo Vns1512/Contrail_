@@ -1,4 +1,4 @@
-# Contrail 2.0 – what changed
+# Contrail 2.2 – what changed
 
 Files in this zip (replace your old ones): `index.html`, `server.js`, `package.json`.
 Run: `npm install` then `npm start` (Node 18+). Open the game from the server address (not by double-clicking the file) – accounts, daily challenge, shared courses and online rooms all need the server.
@@ -29,3 +29,42 @@ Run: `npm install` then `npm start` (Node 18+). Open the game from the server ad
 - Added a link to the legal section on the home screen.
 - Daily-challenge publishing now refreshes the account from the server first. If developer privileges are missing or locked, it opens the account screen and explains how to unlock the correct account. API errors retain their HTTP status for clearer handling.
 - The legal text is a starter template, not legal advice. Complete all square-bracket placeholders and have a parent/guardian or UK legal/privacy adviser review it before public launch. Verify the live deployment and every third-party provider.
+
+
+## 2.1: new game modes that bring players back
+Play menu → **Endless Run**, **Weekly Gauntlet**, **Ghost Chase**. Cards and screens show live countdowns to the next daily/weekly reset.
+
+1. **Endless Run.** Gates never stop; a clock counts down and every gate adds time. Chain gates within ~5 s for combo points (up to ×8), boost gates give a bonus, pylons and walls appear as you go (a hit costs 2.5 s and your combo). *Today's Run* is the same seeded course for everyone (Falcon only) with a daily leaderboard and an all-time Hall of Fame; *Practice* is a random course in your hangar aircraft.
+2. **Weekly Gauntlet.** One long, hard course (about 18-24 gates, pylons, walls, targets) generated from the ISO week, with a weekly leaderboard. Resets Monday 00:00 UTC.
+3. **Ghost Chase.** Every finished run is recorded. Race a see-through ghost of your best run, or of the *champion* (fastest run on the daily challenge, weekly gauntlet or a published course). Ghost choices also appear on the Daily, Weekly and course screens; the Ghost Chase screen lists everything in one place.
+4. Smaller extras: daily/weekly reset countdowns; the legal page now mentions ghost replays and the new scores.
+
+New server endpoints: `GET/POST /api/endless`, `/api/endless/score`, `/api/weekly`, `/api/weekly/score`, `GET /api/ghost/:key`, `POST /api/ghost`. Ghost data lives in the same `DATA_DIR` database (old daily/weekly ghosts are pruned automatically). Scores and ghosts are reported by the player's browser, so there is no anti-cheat. Reminder: set `DATA_DIR` to a persistent disk on Render or this data is lost on restart.
+
+
+## 2.2: Supabase accounts, traffic numbers, username safety
+
+### One-time Supabase setup (about 10 minutes)
+1. Go to supabase.com, create a free project (pick a region near your players, e.g. London).
+2. In the project open **SQL Editor → New query**, paste the whole of `supabase/schema.sql` and press **Run**. This creates the tables `accounts` and `page_views` plus ready-made views `traffic_daily`, `traffic_referrers` and `signups_daily`, and locks them so only your game server can read them.
+3. Open **Project Settings → API**. Copy the **Project URL** and the **service_role** key (the secret one, NOT the anon/public key).
+4. On Render open your service → **Environment** and add `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` (keep `DEV_PASSWORD` too if you set one). Redeploy.
+5. Check the Render logs for `[supabase] accounts ready: N` (or open `/health`: it should say `"accounts":"supabase"`).
+
+**Keep the service_role key secret.** It can read every account. Only put it in Render's environment settings, never in the game page or in GitHub.
+
+### What lives where
+- **accounts table:** usernames, password hashes (never plain passwords), developer flag, streak, XP, best Endless score. The server loads accounts into memory at start-up and writes every change back, so accounts now survive Render restarts and redeploys. Accounts that still exist in an old local `db.json` are copied into Supabase automatically the first time the server starts with Supabase turned on.
+- **Traffic (table Editor → `traffic_daily`):** each time someone loads the game page (or the legal page) one row is added to `page_views` (day, page, mobile/desktop, referring site, anonymous daily visitor code, country if your host supplies it). One visit per person per page per 30 minutes is counted; bots and health checks are ignored; no IP address is stored. Rows older than 90 days are deleted automatically. Open `traffic_daily` for visits and unique visitors per day, `traffic_referrers` for where people come from, `signups_daily` for new accounts per day.
+- Traffic counting only runs when Supabase is configured.
+- **Still in the local file (`DATA_DIR`):** courses, daily/weekly challenges, scores, leaderboards and ghosts. Keep a persistent disk for those, or ask for them to be moved to Supabase next.
+
+### Username / name safety
+- New usernames are checked on the server (`moderation.js`, using the `obscenity` list plus extra hate/self-harm/child-safety terms, leetspeak and `f_u_c_k`-style tricks): rude words, reserved names like *admin* or *Contrail staff*, and phone numbers are refused with a friendly message. Normal words such as *cockpit*, *Scunthorpe*, *skyscraper* or *Sussex* are allowed.
+- The same filter replaces rude/personal **guest callsigns** in online rooms with "Pilot N" and rejects published **course names, descriptions and daily-challenge text** that are rude or contain phone numbers, e-mail addresses or links.
+- Add your own blocked words on Render with `BLOCKED_WORDS=word1,word2`.
+- No filter is perfect, so keep an eye on the leaderboards. On start-up the server logs any *existing* usernames that would not pass the filter.
+- Not covered: the callsign in the peer-to-peer **PvP arena** (it never touches the server).
+
+### Legal
+`legal.html` now describes Supabase, the anonymous visit counting (no cookies), the 90-day retention and name screening. New placeholder to fill in: **[Insert Supabase project region]**. Still a starter template, not legal advice.

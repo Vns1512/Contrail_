@@ -341,6 +341,13 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
   #b-params input[type=range]{width:90px}
 }
 
+.grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:rgba(9,22,38,.85);border:2px solid #31516d;border-radius:12px;padding:10px 12px}
+.grow .gi{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0}
+.grow .gi b{font-size:15px}.grow .gi span{font-size:12px;color:var(--mut)}
+.grow .gb{display:flex;gap:6px;flex-wrap:wrap}
+.grow .gb .btn{min-width:0;padding:6px 10px;font-size:11px}
+.grow .gb .btn[disabled]{opacity:.4;cursor:not-allowed}
+
 </style>
 </head>
 <body>
@@ -523,6 +530,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
     <input class="pvp-in" id="au-pass" type="password" maxlength="64" placeholder="PASSWORD" autocomplete="current-password" style="text-transform:none">
     <label class="au-chk"><input type="checkbox" id="au-dev"> <span id="au-dev-lbl">Developer login (unlock developer perks)</span></label>
     <input class="pvp-in" id="au-devpw" type="password" maxlength="40" placeholder="DEVELOPER PASSWORD" autocomplete="off" style="display:none;text-transform:none">
+    <div class="au-msg" id="au-note"></div>
     <div class="au-msg" id="au-msg"></div>
     <button class="btn p" id="au-go">LOG IN</button>
   </div>
@@ -563,6 +571,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
       <label class="au-sel">AI skill <select class="pvp-in" id="cd-diff"><option value="0">Rookie</option><option value="1" selected>Pro</option><option value="2">Ace</option></select></label>
       <label class="au-sel" id="cd-laps-l">Laps <select class="pvp-in" id="cd-laps"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
     </div>
+    <label class="au-sel" style="align-items:center">Ghost <select class="pvp-in" id="cd-ghost" style="min-width:230px"></select></label>
     <div class="pvp-row"><button class="btn p" id="cd-play">FLY</button><button class="btn" id="cd-host">HOST ONLINE (FRIENDS)</button></div>
     <div class="pvp-row" id="cd-manage"><button class="btn sm" id="cd-edit">EDIT</button><button class="btn sm" id="cd-share">PUBLISH ONLINE</button><button class="btn sm" id="cd-del">DELETE</button></div>
     <div class="pvp-roster" id="cd-board" style="width:100%;box-sizing:border-box"></div>
@@ -606,6 +615,8 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
     <ul id="dy-goals" style="text-align:left;margin:6px auto;padding-left:20px;font-size:13.5px;line-height:1.5"></ul>
     <div id="dy-me" style="font-size:13.5px"></div>
   </div>
+  <div id="dy-reset" style="color:#ffd166;font-weight:700;font-size:13px">New daily challenge in --</div>
+  <label class="au-sel">Ghost <select class="pvp-in" id="dy-ghost" style="min-width:230px"></select></label>
   <button class="btn p" id="dy-play">PLAY TODAY'S CHALLENGE</button>
   <div class="pvp-panel pvp-roster" id="dy-board" style="width:min(460px,92vw);box-sizing:border-box"></div>
   <div class="pvp-panel" id="dy-dev" style="display:none;border-color:#ffd166">
@@ -655,6 +666,49 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
   </div>
 </div>
 
+<!-- ===== Endless Run ===== -->
+<div class="scr dim" id="endless">
+  <h2>Endless Run</h2>
+  <div class="pvp-panel" style="text-align:center">
+    <p style="margin:0;color:#c9dcef;font-size:13.5px">Gates keep coming and the clock keeps ticking. Every gate adds time; chain gates quickly for combo points (up to ×8). Hitting an obstacle costs 2.5 s and your combo. How long can you last?</p>
+    <div id="en-reset" style="color:#ffd166;font-weight:700;font-size:13px;margin-top:8px">New daily run in --:--:--</div>
+    <div id="en-me" style="font-size:13.5px;margin-top:6px"></div>
+  </div>
+  <div class="pvp-row"><button class="btn p" id="en-daily">TODAY'S RUN (LEADERBOARD)</button><button class="btn" id="en-practice">PRACTICE RUN</button></div>
+  <div style="color:var(--mut);font-size:12px;max-width:460px;text-align:center">Today's run is the same for everyone and always flown in the Falcon. Practice uses your hangar aircraft and a random course.</div>
+  <div class="pvp-panel pvp-roster" id="en-board" style="width:min(460px,92vw);box-sizing:border-box"></div>
+  <div class="pvp-panel pvp-roster" id="en-hall" style="width:min(460px,92vw);box-sizing:border-box"></div>
+  <div class="au-msg" id="en-msg"></div>
+  <button class="btn" data-go="modes">BACK</button>
+</div>
+
+<!-- ===== Weekly Gauntlet ===== -->
+<div class="scr dim" id="weekly">
+  <h2>Weekly Gauntlet</h2>
+  <div class="pvp-panel" style="text-align:center">
+    <div id="wk-date" style="color:var(--mut);font-size:12.5px"></div>
+    <div id="wk-name" style="font-size:24px;font-weight:800;letter-spacing:.03em"></div>
+    <div id="wk-desc" style="color:#c9dcef;font-size:13.5px"></div>
+    <ul id="wk-goals" style="text-align:left;margin:6px auto;padding-left:20px;font-size:13.5px;line-height:1.5"></ul>
+    <div id="wk-reset" style="color:#ffd166;font-weight:700;font-size:13px">Gauntlet resets in --</div>
+    <div id="wk-me" style="font-size:13.5px;margin-top:6px"></div>
+  </div>
+  <label class="au-sel">Ghost <select class="pvp-in" id="wk-ghost" style="min-width:230px"></select></label>
+  <button class="btn p" id="wk-play">FLY THE GAUNTLET</button>
+  <div class="pvp-panel pvp-roster" id="wk-board" style="width:min(460px,92vw);box-sizing:border-box"></div>
+  <div class="au-msg" id="wk-msg"></div>
+  <button class="btn" data-go="modes">BACK</button>
+</div>
+
+<!-- ===== Ghost Chase ===== -->
+<div class="scr dim" id="ghosts">
+  <h2>Ghost Chase</h2>
+  <p style="max-width:480px;text-align:center">Every run you finish is recorded. Race a see-through copy of your best run — or of the champion's — and try to beat it.</p>
+  <div class="au-msg" id="gc-msg"></div>
+  <div id="gc-list" style="display:flex;flex-direction:column;gap:8px;width:min(560px,94vw)"></div>
+  <button class="btn" data-go="modes">BACK</button>
+</div>
+
 <!-- Guided Tutorial Overlay -->
 <div id="tut" aria-live="polite">
   <div id="tutSpot"></div>
@@ -699,6 +753,9 @@ const MODES = {
   daily:    { n: 'Daily Challenge', d: 'A fresh obstacle challenge every day. Beat the leaderboard and build a streak.' },
   draw:     { n: 'Draw Race',   d: 'Draw your own race path on the map. Race smart AI pilots or friends online.' },
   obstacle: { n: 'Obstacle Courses', d: 'Build courses with gates, pylons, walls and targets. Fly them solo, vs AI or with friends.' },
+  endless:  { n: 'Endless Run', d: 'Gates never stop and the clock keeps ticking. Chain combos, climb the daily leaderboard and the hall of fame.' },
+  weekly:   { n: 'Weekly Gauntlet', d: 'One long, brutal course that lasts a whole week. Resets every Monday.' },
+  ghost:    { n: 'Ghost Chase', d: 'Race a see-through replay of your best run or the champion. Beat your own record.' },
   race:     { n: 'Air Race',    d: 'Three high-speed laps around the sky circuit against five rival pilots.', gates: 'loop', laps: 3, ai: 5 },
   trial:    { n: 'Time Trial',  d: 'Fly solo at supersonic speeds and chase your personal best lap record.', gates: 'loop', laps: 3, ai: 0 },
   sprint:   { n: 'Sprint',      d: 'All-out drag run through 14 gates. Beat three rivals to the finish line.', gates: 'line', laps: 1, ai: 3 },
@@ -1395,6 +1452,7 @@ function step(r, dt) {
       return;
     }
     r.next++;
+    if (mode === 'course' && XC.endless && r === me) XonGate(G);
     if (r.next >= course.length) {
       r.next = 0;
       r.lap++;
@@ -4284,6 +4342,7 @@ function draw(dt = 1 / 60) {
     }
     const obj = pR[i], ud = obj.userData;
     ud.mat.color.set(r.col);
+    Xghostfx(obj, !!r.ghost);
     obj.position.set(r.x, 0, r.y);
     obj.rotation.y = -r.a;
 
@@ -5028,6 +5087,8 @@ function menus() {
       tag = 'Stars Earned: ' + totalStars + ' / ' + (MISSIONS.length * 3);
     } else if (k === 'daily') {
       tag = XdailyTag();
+    } else if (k === 'endless' || k === 'weekly' || k === 'ghost') {
+      tag = XmodesTags()[k];
     } else if (k === 'draw') {
       tag = 'Draw tracks · Smart AI · Online';
     } else if (k === 'obstacle') {
@@ -5092,6 +5153,9 @@ document.addEventListener('click', e => {
     else if (c.dataset.m === 'free') { showLaunch(); }
     else if (c.dataset.m === 'pvp') { openPvpLobby(); }
     else if (c.dataset.m === 'daily') { XopenDaily(); }
+    else if (c.dataset.m === 'endless') { XopenEndless(); }
+    else if (c.dataset.m === 'weekly') { XopenWeekly(); }
+    else if (c.dataset.m === 'ghost') { XopenGhosts(); }
     else if (c.dataset.m === 'draw') { XopenHub('race'); }
     else if (c.dataset.m === 'obstacle') { XopenHub('obstacle'); }
     else start(c.dataset.m);
@@ -5306,6 +5370,7 @@ function XstartCourse(cdIn, opt) {
   clearEntities();
   t = 0; score = 0; wave = 0; wt = 0; serviceCooldown = 0;
   XC.cd = cdat; XC.opt = opt; XC.hits = 0; XC.done = false; XC.netT = 0;
+  XC.endless = false; XC.rec = []; XC.recT = 0;
   $('#tc').style.display = touch ? 'flex' : 'none';
   $('#freebar').style.display = 'none';
   $('#pause-free').style.display = 'none';
@@ -5364,6 +5429,7 @@ function XstartCourse(cdIn, opt) {
       racers.push(r);
     }
   }
+  XaddGhost(opt);
   me.gatesDone = !course.length;
   me.pen = 0;
   state = 'count';
@@ -5389,6 +5455,7 @@ function XupdCourse(dt) {
   if (state === 'run') {
     t += dt;
     for (const r of racers) {
+      if (r.ghost) { XghostStep(r, dt); continue; }
       if (r.remote) { XremoteStep(r, dt); continue; }
       step(r, dt);
       if (state !== 'run') break;
@@ -5396,6 +5463,8 @@ function XupdCourse(dt) {
     }
     if (state === 'run') {
       if (XC.hasTargets) handleWeaponsAndCombat(dt);
+      XrecStep(dt);
+      if (XC.endless) XendlessStep(dt);
       XcheckDone();
       const g = XC.cd.goal;
       if (state === 'run' && g.timeLimit && t >= g.timeLimit) Xfail('TIME EXPIRED', 'You needed to finish within ' + g.timeLimit + ' seconds.');
@@ -5447,7 +5516,8 @@ function XobstStep(r, dt) {
       r.inv = 1.1;
       r.v *= .45;
       spark(r.x, r.y, '#ff6b6b', 14, 240);
-      if (r === me) {
+      if (r === me && XC.endless) { XendlessHit(); }
+      else if (r === me) {
         XC.hits++;
         cam.shake = Math.max(cam.shake, 16);
         msg('OBSTACLE HIT  +3s', 1000, 'Hits: ' + XC.hits + (XC.cd.goal.maxHits >= 0 ? ' / ' + XC.cd.goal.maxHits + ' allowed' : ''));
@@ -5483,7 +5553,7 @@ function XfinishCourse() {
   state = 'done';
   XC.done = true;
   const o = XC.opt || {};
-  const bk = 'ct_cb_' + (o.daily ? 'daily_' + (o.date || '') : (o.id || o.code || XC.cd.name));
+  const bk = 'ct_cb_' + (o.daily ? 'daily_' + (o.date || '') : (o.weekly ? 'weekly_' + (o.week || '') : (o.id || o.code || XC.cd.name)));
   const best = ld(bk, 1e9);
   const pb = sco < best;
   if (pb) sv(bk, +sco.toFixed(2));
@@ -5491,11 +5561,14 @@ function XfinishCourse() {
   const place = 1 + others.filter(r => r.fin && r.fin < sco).length;
   const solo = others.length === 0;
   const pen = XC.hits ? ' (+' + (XC.hits * 3) + 's for ' + XC.hits + ' hit' + (XC.hits === 1 ? '' : 's') + ')' : '';
-  const title = solo ? 'COURSE COMPLETE' : (place === 1 ? '1st · YOU WIN!' : ordinal(place) + ' PLACE');
-  XC.endSub = 'Time ' + fmt(sco) + pen + ' · Best ' + fmt(Math.min(best, sco)) + (pb && best < 1e9 ? ' · NEW PERSONAL BEST!' : '');
+  const gh = racers.find(r => r.ghost);
+  let title = solo ? 'COURSE COMPLETE' : (place === 1 ? '1st · YOU WIN!' : ordinal(place) + ' PLACE');
+  if (gh && others.length === 1) title = sco < gh.ghostScore ? 'GHOST BEATEN!' : 'THE GHOST WINS';
+  XC.endSub = 'Time ' + fmt(sco) + pen + ' · Best ' + fmt(Math.min(best, sco)) + (pb && best < 1e9 ? ' · NEW PERSONAL BEST!' : '') + (gh ? ' · Ghost ' + fmt(gh.ghostScore) : '');
   end(title, XC.endSub);
   if (o.rt && XR.sock) XR.sock.emit('rt:fin', { time: sco });
   XsubmitScore(sco, o);
+  XsaveGhost(sco, o);
 }
 function Xfail(title, why) {
   if (state === 'done') return;
@@ -5548,7 +5621,7 @@ function aiControl(r, dt) {
   }
   // keep clear of other aircraft
   for (const o of racers) {
-    if (o === r) continue;
+    if (o === r || o.ghost) continue;
     const dx = o.x - r.x, dy = o.y - r.y;
     const along = dx * ca + dy * sa, side = -dx * sa + dy * ca;
     if (along > 0 && along < 300 && Math.abs(side) < 110 && Math.abs((o.alt || ALT) - ralt) < 120) avoid -= Math.sign(side || 1) * .7;
@@ -5590,38 +5663,14 @@ function XstripeTexture() {
   stripeTex.wrapS = stripeTex.wrapT = THREE.RepeatWrapping;
   return stripeTex;
 }
-function Xsync() {
-  if (obstSrc === obst && obstMeshes.length === obst.length) return;
-  obstMeshes.forEach(o => { sc.remove(o); o.traverse(c => { if (c.geometry) c.geometry.dispose(); if (c.material && c.material.map && c.material.map !== stripeTex) c.material.map.dispose(); if (c.material) c.material.dispose(); }); });
-  obstMeshes = []; obstSrc = obst;
-  for (const o of obst) {
-    let m;
-    if (o.k === 'p') {
-      const tex = XstripeTexture().clone(); tex.needsUpdate = true; tex.repeat.set(1, Math.max(1, o.h / 90));
-      m = new THREE.Mesh(new THREE.CylinderGeometry(o.r, o.r * 1.08, o.h, 18), new THREE.MeshLambertMaterial({ map: tex }));
-      m.position.set(o.x, o.h / 2, o.y);
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(o.r * .5, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
-      cap.position.y = o.h / 2 + o.r * .3; m.add(cap);
-    } else {
-      const len = Math.hypot(o.x2 - o.x1, o.y2 - o.y1) + 40;
-      const tex = XstripeTexture().clone(); tex.needsUpdate = true; tex.repeat.set(Math.max(1, len / 90), 1);
-      tex.rotation = Math.PI / 2;
-      m = new THREE.Mesh(new THREE.BoxGeometry(len, o.h, 28), new THREE.MeshLambertMaterial({ color: 0xff8a3d }));
-      m.position.set((o.x1 + o.x2) / 2, o.h / 2, (o.y1 + o.y2) / 2);
-      m.rotation.y = -Math.atan2(o.y2 - o.y1, o.x2 - o.x1);
-      const top = new THREE.Mesh(new THREE.BoxGeometry(len, 8, 34), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
-      top.position.y = o.h / 2; m.add(top);
-    }
-    sc.add(m); obstMeshes.push(m);
-  }
-}
-
 // ---------------------------------------------------------------
 // HUD, arrows, minimap extras
 // ---------------------------------------------------------------
 function Xrank() { return course.length ? rank() : 1; }
 function XhudCourse() {
   const cdat = XC.cd; if (!cdat) return;
+  if (XC.endless) { XendlessHud(); return; }
+  $('#h3').style.color = '';
   const kmh = Math.round(me.v * 1.45), alt = Math.round(me.alt == null ? ALT : me.alt);
   let prog = '';
   if (course.length) {
@@ -5727,6 +5776,7 @@ function XauMode(m) {
   $('#au-go').textContent = m === 'login' ? 'LOG IN' : 'CREATE ACCOUNT';
   $('#au-dev-lbl').textContent = m === 'login' ? 'Developer login (unlock developer perks)' : 'Create a developer account';
   $('#au-msg').textContent = '';
+  $('#au-note').textContent = m === 'signup' ? 'Pick a friendly username (3-16 letters, numbers or _). Usernames are checked automatically; rude names, phone numbers and names that pretend to be the team are not allowed.' : '';
 }
 async function XauGo() {
   const msgEl = $('#au-msg');
@@ -5943,6 +5993,7 @@ function XrenderDetail() {
   $('#cd-laps-l').style.display = (isRace && d && (d.loop || d.laps > 1)) ? '' : 'none';
   if (d) $('#cd-laps').value = String(cl(d.laps || 1, 1, 5));
   $('#cd-play').disabled = !d;
+  if (d) XghostSelectFill($('#cd-ghost'), rec.code ? 'c:' + rec.code : (rec.official ? 'off:' : 'loc:') + rec.id);
   $('#cd-host').disabled = !d;
   const mineish = rec.local || rec.mine;
   $('#cd-edit').style.display = (mineish && d) ? '' : 'none';
@@ -5950,12 +6001,14 @@ function XrenderDetail() {
   $('#cd-del').style.display = (mineish || (XA.user && XA.user.dev && rec.code)) ? '' : 'none';
   $('#cd-manage').style.display = ($('#cd-edit').style.display === 'none' && $('#cd-share').style.display === 'none' && $('#cd-del').style.display === 'none') ? 'none' : '';
 }
-function XplayDetail() {
+async function XplayDetail() {
   if (!XD.data) return;
   const rec = XD.rec;
+  const gkey = rec.code ? 'c:' + rec.code : (rec.official ? 'off:' : 'loc:') + rec.id;
+  const ghost = await XresolveGhost($('#cd-ghost').value, gkey);
   XstartCourse(XD.data, {
     ai: +$('#cd-ai').value, diff: +$('#cd-diff').value, laps: +$('#cd-laps').value,
-    id: rec.id, code: rec.code, back: () => { show('cdetail'); XrenderDetail(); Xapi && rec.code && Xapi('/courses/' + rec.code).then(r => { XD.top = r.top || []; XrenderBoard(); }).catch(() => {}); }
+    id: rec.id, code: rec.code, ghostKey: gkey, ghost, back: () => { show('cdetail'); XrenderDetail(); Xapi && rec.code && Xapi('/courses/' + rec.code).then(r => { XD.top = r.top || []; XrenderBoard(); }).catch(() => {}); }
   });
 }
 
@@ -6402,6 +6455,8 @@ async function XopenDaily() {
   XDY.top = info ? info.top : []; XDY.mine = info ? info.mine : null;
   if (info && info.user) XA.user = Object.assign(XA.user || {}, info.user);
   XrenderDaily();
+  XtickLabels();
+  XghostSelectFill($('#dy-ghost'), 'daily:' + XDY.date);
   if (XA.user && XA.user.dev) XloadUpcoming();
 }
 function XrenderDaily() {
@@ -6422,9 +6477,10 @@ async function XloadUpcoming() {
     $('#dy-upcoming').innerHTML = r.list.length ? r.list.map(d => '<div>' + esc(d.date) + ' — ' + esc(d.name) + ' <span style="color:var(--mut)">(' + esc(d.setBy) + ')</span></div>').join('') : '<div style="color:var(--mut)">No challenges scheduled. Days without one use the automatic challenge.</div>';
   } catch (e) {}
 }
-function XplayDaily() {
-  const ch = XDY.ch;
-  XstartCourse(Xclone(ch), { ai: 0, daily: true, date: XDY.date, id: 'daily', planeIdx: ch.goal.plane >= 0 ? ch.goal.plane : pi, back: () => XopenDaily() });
+async function XplayDaily() {
+  const ch = XDY.ch, key = 'daily:' + XDY.date;
+  const ghost = await XresolveGhost($('#dy-ghost').value, key);
+  XstartCourse(Xclone(ch), { ai: 0, daily: true, date: XDY.date, id: 'daily', ghostKey: key, ghost, planeIdx: ch.goal.plane >= 0 ? ch.goal.plane : pi, back: () => XopenDaily() });
 }
 async function XsubmitScore(score, o) {
   const add = txt => { if (mode === 'course' && state === 'done' && XC.endSub != null) $('#es').textContent = XC.endSub + ' · ' + txt; };
@@ -6436,6 +6492,11 @@ async function XsubmitScore(score, o) {
         XA.user = Object.assign(XA.user, r.user);
         add('Daily rank #' + r.rank + ' of ' + r.of + ' · streak ' + (r.user.streak || 1) + ' 🔥');
       } else add('Streak ' + n + ' 🔥 · log in to join the leaderboard');
+    } else if (o.weekly) {
+      if (XA.user) {
+        const r = await Xapi('/weekly/score', 'POST', { score, time: t, hits: XC.hits });
+        add('Weekly rank #' + r.rank + ' of ' + r.of);
+      } else add('Log in to join the weekly leaderboard');
     } else if (o.code && XA.user) {
       await Xapi('/courses/' + o.code + '/score', 'POST', { score, time: t, hits: XC.hits });
       add('score posted to the course leaderboard');
@@ -6568,6 +6629,7 @@ function Xquit() {
 }
 function XretryCourse() {
   const o = XC.opt || {};
+  if (XC.endless) { XstartEndless(o); return; }
   if (o.rt) {
     if (XR.isHost && XR.sock) XR.sock.emit('rt:rematch');
     XR.inGameShown = false;
@@ -6576,7 +6638,7 @@ function XretryCourse() {
   }
   XstartCourse(XC.cd, o);
 }
-function XdailyTag() { return (XA.user ? 'Streak ' + (XA.user.streak || 0) + ' 🔥 · ' : '') + 'A new challenge every day'; }
+function XdailyTag() { return (XA.user ? 'Streak ' + (XA.user.streak || 0) + ' 🔥 · ' : '') + 'New challenge in ' + fmtCountdown(nextDailyMs()); }
 
 $('#home-acct').addEventListener('click', () => { XauMode('login'); show('auth'); XupdateAccountUI(); });
 $('#home-daily').addEventListener('click', XopenDaily);
@@ -6641,6 +6703,405 @@ $('#rl-laps').addEventListener('change', e => XR.sock && XR.sock.emit('rt:settin
 $('#rl-copy').addEventListener('click', () => { if (XR.code && navigator.clipboard) { navigator.clipboard.writeText(XR.code); $('#rl-copy').textContent = 'COPIED!'; setTimeout(() => { $('#rl-copy').textContent = 'COPY CODE'; }, 1400); } });
 XauMode('login');
 XrefreshMe();
+
+
+// ==========================================================
+// CONTRAIL EXTENSIONS v3: Endless Run · Weekly Gauntlet · Ghost Chase
+// ==========================================================
+function pad2(n) { return String(n).padStart(2, '0'); }
+function nextDailyMs() { const n = new Date(); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime(); }
+function nextWeeklyMs() { const n = new Date(); const d = n.getUTCDay() || 7; return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + (8 - d)) - n.getTime(); }
+function fmtCountdown(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return d ? d + 'd ' + h + 'h ' + m + 'm' : pad2(h) + ':' + pad2(m) + ':' + pad2(s % 60);
+}
+function weekIdOf(date) {
+  const t = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return t.getUTCFullYear() + '-W' + pad2(Math.ceil(((t - y0) / 864e5 + 1) / 7));
+}
+function thisWeek() { return weekIdOf(new Date()); }
+function fmtScore(n) { return Math.round(n).toLocaleString('en-GB'); }
+// live countdown labels
+function XtickLabels() {
+  const set = (id, txt) => { const e = document.getElementById(id); if (e && e.offsetParent !== null) e.textContent = txt; };
+  set('dy-reset', 'New daily challenge in ' + fmtCountdown(nextDailyMs()));
+  set('en-reset', 'New daily run in ' + fmtCountdown(nextDailyMs()));
+  set('wk-reset', 'Gauntlet resets in ' + fmtCountdown(nextWeeklyMs()));
+}
+setInterval(XtickLabels, 1000);
+
+// ---------------------------------------------------------------
+// Incremental obstacle meshes (endless runs add/remove obstacles constantly)
+// ---------------------------------------------------------------
+function XbuildObstMesh(o) {
+  let m;
+  if (o.k === 'p') {
+    const tex = XstripeTexture().clone(); tex.needsUpdate = true; tex.repeat.set(1, Math.max(1, o.h / 90));
+    m = new THREE.Mesh(new THREE.CylinderGeometry(o.r, o.r * 1.08, o.h, 18), new THREE.MeshLambertMaterial({ map: tex }));
+    m.position.set(o.x, o.h / 2, o.y);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(o.r * .5, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
+    cap.position.y = o.h / 2 + o.r * .3; m.add(cap);
+  } else {
+    const len = Math.hypot(o.x2 - o.x1, o.y2 - o.y1) + 40;
+    m = new THREE.Mesh(new THREE.BoxGeometry(len, o.h, 28), new THREE.MeshLambertMaterial({ color: 0xff8a3d }));
+    m.position.set((o.x1 + o.x2) / 2, o.h / 2, (o.y1 + o.y2) / 2);
+    m.rotation.y = -Math.atan2(o.y2 - o.y1, o.x2 - o.x1);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(len, 8, 34), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
+    top.position.y = o.h / 2; m.add(top);
+  }
+  m.userData.o = o;
+  return m;
+}
+function XdisposeMesh(m) {
+  sc.remove(m);
+  m.traverse(c => {
+    if (c.geometry) c.geometry.dispose();
+    if (c.material) { if (c.material.map && c.material.map !== stripeTex) c.material.map.dispose(); c.material.dispose(); }
+  });
+}
+function Xsync() {
+  if (obstSrc === obst && obstMeshes.length === obst.length) return;
+  obstSrc = obst;
+  if (obstMeshes.length) {
+    const live = new Set(obst);
+    obstMeshes = obstMeshes.filter(m => { if (live.has(m.userData.o)) return true; XdisposeMesh(m); return false; });
+  }
+  if (obstMeshes.length === obst.length) return;
+  const have = new Set(obstMeshes.map(m => m.userData.o));
+  for (const o of obst) {
+    if (have.has(o)) continue;
+    const m = XbuildObstMesh(o);
+    sc.add(m); obstMeshes.push(m);
+  }
+}
+
+// ---------------------------------------------------------------
+// ENDLESS RUN: endless seeded gate course, clock, combos
+// ---------------------------------------------------------------
+const XE = { R: null, g: 0, passed: 0, time: 0, score: 0, combo: 1, lastT: -99, px: 0, py: 0, pa: 0, over: false, best: 0, daily: false, date: '' };
+function XstartEndless(opt) {
+  opt = opt || {};
+  const daily = !!opt.daily, date = opt.date || todayUTC();
+  mode = 'course'; misIdx = 0;
+  clearEntities();
+  t = 0; score = 0; wave = 0; wt = 0; serviceCooldown = 0;
+  const seed = daily ? hashStr('contrail-endless-' + date) : (Math.random() * 4294967296) >>> 0;
+  const R = mulberry32(seed);
+  const sky = ['day', 'sunset', 'night'][Math.floor(R() * 3)];
+  const cdat = Xnorm({ kind: 'obstacle', name: daily ? 'Endless Run · ' + date : 'Endless Run · Practice', sky, gates: [], goal: {} });
+  XC.cd = cdat; XC.opt = Object.assign({}, opt, { daily, date }); XC.hits = 0; XC.done = false; XC.netT = 0;
+  XC.endless = true; XC.rec = []; XC.recT = 0; XC.hasTargets = false; XC.targetsTotal = 0;
+  $('#tc').style.display = touch ? 'flex' : 'none';
+  $('#freebar').style.display = 'none'; $('#pause-free').style.display = 'none'; $('#enext').style.display = 'none'; $('#pvp-board').style.display = 'none';
+  $('#h3').style.color = '';
+  msg('');
+  applySky(sky);
+  course = []; obst = []; balloons = [];
+  LAPS = 1e9;
+  const planeIdx = daily ? 0 : pi;
+  const a0 = R() * 6.283;
+  XE.R = R; XE.g = 0; XE.passed = 0; XE.time = 25; XE.score = 0; XE.combo = 1; XE.lastT = -99; XE.over = false;
+  XE.px = 0; XE.py = 0; XE.pa = a0; XE.daily = daily; XE.date = date;
+  XE.best = ld(daily ? 'ct_en_d_' + date : 'ct_en_best', 0);
+  racers = [];
+  me = mkr(0, PL[planeIdx], PL[planeIdx].col, 'You', 0, 0);
+  me.x = 0; me.y = 0; me.a = a0; me.v = 0; me.alt = Math.max(ALT, floorAt(0, 0) + 40);
+  me.gatesDone = false; me.pen = 0;
+  racers.push(me);
+  for (let i = 0; i < 9; i++) XgenGate();
+  state = 'count';
+  cd_set(3.99);
+  cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
+  setZoom(1, true);
+  $('#fire').style.display = 'none'; syncFireBtn();
+  show('hud');
+}
+function XgenGate() {
+  const R = XE.R, g = XE.g++;
+  const d = 950 + Math.min(g * 22, 720) + R() * 330;
+  let turn = (R() - .5) * (0.9 + Math.min(g * .022, .8));
+  if (Math.hypot(XE.px, XE.py) > 10500) turn = nrm(Math.atan2(-XE.py, -XE.px) - XE.pa) * .6 + (R() - .5) * .3;
+  XE.pa += turn;
+  const px = XE.px, py = XE.py;
+  XE.px += Math.cos(XE.pa) * d; XE.py += Math.sin(XE.pa) * d;
+  const amp = Math.min(g * 14, 360);
+  const alt = cl(380 + (R() - .5) * 2 * amp, 170, 950);
+  course.push({ x: XE.px, y: XE.py, rad: Math.max(125, 190 - g * 2.5), boost: g > 0 && g % 8 === 7, alt: Math.max(alt, floorAt(XE.px, XE.py) + 70), alt3d: true });
+  const mx = (px + XE.px) / 2, my = (py + XE.py) / 2, nx = -Math.sin(XE.pa), ny = Math.cos(XE.pa);
+  if (g >= 2 && R() < Math.min(.15 + g * .05, .85)) {
+    const off = (R() - .5) * 140;
+    obst.push({ k: 'p', x: mx + nx * off, y: my + ny * off, r: 55 + R() * 30, h: 380 + R() * 300, g });
+  }
+  if (g >= 6 && R() < Math.min(.12 + (g - 6) * .03, .5)) {
+    const off = (R() - .5) * 120, hl = 380;
+    obst.push({ k: 'w', x1: mx + nx * (off + hl), y1: my + ny * (off + hl), x2: mx + nx * (off - hl), y2: my + ny * (off - hl), h: 330 + R() * 120, g });
+  }
+  if (g >= 12 && R() < .5) {
+    const side = R() < .5 ? 1 : -1;
+    obst.push({ k: 'p', x: XE.px + nx * side * 270, y: XE.py + ny * side * 270, r: 60, h: 600, g });
+  }
+}
+function XonGate(G) {
+  XE.passed++;
+  XE.combo = (t - XE.lastT <= 5.5) ? Math.min(XE.combo + 1, 8) : 1;
+  XE.lastT = t;
+  const pts = 100 * XE.combo + (G.boost ? 150 : 0);
+  XE.score += pts;
+  const bonus = Math.max(2.0, 4.4 - XE.passed * .05) + (G.boost ? 2 : 0);
+  XE.time = Math.min(XE.time + bonus, 45);
+  spark(G.x, G.y, '#ffd166', 12, 240);
+  msg('+' + pts + (XE.combo > 1 ? '  ×' + XE.combo : ''), 650, '+' + bonus.toFixed(1) + 's');
+}
+function XendlessHit() {
+  XC.hits++;
+  XE.time -= 2.5; XE.combo = 1;
+  cam.shake = Math.max(cam.shake, 16);
+  msg('CRASH  −2.5s', 800, 'Combo lost');
+}
+function XendlessStep(dt) {
+  if (XE.over) return;
+  XE.time -= dt;
+  while (course.length - me.next < 9) XgenGate();
+  if (me.next > 6) { const trim = me.next - 3; course = course.slice(trim); me.next -= trim; }
+  const lowG = XE.passed - 4;
+  if (obst.length && obst[0].g < lowG) obst = obst.filter(o => o.g >= lowG);
+  if (XE.time <= 0) XendlessOver();
+}
+function XendlessOver() {
+  XE.over = true; state = 'done'; XC.done = true;
+  boom(me.x, me.y, true);
+  const key = XE.daily ? 'ct_en_d_' + XE.date : 'ct_en_best';
+  const best = ld(key, 0), nb = XE.score > best;
+  if (nb) sv(key, XE.score);
+  if (XE.daily) { const all = ld('ct_en_best', 0); if (XE.score > all) sv('ct_en_best', XE.score); }
+  XC.endSub = 'Score ' + fmtScore(XE.score) + ' · ' + XE.passed + ' gates · Best ' + fmtScore(Math.max(best, XE.score)) + (nb && best > 0 ? ' · NEW BEST!' : '');
+  end('TIME UP!', XC.endSub);
+  if (XE.daily && XA.user) {
+    Xapi('/endless/score', 'POST', { score: XE.score, gates: XE.passed }).then(r => {
+      if (mode === 'course' && state === 'done' && XC.endless) $('#es').textContent = XC.endSub + ' · Daily rank #' + r.rank + ' of ' + r.of;
+    }).catch(() => {});
+  } else if (XE.daily) $('#es').textContent = XC.endSub + ' · Log in to join the daily leaderboard';
+}
+function XendlessHud() {
+  const kmh = Math.round(me.v * 1.45), alt = Math.round(me.alt == null ? ALT : me.alt);
+  $('#h1').textContent = 'ENDLESS RUN · GATE ' + XE.passed;
+  $('#h2').textContent = kmh + ' KM/H · ALT ' + alt;
+  $('#h3').textContent = '⏱ ' + Math.max(0, XE.time).toFixed(1) + 's';
+  $('#h3').style.color = XE.time < 6 ? '#ef476f' : '';
+  $('#objbar').textContent = 'SCORE ' + fmtScore(XE.score) + '  ·  ×' + XE.combo + ' COMBO  ·  BEST ' + fmtScore(Math.max(XE.best, XE.score));
+}
+async function XopenEndless() {
+  show('endless');
+  XtickLabels();
+  $('#en-msg').textContent = '';
+  let info = null;
+  try { info = await Xapi('/endless'); } catch (e) { $('#en-msg').style.color = '#8fb0cc'; $('#en-msg').textContent = 'Offline mode: scores stay on this device.'; }
+  const date = info ? info.today : todayUTC();
+  XE.date = date;
+  const mine = info && info.mine ? info.mine.score : ld('ct_en_d_' + date, 0);
+  $('#en-me').innerHTML = 'Your best today: <b>' + (mine ? fmtScore(mine) : '—') + '</b> · All-time best: <b>' + fmtScore(Math.max(ld('ct_en_best', 0), info && info.best || 0)) + '</b>' + (XA.user ? '' : '<br><span style="color:var(--mut);font-size:12px">Log in to join the leaderboards.</span>');
+  const row = (t, i) => '<div>' + (i + 1) + '. ' + esc(t.user) + ' — ' + fmtScore(t.score) + (t.gates ? ' <span style="color:var(--mut)">(' + t.gates + ' gates)</span>' : '') + '</div>';
+  $('#en-board').innerHTML = '<b>Today\'s top runs</b>' + (info && info.top.length ? info.top.map(row).join('') : '<div style="color:var(--mut)">No runs yet today — be first!</div>');
+  $('#en-hall').innerHTML = '<b>Hall of fame (all-time)</b>' + (info && info.allTime.length ? info.allTime.map(row).join('') : '<div style="color:var(--mut)">Empty</div>');
+}
+
+// ---------------------------------------------------------------
+// WEEKLY GAUNTLET
+// ---------------------------------------------------------------
+function XweeklyCourse(week) {
+  const R = mulberry32(hashStr('contrail-weekly-' + week));
+  let x = (R() - .5) * 7000, y = (R() - .5) * 7000, a = R() * 6.283;
+  const gts = [], pylons = [], walls = [], targets = [];
+  const n = 18 + Math.floor(R() * 7);
+  let len = 0;
+  for (let i = 0; i < n; i++) {
+    a += (R() - .5) * 1.5;
+    if (Math.hypot(x, y) > 9500) a = Math.atan2(-y, -x) + (R() - .5) * .5;
+    const d = 1200 + R() * 900, px = x, py = y;
+    x += Math.cos(a) * d; y += Math.sin(a) * d; len += d;
+    gts.push({ x, y, alt: 200 + Math.floor(R() * 12) * 70, rad: 130 + Math.floor(R() * 4) * 15, boost: i % 6 === 4 });
+    if (i) {
+      const mx = (px + x) / 2, my = (py + y) / 2, nx = -Math.sin(a), ny = Math.cos(a), off = (R() - .5) * 150;
+      pylons.push({ x: mx + nx * off, y: my + ny * off, r: 55 + Math.floor(R() * 4) * 8, h: 420 + Math.floor(R() * 6) * 70 });
+      if (R() < .5) { const hl = 430; walls.push({ x1: mx + nx * (off + hl), y1: my + ny * (off + hl), x2: mx + nx * (off - hl), y2: my + ny * (off - hl), h: 360 + Math.floor(R() * 4) * 40 }); }
+    }
+    if (i % 2 === 1 && targets.length < 12) targets.push({ x: x + Math.cos(a + 1.57) * (350 + R() * 450) * (R() < .5 ? 1 : -1), y: y + Math.sin(a + 1.57) * (350 + R() * 450), alt: 220 + Math.floor(R() * 8) * 70 });
+  }
+  const names = ['The Gauntlet', 'Iron Gate', 'Storm Run', 'Needle Threader', 'Skyline Marathon', 'Razor Circuit', 'Last Light'];
+  return Xnorm({
+    kind: 'obstacle', name: names[hashStr(week) % names.length], desc: 'A long, tough course that lasts all week. Resets every Monday.',
+    sky: ['day', 'sunset', 'night'][Math.floor(R() * 3)], gates: gts, pylons, walls, targets,
+    goal: { timeLimit: Math.round(len / 640 * 1.6 + 70), maxHits: 8, plane: -1, text: '' }
+  });
+}
+const XWK = { week: thisWeek(), ch: null, top: [], mine: null };
+async function XopenWeekly() {
+  show('weekly');
+  XtickLabels();
+  $('#wk-msg').textContent = '';
+  let info = null;
+  try { info = await Xapi('/weekly'); } catch (e) { $('#wk-msg').style.color = '#8fb0cc'; $('#wk-msg').textContent = 'Offline mode: scores stay on this device.'; }
+  XWK.week = info ? info.week : thisWeek();
+  XWK.ch = XweeklyCourse(XWK.week);
+  XWK.top = info ? info.top : []; XWK.mine = info ? info.mine : null;
+  const ch = XWK.ch;
+  $('#wk-date').textContent = 'Week ' + XWK.week;
+  $('#wk-name').textContent = ch.name;
+  $('#wk-desc').textContent = ch.desc;
+  $('#wk-goals').innerHTML = XgoalList(ch).map(s => '<li>' + esc(s) + '</li>').join('');
+  const local = ld('ct_cb_weekly_' + XWK.week, 0);
+  const best = XWK.mine ? XWK.mine.score : (local && local < 1e9 ? local : null);
+  $('#wk-me').innerHTML = 'Your best this week: <b>' + (best ? fmt(best) : '—') + '</b>' + (XA.user ? '' : '<br><span style="color:var(--mut);font-size:12px">Log in to join the leaderboard.</span>');
+  $('#wk-board').innerHTML = '<b>This week\'s leaderboard</b>' + (XWK.top.length ? XWK.top.map((t, i) => '<div>' + (i + 1) + '. ' + esc(t.user) + ' — ' + fmt(t.score) + (t.hits ? ' (' + t.hits + ' hit' + (t.hits === 1 ? '' : 's') + ')' : '') + '</div>').join('') : '<div style="color:var(--mut)">No scores yet — be first!</div>');
+  XghostSelectFill($('#wk-ghost'), 'weekly:' + XWK.week);
+}
+async function XplayWeekly() {
+  const ghost = await XresolveGhost($('#wk-ghost').value, 'weekly:' + XWK.week);
+  XstartCourse(Xclone(XWK.ch), { ai: 0, weekly: true, week: XWK.week, id: 'weekly', ghostKey: 'weekly:' + XWK.week, ghost, back: () => XopenWeekly() });
+}
+
+// ---------------------------------------------------------------
+// GHOSTS: record every run, race your best or a champion
+// ---------------------------------------------------------------
+const XGH_INDEX = 'ct_gh_idx';
+function XghostLocalGet(key) { return ld('ct_gh_' + key, null); }
+function XghostLocalSave(key, g) {
+  try { sv('ct_gh_' + key, g); } catch (e) { return; }
+  let idx = ld(XGH_INDEX, []).filter(k => k !== key);
+  idx.push(key);
+  while (idx.length > 24) { const old = idx.shift(); try { localStorage.removeItem('ct_gh_' + old); } catch (e) {} }
+  sv(XGH_INDEX, idx);
+}
+const XghostServerKey = k => /^(daily:|weekly:|c:)/.test(k);
+function XrecStep(dt) {
+  const o = XC.opt;
+  if (XC.endless || !o || o.rt || o.test || !o.ghostKey || XC.rec.length >= 10800) return;
+  XC.recT -= dt;
+  if (XC.recT > 0) return;
+  XC.recT += .2;
+  XC.rec.push(Math.round(me.x), Math.round(me.y), Math.round(me.a * 100), Math.round(me.alt == null ? ALT : me.alt), me.next, me.lap);
+}
+function XaddGhost(opt) {
+  const g = opt.ghost;
+  if (!g || opt.rt || !g.s || g.s.length < 12) return;
+  const r = mkr(racers.length, PL[g.plane] || PL[0], '#9ad7ff', g.name ? g.name + '\'s ghost' : 'Ghost', 0, 0);
+  r.ghost = true; r.gs = g.s; r.ghostScore = g.score; r.fin = 0;
+  r.x = g.s[0]; r.y = g.s[1]; r.a = g.s[2] / 100; r.alt = g.s[3]; r.tr = [];
+  racers.push(r);
+}
+function XghostStep(r, dt) {
+  const s = r.gs, n = (s.length / 6) | 0;
+  const ti = state === 'run' ? t * 5 : 0;
+  const i = Math.min(n - 1, Math.floor(ti)), j = Math.min(n - 1, i + 1), f = i === j ? 0 : Math.min(1, ti - i);
+  const A = i * 6, B = j * 6;
+  r.x = s[A] + (s[B] - s[A]) * f; r.y = s[A + 1] + (s[B + 1] - s[A + 1]) * f;
+  const a0 = s[A + 2] / 100, a1 = s[B + 2] / 100;
+  r.a = a0 + nrm(a1 - a0) * f;
+  r.alt = s[A + 3] + (s[B + 3] - s[A + 3]) * f;
+  r.v = i === j ? 0 : Math.hypot(s[B] - s[A], s[B + 1] - s[A + 1]) * 5;
+  r.s = cl(nrm(a1 - a0) * 5, -1, 1);
+  r.next = Math.min(s[A + 4], Math.max(0, course.length - 1)); r.lap = s[A + 5];
+  if (ti >= n - 1 && !r.fin) r.fin = r.ghostScore;
+  r.tr.push({ x: r.x, y: r.y, ab: false, alt: r.alt });
+  if (r.tr.length > 75) r.tr.shift();
+}
+function Xghostfx(obj, on) {
+  const ud = obj.userData;
+  if (!!ud.gfx === on) return;
+  ud.gfx = on;
+  obj.traverse(c => {
+    if (!c.isMesh || !c.material) return;
+    (Array.isArray(c.material) ? c.material : [c.material]).forEach(m => {
+      if (on) { m.userData._g = { t: m.transparent, o: m.opacity, d: m.depthWrite }; m.transparent = true; m.opacity = Math.min(m.opacity, .36); m.depthWrite = false; }
+      else if (m.userData._g) { const q = m.userData._g; m.transparent = q.t; m.opacity = q.o; m.depthWrite = q.d; delete m.userData._g; }
+      m.needsUpdate = true;
+    });
+  });
+}
+function XsaveGhost(sco, o) {
+  if (XC.endless || o.rt || o.test || !o.ghostKey || !XC.rec.length) return;
+  XC.rec.push(Math.round(me.x), Math.round(me.y), Math.round(me.a * 100), Math.round(me.alt == null ? ALT : me.alt), 0, LAPS);
+  const key = o.ghostKey, prev = XghostLocalGet(key);
+  if (prev && prev.score <= sco) return;
+  const g = { score: +sco.toFixed(2), plane: Math.max(0, PL.indexOf(me.pl)), name: XA.user ? XA.user.username : 'You', s: XC.rec.slice() };
+  XghostLocalSave(key, g);
+  if (XA.user && XghostServerKey(key)) Xapi('/ghost', 'POST', { key, score: g.score, plane: g.plane, s: g.s }).catch(() => {});
+}
+async function XresolveGhost(choice, key) {
+  try {
+    if (choice === 'mine') return XghostLocalGet(key) || null;
+    if (choice === 'champ' && XghostServerKey(key)) { const g = await Xapi('/ghost/' + encodeURIComponent(key)); return g.none ? null : { name: g.user, score: g.score, plane: g.plane, s: g.s }; }
+  } catch (e) {}
+  return null;
+}
+// Fill a <select> with ghost choices for a key
+async function XghostSelectFill(sel, key) {
+  const mine = XghostLocalGet(key);
+  const pref = ld('ct_ghostpref', 'mine');
+  const opts = [['off', 'No ghost'], ['mine', mine ? 'My best (' + fmt(mine.score) + ')' : 'My best (none yet)']];
+  let champ = null;
+  if (XghostServerKey(key)) {
+    try { champ = await Xapi('/ghost/' + encodeURIComponent(key) + '?meta=1'); if (champ && champ.none) champ = null; } catch (e) {}
+    opts.push(['champ', champ ? 'Champion: ' + champ.user + ' (' + fmt(champ.score) + ')' : 'Champion (none yet)']);
+  }
+  sel.innerHTML = opts.map(o => '<option value="' + o[0] + '">' + esc(o[1]) + '</option>').join('');
+  const want = (pref === 'champ' && champ) ? 'champ' : (pref === 'mine' && mine ? 'mine' : (pref === 'off' ? 'off' : (mine ? 'mine' : 'off')));
+  sel.value = want;
+  sel.onchange = () => sv('ct_ghostpref', sel.value);
+}
+// Ghost Chase hub
+const XGC = { rows: [] };
+async function XopenGhosts() {
+  show('ghosts');
+  $('#gc-msg').textContent = '';
+  const date = todayUTC(), week = thisWeek();
+  const rows = [
+    { id: 'daily', label: 'Daily Challenge', sub: date, key: 'daily:' + date },
+    { id: 'weekly', label: 'Weekly Gauntlet', sub: 'Week ' + week, key: 'weekly:' + week }
+  ];
+  XofficialCourses().forEach(c => rows.push({ id: 'off:' + c.id, label: c.data.name, sub: kindLabel(c.kind) + ' · Official', key: 'off:' + c.id, course: c }));
+  XlocalCourses().slice(0, 12).forEach(c => rows.push({ id: 'loc:' + c.id, label: c.name || c.data.name, sub: kindLabel(c.kind) + ' · My course', key: c.code ? 'c:' + c.code : 'loc:' + c.id, course: c }));
+  XGC.rows = rows;
+  const champs = await Promise.all(rows.map(r => XghostServerKey(r.key) ? Xapi('/ghost/' + encodeURIComponent(r.key) + '?meta=1').then(g => (g && g.none) ? null : g).catch(() => null) : null));
+  $('#gc-list').innerHTML = rows.map((r, i) => {
+    const mine = XghostLocalGet(r.key), ch = champs[i];
+    const bits = [];
+    bits.push(mine ? 'You ' + fmt(mine.score) : 'No personal ghost yet');
+    if (ch) bits.push('Champion ' + esc(ch.user) + ' ' + fmt(ch.score));
+    return '<div class="grow"><div class="gi"><b>' + esc(r.label) + '</b><span>' + esc(r.sub) + ' · ' + bits.join(' · ') + '</span></div><div class="gb">' +
+      '<button class="btn sm' + (mine ? ' p' : '') + '" data-gi="' + i + '" data-g="mine"' + (mine ? '' : ' disabled') + '>VS MY BEST</button>' +
+      '<button class="btn sm" data-gi="' + i + '" data-g="champ"' + (ch ? '' : ' disabled') + '>VS CHAMPION</button>' +
+      '<button class="btn sm" data-gi="' + i + '" data-g="off">FLY</button></div></div>';
+  }).join('');
+}
+async function XplayGhostRow(i, choice) {
+  const r = XGC.rows[i]; if (!r) return;
+  const ghost = await XresolveGhost(choice, r.key);
+  if (choice !== 'off' && !ghost) { $('#gc-msg').style.color = '#ef476f'; $('#gc-msg').textContent = 'That ghost is not available.'; return; }
+  const back = () => XopenGhosts();
+  if (r.id === 'daily') {
+    let info = null; try { info = await Xapi('/daily'); } catch (e) {}
+    const ch = info && info.challenge ? Xnorm(info.challenge) : XdefaultDaily(todayUTC());
+    XstartCourse(Xclone(ch), { ai: 0, daily: true, date: todayUTC(), id: 'daily', ghostKey: r.key, ghost, planeIdx: ch.goal.plane >= 0 ? ch.goal.plane : pi, back });
+  } else if (r.id === 'weekly') XstartCourse(Xclone(XweeklyCourse(thisWeek())), { ai: 0, weekly: true, week: thisWeek(), id: 'weekly', ghostKey: r.key, ghost, back });
+  else XstartCourse(Xclone(r.course.data), { ai: 0, id: r.course.id, code: r.course.code, ghostKey: r.key, ghost, back });
+}
+function XmodesTags() {
+  return {
+    endless: 'Endless · Today\'s seed · Hall of fame',
+    weekly: 'Resets in ' + fmtCountdown(nextWeeklyMs()),
+    ghost: 'Race your best time & champions'
+  };
+}
+
+// wiring
+$('#en-daily').addEventListener('click', () => XstartEndless({ daily: true, date: XE.date || todayUTC(), back: () => XopenEndless() }));
+$('#en-practice').addEventListener('click', () => XstartEndless({ daily: false, back: () => XopenEndless() }));
+$('#wk-play').addEventListener('click', XplayWeekly);
+$('#gc-list').addEventListener('click', e => { const b = e.target.closest('[data-gi]'); if (b && !b.disabled) XplayGhostRow(+b.dataset.gi, b.dataset.g); });
 
 
 let last = 0;
