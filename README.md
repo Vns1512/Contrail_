@@ -1,3 +1,24 @@
+# Contrail 2.3 – Story Mode
+
+Files in this zip: everything from 2.2 plus the new **Story Mode** module, `supabase/story_saves.sql` and the `/api/story` endpoints in `server.js`. Replace your old files, keep your existing `supabase/` folder and your existing Supabase project. Run `npm install` then `npm start` (Node 18+).
+
+## Story Mode (new)
+Play -> **Story Mode**. A ten-chapter campaign about a civilian pilot who gets pulled into an aviation incident involving unidentified aircraft: *First Light, Priority Cargo, Ridge Race, Ghost Signal, Storm Front, Blackwake, The Mole, Silent Fleet, Three Cities, Last Light*. Each chapter has its own title, briefing, objectives, radio dialogue, environment and aircraft, and a debrief screen; chapters unlock in order, completed chapters can be replayed, and campaign completion is shown as a percentage on the mode card and in the hub.
+
+- **Progress system.** Chapters unlock sequentially, completed chapters stay marked, locked chapters cannot be opened. The hub (chapter-select map) shows the next objective.
+- **Saving.** Three save slots, each with a name. Auto-save after every chapter, manual save from the pause menu or the hub, **Continue Story**, **Load Game**, and mid-chapter checkpoint resume (if you fail a mission you restart from the last checkpoint, not the campaign).
+- **Cloud saves (Supabase).** Logged-in players save to your existing Supabase project through `/api/story`; guests save to `localStorage` and the UI says cloud saving needs an account. Saves are private per account, enforced with a row-level-security policy on the `story_saves` table.
+
+### One-time Supabase setup for cloud saves (2 minutes)
+1. Supabase -> **SQL Editor -> New query**, paste the whole of `supabase/story_saves.sql` and press **Run**. This creates `public.story_saves` with RLS enabled and a policy so a user can only read and write their own rows (`auth.uid() = user_id`).
+2. Nothing else to add: the server already uses your existing `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` environment variables on Render. Redeploy if you had not set them.
+3. Without this SQL the game still works - cloud saving just returns an error and the game falls back to browser saves, which is stated on screen.
+
+**Keep `SUPABASE_SERVICE_KEY` server-side only.** The service-role key is used exclusively by `server.js`; the browser never receives it, and every story API call is authenticated with the player's normal session token.
+
+## Removed
+**Endless Run**, **Weekly Gauntlet** and **Ghost Chase** have been removed: their mode cards, screens, descriptions, buttons, client logic and their server endpoints and routes are gone. Everything else (Missions, Free Flight, Daily Challenge, Draw Race, Obstacle Courses, Race, Trial, Sprint, PvP arena, Dogfight) is unchanged. Ghost *replays* inside Daily Challenge and player-made courses are kept, because they are part of those modes rather than the Ghost Chase screen, and the "Supersonic Gauntlet" mission inside Missions is kept - it is a mission, not the removed mode.
+
 # Contrail 2.2 – what changed
 
 Files in this zip (replace your old ones): `index.html`, `server.js`, `package.json`.
@@ -31,7 +52,7 @@ Run: `npm install` then `npm start` (Node 18+). Open the game from the server ad
 - The legal text is a starter template, not legal advice. Complete all square-bracket placeholders and have a parent/guardian or UK legal/privacy adviser review it before public launch. Verify the live deployment and every third-party provider.
 
 
-## 2.1: new game modes that bring players back
+## 2.1: new game modes that bring players back (Endless Run, Weekly Gauntlet and Ghost Chase were removed in 2.3)
 Play menu → **Endless Run**, **Weekly Gauntlet**, **Ghost Chase**. Cards and screens show live countdowns to the next daily/weekly reset.
 
 1. **Endless Run.** Gates never stop; a clock counts down and every gate adds time. Chain gates within ~5 s for combo points (up to ×8), boost gates give a bonus, pylons and walls appear as you go (a hit costs 2.5 s and your combo). *Today's Run* is the same seeded course for everyone (Falcon only) with a daily leaderboard and an all-time Hall of Fame; *Practice* is a random course in your hangar aircraft.

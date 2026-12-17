@@ -339,6 +339,99 @@ app.post('/api/login', (req, res) => {
 
 app.get('/api/me', needUser, (req, res) => res.json({ user: publicUser(req.user.name, req.user) }));
 
+// ---- Story Mode saves ------------------------------------------------------
+// Up to three private save slots per account. With Supabase configured the
+// rows live in public.story_saves (RLS on, no anon/authenticated grants, so the
+// service-role key on this server is the only way in); otherwise they fall back
+// to DATA_DIR/db.json so the campaign still saves without Supabase.
+const STORY_SLOTS = 3;
+db.story = db.story || {};
+const storyKey = name => String(name || '').toLowerCase();
+
+function cleanSaveData(raw) {
+  const d = raw && typeof raw === 'object' ? raw : {};
+  const done = Array.isArray(d.done)
+    ? Array.from(new Set(d.done.map(n => +n).filter(n => Number.isInteger(n) && n >= 0 && n < 40))).sort((a, b) => a - b).slice(0, 40)
+    : [];
+  const best = {};
+  if (d.best && typeof d.best === 'object') {
+    for (const k of Object.keys(d.best).slice(0, 40)) {
+      const v = +d.best[k];
+      if (Number.isFinite(v) && v >= 0 && v < 1e7) best[String(k).slice(0, 4)] = Math.round(v * 100) / 100;
+    }
+  }
+  const st = d.stats && typeof d.stats === 'object' ? d.stats : {};
+  const rz = d.resume && typeof d.resume === 'object' ? d.resume : null;
+  return {
+    v: 1,
+    name: cleanStr(d.name, 18) || 'Pilot',
+    chapter: clamp(d.chapter, 0, 39, 0) | 0,
+    done,
+    best,
+    plane: clamp(d.plane, 0, 2, 0) | 0,
+    stats: { flights: clamp(st.flights, 0, 1e6, 0) | 0, crashes: clamp(st.crashes, 0, 1e6, 0) | 0 },
+    created: clamp(d.created, 0, Date.now() + 86400000, Date.now()),
+    updated: Date.now(),
+    resume: (rz && rz.cp && typeof rz.cp === 'object')
+      ? { ch: clamp(rz.ch, 0, 39, 0) | 0, cp: { gate: clamp(rz.cp.gate, 0, 400, 0) | 0, t: clamp(rz.cp.t, 0, 7200, 0) } }
+      : null
+  };
+}
+const storyMissingTable = e => e && (e.code === '42P01' || /story_saves/.test(e.message || ''));
+
+app.get('/api/story', needUser, async (req, res) => {
+  const name = req.user.name;
+  if (SB) {
+    const { data, error } = await SB.from('story_saves').select('slot,name,data,updated_at').eq('username', name);
+    if (error) {
+      console.error('[supabase] loading story saves failed:', error.message);
+      return res.status(503).json({ error: storyMissingTable(error) ? 'Cloud saves are not set up on the server yet.' : 'Could not load your saves right now.' });
+    }
+    return res.json({ saves: (data || []).filter(r => r.slot >= 1 && r.slot <= STORY_SLOTS) });
+  }
+  const m = db.story[storyKey(name)] || {};
+  const saves = Object.keys(m).map(k => ({ slot: +k, name: m[k].name, data: m[k].data, updated_at: new Date(m[k].updated_at || Date.now()).toISOString() }));
+  res.json({ saves });
+});
+
+app.put('/api/story/:slot', needUser, async (req, res) => {
+  const slot = +req.params.slot;
+  if (!(slot >= 1 && slot <= STORY_SLOTS)) return res.status(400).json({ error: 'Save slot must be 1, 2 or 3.' });
+  const data = cleanSaveData(req.body && req.body.data);
+  const name = cleanStr((req.body && req.body.name) || data.name, 18) || 'Pilot';
+  data.name = name;
+  const updated_at = new Date().toISOString();
+  if (SB) {
+    const { error } = await SB.from('story_saves').upsert({ username: req.user.name, slot, name, data, updated_at }, { onConflict: 'username,slot' });
+    if (error) {
+      console.error('[supabase] saving story slot failed:', error.message);
+      return res.status(503).json({ error: storyMissingTable(error) ? 'Cloud saves are not set up on the server yet.' : 'Could not save right now.' });
+    }
+  } else {
+    const k = storyKey(req.user.name);
+    db.story[k] = db.story[k] || {};
+    db.story[k][slot] = { name, data, updated_at };
+    saveDb();
+  }
+  res.json({ ok: true, slot, name, updated_at });
+});
+
+app.delete('/api/story/:slot', needUser, async (req, res) => {
+  const slot = +req.params.slot;
+  if (!(slot >= 1 && slot <= STORY_SLOTS)) return res.status(400).json({ error: 'Save slot must be 1, 2 or 3.' });
+  if (SB) {
+    const { error } = await SB.from('story_saves').delete().eq('username', req.user.name).eq('slot', slot);
+    if (error) {
+      console.error('[supabase] deleting story slot failed:', error.message);
+      return res.status(503).json({ error: 'Could not delete that save right now.' });
+    }
+  } else {
+    const k = storyKey(req.user.name);
+    if (db.story[k]) { delete db.story[k][slot]; saveDb(); }
+  }
+  res.json({ ok: true, slot });
+});
+
 // ---- Daily challenge -------------------------------------------------------
 function topScores(key, n = 10) {
   const s = db.scores[key] || {};

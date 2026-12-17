@@ -1,8 +1,8 @@
 {
   "name": "contrail-online",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
-  "description": "Contrail browser flight game: races, obstacle courses, daily/weekly/endless modes, ghosts, accounts (Supabase), online rooms and CTF",
+  "description": "Contrail browser flight game: Story Mode campaign, missions, races, obstacle courses, daily challenge, ghosts, accounts (Supabase), online rooms and CTF",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

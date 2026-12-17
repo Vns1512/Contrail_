@@ -348,6 +348,82 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
 .grow .gb .btn{min-width:0;padding:6px 10px;font-size:11px}
 .grow .gb .btn[disabled]{opacity:.4;cursor:not-allowed}
 
+/* ===== Story Mode ===== */
+#story,#stbrief,#stend,#stfail,#stsaves{justify-content:flex-start;gap:10px;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px))}
+.st-wrap{width:min(1060px,100%);margin:auto;display:flex;flex-direction:column;align-items:center;gap:11px}
+.st-hero{position:relative;width:100%;height:clamp(108px,19vh,170px);border-radius:16px;overflow:hidden;border:2px solid #31516d;display:flex;align-items:flex-end;padding:13px 18px;background:linear-gradient(165deg,#08243c 0%,#0d3a5c 36%,#3b2a52 68%,#63243a 100%);box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.st-hero:before{content:'';position:absolute;inset:0;background:radial-gradient(58% 88% at 82% 22%,rgba(255,209,102,.34),transparent 62%),radial-gradient(46% 70% at 12% 96%,rgba(76,201,240,.3),transparent 66%),repeating-linear-gradient(116deg,rgba(255,255,255,.055) 0 2px,transparent 2px 30px)}
+.st-hero:after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(rgba(4,10,18,0),rgba(4,10,18,.82))}
+.st-plane{position:absolute;right:4%;top:0;height:100%;width:auto;opacity:.92;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.st-hero-txt{position:relative;z-index:2;text-align:left}
+.st-kicker{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:#4cc9f0}
+.st-hero h2{margin:2px 0 4px;font-size:clamp(24px,4.6vw,40px);letter-spacing:.14em;background:linear-gradient(90deg,#eaf4ff,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st-tag{font-size:clamp(10.5px,1.8vw,12.5px);color:#c9dcef;font-weight:700;letter-spacing:.04em}
+.st-bar{width:100%;display:flex;align-items:center;gap:10px}
+.st-prog{flex:1;height:9px;border-radius:6px;background:#12283c;border:1px solid #2b4b69;overflow:hidden}
+.st-prog-i{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#4cc9f0,#ffd166);transition:width .5s ease}
+.st-prog-l{font-size:11px;font-weight:900;letter-spacing:.1em;color:#ffd166;white-space:nowrap}
+.st-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;width:100%}
+.st-actions .btn{min-width:0;padding:11px 20px;font-size:13px}
+.st-sub{width:100%;text-align:left;font-size:10.5px;font-weight:900;letter-spacing:.18em;color:#8fb0cc;margin-top:2px}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:8px;width:100%}
+.stc{position:relative;text-align:left;font:inherit;color:var(--fg);background:var(--pn);border:2px solid #3a5f80;border-radius:12px;padding:10px 11px;cursor:pointer;display:flex;gap:9px;align-items:flex-start;transition:border-color .15s,transform .12s,background .15s}
+.stc:hover{border-color:var(--acc);transform:translateY(-2px)}
+.stc.lock{opacity:.46;cursor:not-allowed;transform:none}
+.stc.lock:hover{border-color:#3a5f80;transform:none}
+.stc.done{border-color:rgba(6,214,160,.5)}
+.stc.cur{border-color:var(--acc);box-shadow:0 0 0 2px rgba(255,209,102,.3) inset}
+.stc-n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(76,201,240,.15);color:#4cc9f0;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.stc.done .stc-n{background:rgba(6,214,160,.18);color:#06d6a0}
+.stc-t{min-width:0;flex:1}
+.stc b{display:block;font-size:14px;line-height:1.2}
+.stc span{display:block;font-size:11px;color:var(--mut);margin-top:3px;line-height:1.32}
+.stc em{display:block;font-size:10.5px;font-style:normal;font-weight:900;letter-spacing:.04em;margin-top:6px;color:#ffd166}
+.stc.done em{color:#06d6a0}
+.stc.lock em{color:#7d93a8}
+.st-slot-mini{display:flex;flex-wrap:wrap;gap:7px;width:100%;justify-content:center}
+.st-sm{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#8fb0cc;background:rgba(9,22,38,.8);border:1px solid #31516d;border-radius:8px;padding:5px 9px}
+.st-sm b{color:#ffd166}
+/* briefing / end panels */
+.st-panel{width:100%;background:rgba(9,22,38,.9);border:2px solid #31516d;border-radius:14px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.st-panel p{margin:0;max-width:none;text-align:left}
+.st-obj-h{font-size:10px;font-weight:900;letter-spacing:.18em;color:#4cc9f0;margin-top:4px}
+#sb-objs{margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:#c9dcef;text-align:left}
+#sb-objs li{margin:2px 0}
+#sb-comms{display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.4}
+#sb-comms div b{color:#ffd166}
+.st-loc{font-size:11px;font-weight:800;letter-spacing:.12em;color:#8fb0cc}
+.st-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.st-stats span{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#bfe9ff;background:rgba(9,22,38,.85);border:1px solid #31516d;border-radius:8px;padding:6px 11px}
+.st-stats span b{color:#ffd166}
+.st-save{font-size:11.5px;color:#8fb0cc;min-height:16px}
+#se-story{max-width:720px;text-align:left;color:#c9dcef;line-height:1.55}
+/* save slots */
+.st-slots{display:flex;flex-direction:column;gap:9px;width:100%}
+.st-slot{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;background:rgba(9,22,38,.9);border:2px solid #31516d;border-radius:12px;padding:10px 13px;text-align:left}
+.st-slot.used{border-color:#3f6d90}
+.st-slot .si{flex:1 1 220px;min-width:0}
+.st-slot .si b{font-size:14.5px;display:block}
+.st-slot .si span{font-size:11.5px;color:var(--mut);display:block;margin-top:2px}
+.st-slot .sb{display:flex;gap:6px;flex-wrap:wrap}
+.st-slot .sb .btn{min-width:0;padding:6px 11px;font-size:11px}
+.st-slot .sb .btn[disabled]{opacity:.38;cursor:not-allowed}
+.st-name-in{font:inherit;font-weight:700;color:var(--fg);background:#071322;border:2px solid #3a5f80;border-radius:8px;padding:6px 9px;font-size:12.5px;outline:none;width:100%;max-width:220px}
+.st-name-in:focus{border-color:var(--acc)}
+/* radio + cinematic */
+#radio{position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);width:min(640px,calc(100vw - 22px));background:rgba(5,15,26,.94);border-left:3px solid #4cc9f0;border-radius:10px;padding:8px 13px 9px;z-index:9;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;text-align:left;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+#radio.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#radio-who{font-size:10px;font-weight:900;letter-spacing:.16em;color:#4cc9f0;margin-bottom:2px}
+#radio-txt{font-size:13px;line-height:1.4;color:#eaf4ff}
+@media (pointer:coarse){#radio{bottom:calc(186px + env(safe-area-inset-bottom,0px));padding:7px 11px}#radio-txt{font-size:12px}}
+@media (orientation:landscape) and (max-height:520px){#radio{bottom:calc(64px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100vw - 260px))}#radio-txt{font-size:11.5px}}
+#cine{position:fixed;inset:0;z-index:31;display:none;align-items:center;justify-content:center;background:#040a12;opacity:0;transition:opacity .5s;pointer-events:none}
+#cine.on{display:flex;opacity:1}
+.cine-in{text-align:center;padding:0 22px;max-width:760px}
+.cine-k{font-size:11px;font-weight:900;letter-spacing:.34em;color:#4cc9f0;margin-bottom:10px}
+.cine-t{font-size:clamp(26px,6.4vw,54px);font-weight:900;letter-spacing:.08em;color:#eaf4ff;line-height:1.05;text-shadow:0 8px 30px rgba(76,201,240,.25)}
+.cine-s{margin-top:12px;font-size:clamp(11px,2.6vw,14px);font-weight:700;letter-spacing:.16em;color:#ffd166}
+@media (max-width:760px){.st-hero{padding:10px 12px}.stc{padding:9px 10px}.st-panel{padding:11px 12px}#se-story{font-size:13px}}
 </style>
 </head>
 <body>
@@ -507,6 +583,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
     <button class="btn sm" id="pf-rng">SPAWN PRACTICE RING</button>
   </div>
   <button class="btn p" data-go="resume">RESUME</button>
+  <button class="btn" id="pf-story-save" style="display:none">SAVE STORY PROGRESS</button>
   <button class="btn" data-go="retry">RESTART</button>
   <button class="btn" data-go="quit">QUIT TO MENU</button>
 </div>
@@ -666,47 +743,100 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
   </div>
 </div>
 
-<!-- ===== Endless Run ===== -->
-<div class="scr dim" id="endless">
-  <h2>Endless Run</h2>
-  <div class="pvp-panel" style="text-align:center">
-    <p style="margin:0;color:#c9dcef;font-size:13.5px">Gates keep coming and the clock keeps ticking. Every gate adds time; chain gates quickly for combo points (up to ×8). Hitting an obstacle costs 2.5 s and your combo. How long can you last?</p>
-    <div id="en-reset" style="color:#ffd166;font-weight:700;font-size:13px;margin-top:8px">New daily run in --:--:--</div>
-    <div id="en-me" style="font-size:13.5px;margin-top:6px"></div>
+<!-- ===== Story Mode hub ===== -->
+<div class="scr dim" id="story">
+  <div class="st-wrap">
+    <div class="st-hero">
+      <svg class="st-plane" viewBox="0 0 220 170" aria-hidden="true">
+        <defs><linearGradient id="stc" gradientUnits="userSpaceOnUse" x1="8" y1="90" x2="92" y2="90"><stop stop-color="#4cc9f0" stop-opacity="0"/><stop offset="1" stop-color="#4cc9f0" stop-opacity=".95"/></linearGradient></defs>
+        <path d="M8 70 L92 84" stroke="url(#stc)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 104 L92 92" stroke="url(#stc)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M150 86 L102 58 L56 52 L28 70 L58 85 L28 100 L56 112 L102 106 Z" fill="#eaf4ff" opacity=".9"/>
+        <path d="M102 58 L88 85 L102 106 L114 85 Z" fill="#4cc9f0" opacity=".5"/>
+      </svg>
+      <div class="st-hero-txt">
+        <div class="st-kicker">CAMPAIGN · MERIDIAN AIR</div>
+        <h2>STORY MODE</h2>
+        <div class="st-tag" id="st-tagline">A rookie pilot. A stolen fleet. Ten flights to stop a war.</div>
+      </div>
+    </div>
+    <div class="st-bar">
+      <div class="st-prog"><div class="st-prog-i" id="st-prog-i"></div></div>
+      <div class="st-prog-l" id="st-prog-l">0% COMPLETE</div>
+    </div>
+    <div class="st-actions">
+      <button class="btn p" id="st-continue">CONTINUE STORY</button>
+      <button class="btn" id="st-new">NEW GAME</button>
+      <button class="btn" id="st-load">LOAD GAME</button>
+      <button class="btn" id="st-saves">SAVE SLOTS</button>
+    </div>
+    <div class="au-msg" id="st-msg"></div>
+    <div class="st-slot-mini" id="st-slots-mini"></div>
+    <div class="st-sub">CHAPTER SELECT</div>
+    <div class="st-grid" id="st-chaps"></div>
+    <button class="btn" data-go="modes">BACK</button>
   </div>
-  <div class="pvp-row"><button class="btn p" id="en-daily">TODAY'S RUN (LEADERBOARD)</button><button class="btn" id="en-practice">PRACTICE RUN</button></div>
-  <div style="color:var(--mut);font-size:12px;max-width:460px;text-align:center">Today's run is the same for everyone and always flown in the Falcon. Practice uses your hangar aircraft and a random course.</div>
-  <div class="pvp-panel pvp-roster" id="en-board" style="width:min(460px,92vw);box-sizing:border-box"></div>
-  <div class="pvp-panel pvp-roster" id="en-hall" style="width:min(460px,92vw);box-sizing:border-box"></div>
-  <div class="au-msg" id="en-msg"></div>
-  <button class="btn" data-go="modes">BACK</button>
 </div>
 
-<!-- ===== Weekly Gauntlet ===== -->
-<div class="scr dim" id="weekly">
-  <h2>Weekly Gauntlet</h2>
-  <div class="pvp-panel" style="text-align:center">
-    <div id="wk-date" style="color:var(--mut);font-size:12.5px"></div>
-    <div id="wk-name" style="font-size:24px;font-weight:800;letter-spacing:.03em"></div>
-    <div id="wk-desc" style="color:#c9dcef;font-size:13.5px"></div>
-    <ul id="wk-goals" style="text-align:left;margin:6px auto;padding-left:20px;font-size:13.5px;line-height:1.5"></ul>
-    <div id="wk-reset" style="color:#ffd166;font-weight:700;font-size:13px">Gauntlet resets in --</div>
-    <div id="wk-me" style="font-size:13.5px;margin-top:6px"></div>
+<!-- ===== Story briefing ===== -->
+<div class="scr dim" id="stbrief">
+  <div class="st-wrap">
+    <div class="st-kicker" id="sb-kicker">CHAPTER 1</div>
+    <h2 id="sb-title">First Light</h2>
+    <div class="st-loc" id="sb-loc"></div>
+    <div class="st-panel">
+      <p id="sb-narr"></p>
+      <div class="st-obj-h">MISSION OBJECTIVES</div>
+      <ul id="sb-objs"></ul>
+      <div class="st-obj-h">COMMS</div>
+      <div id="sb-comms"></div>
+    </div>
+    <div class="st-actions">
+      <button class="btn p" id="sb-go">LAUNCH MISSION</button>
+      <button class="btn" id="sb-back">BACK</button>
+    </div>
   </div>
-  <label class="au-sel">Ghost <select class="pvp-in" id="wk-ghost" style="min-width:230px"></select></label>
-  <button class="btn p" id="wk-play">FLY THE GAUNTLET</button>
-  <div class="pvp-panel pvp-roster" id="wk-board" style="width:min(460px,92vw);box-sizing:border-box"></div>
-  <div class="au-msg" id="wk-msg"></div>
-  <button class="btn" data-go="modes">BACK</button>
 </div>
 
-<!-- ===== Ghost Chase ===== -->
-<div class="scr dim" id="ghosts">
-  <h2>Ghost Chase</h2>
-  <p style="max-width:480px;text-align:center">Every run you finish is recorded. Race a see-through copy of your best run — or of the champion's — and try to beat it.</p>
-  <div class="au-msg" id="gc-msg"></div>
-  <div id="gc-list" style="display:flex;flex-direction:column;gap:8px;width:min(560px,94vw)"></div>
-  <button class="btn" data-go="modes">BACK</button>
+<!-- ===== Story chapter complete ===== -->
+<div class="scr dim" id="stend">
+  <div class="st-wrap">
+    <div class="st-kicker" id="se-kicker">CHAPTER COMPLETE</div>
+    <h2 id="se-title">First Light</h2>
+    <div class="st-stats" id="se-stats"></div>
+    <div class="st-panel"><p id="se-story"></p></div>
+    <div class="st-save" id="se-save"></div>
+    <div class="st-actions">
+      <button class="btn p" id="se-next">NEXT CHAPTER</button>
+      <button class="btn" id="se-replay">REPLAY CHAPTER</button>
+      <button class="btn" id="se-map">STORY MAP</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Story mission failed ===== -->
+<div class="scr dim" id="stfail">
+  <div class="st-wrap">
+    <div class="st-kicker" id="sf-kicker">MISSION FAILED</div>
+    <h2 id="sf-title">Flight Aborted</h2>
+    <div class="st-panel"><p id="sf-why"></p></div>
+    <div class="st-actions">
+      <button class="btn p" id="sf-retry">RETRY CHAPTER</button>
+      <button class="btn" id="sf-cp">RESUME FROM CHECKPOINT</button>
+      <button class="btn" id="sf-map">STORY MAP</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Save slots ===== -->
+<div class="scr dim" id="stsaves">
+  <div class="st-wrap">
+    <h2>Save Slots</h2>
+    <p id="ss-sub"></p>
+    <div class="st-slots" id="ss-list"></div>
+    <div class="au-msg" id="ss-msg"></div>
+    <button class="btn" id="ss-back">BACK</button>
+  </div>
 </div>
 
 <!-- Guided Tutorial Overlay -->
@@ -748,19 +878,17 @@ const PL = [
 ];
 
 const MODES = {
+  story:    { n: 'Story Mode',  d: 'Ten-chapter campaign: a rookie pilot, a stolen fleet, and one hour to stop a war.' },
   missions: { n: 'Missions',    d: '5 tactical campaigns: Canyon Slalom, Balloon Blitz, Ace Intercept, Radar Strike & Gauntlet.' },
   free:     { n: 'Free Flight', d: 'Explore 14 cities & towns, land at 10 airfields, refuel, repair & resupply.' },
   daily:    { n: 'Daily Challenge', d: 'A fresh obstacle challenge every day. Beat the leaderboard and build a streak.' },
   draw:     { n: 'Draw Race',   d: 'Draw your own race path on the map. Race smart AI pilots or friends online.' },
   obstacle: { n: 'Obstacle Courses', d: 'Build courses with gates, pylons, walls and targets. Fly them solo, vs AI or with friends.' },
-  endless:  { n: 'Endless Run', d: 'Gates never stop and the clock keeps ticking. Chain combos, climb the daily leaderboard and the hall of fame.' },
-  weekly:   { n: 'Weekly Gauntlet', d: 'One long, brutal course that lasts a whole week. Resets every Monday.' },
-  ghost:    { n: 'Ghost Chase', d: 'Race a see-through replay of your best run or the champion. Beat your own record.' },
   race:     { n: 'Air Race',    d: 'Three high-speed laps around the sky circuit against five rival pilots.', gates: 'loop', laps: 3, ai: 5 },
   trial:    { n: 'Time Trial',  d: 'Fly solo at supersonic speeds and chase your personal best lap record.', gates: 'loop', laps: 3, ai: 0 },
   sprint:   { n: 'Sprint',      d: 'All-out drag run through 14 gates. Beat three rivals to the finish line.', gates: 'line', laps: 1, ai: 3 },
   pvp:      { n: 'Online PvP',  d: 'Live WebRTC multiplayer dogfight arena with room codes, killfeed & rival bots.' },
-  dog:      { n: 'Dogfight',    d: 'Endless aerial combat against escalating waves of enemy fighters.' }
+  dog:      { n: 'Dogfight',    d: 'Nonstop aerial combat against escalating waves of enemy fighters.' }
 };
 
 const MISSIONS = [
@@ -1452,7 +1580,6 @@ function step(r, dt) {
       return;
     }
     r.next++;
-    if (mode === 'course' && XC.endless && r === me) XonGate(G);
     if (r.next >= course.length) {
       r.next = 0;
       r.lap++;
@@ -1505,7 +1632,7 @@ function finish() {
 
 function handleWeaponsAndCombat(dt) {
   me.cool -= dt;
-  const canShoot = mode === 'dog' || mode === 'free' || XhasTargets() ||
+  const canShoot = mode === 'dog' || mode === 'free' || XhasTargets() || StoryCanShoot() ||
     (mode === 'missions' && ['balloons', 'aces', 'radars', 'gauntlet'].includes(MISSIONS[misIdx].type));
 
   if (canShoot && F() && me.cool <= 0) {
@@ -5087,8 +5214,8 @@ function menus() {
       tag = 'Stars Earned: ' + totalStars + ' / ' + (MISSIONS.length * 3);
     } else if (k === 'daily') {
       tag = XdailyTag();
-    } else if (k === 'endless' || k === 'weekly' || k === 'ghost') {
-      tag = XmodesTags()[k];
+    } else if (k === 'story') {
+      tag = StoryModeTag();
     } else if (k === 'draw') {
       tag = 'Draw tracks · Smart AI · Online';
     } else if (k === 'obstacle') {
@@ -5153,9 +5280,7 @@ document.addEventListener('click', e => {
     else if (c.dataset.m === 'free') { showLaunch(); }
     else if (c.dataset.m === 'pvp') { openPvpLobby(); }
     else if (c.dataset.m === 'daily') { XopenDaily(); }
-    else if (c.dataset.m === 'endless') { XopenEndless(); }
-    else if (c.dataset.m === 'weekly') { XopenWeekly(); }
-    else if (c.dataset.m === 'ghost') { XopenGhosts(); }
+    else if (c.dataset.m === 'story') { StoryOpenHub(); }
     else if (c.dataset.m === 'draw') { XopenHub('race'); }
     else if (c.dataset.m === 'obstacle') { XopenHub('obstacle'); }
     else start(c.dataset.m);
@@ -5370,7 +5495,7 @@ function XstartCourse(cdIn, opt) {
   clearEntities();
   t = 0; score = 0; wave = 0; wt = 0; serviceCooldown = 0;
   XC.cd = cdat; XC.opt = opt; XC.hits = 0; XC.done = false; XC.netT = 0;
-  XC.endless = false; XC.rec = []; XC.recT = 0;
+  XC.rec = []; XC.recT = 0;
   $('#tc').style.display = touch ? 'flex' : 'none';
   $('#freebar').style.display = 'none';
   $('#pause-free').style.display = 'none';
@@ -5392,7 +5517,7 @@ function XstartCourse(cdIn, opt) {
   balloons = cdat.targets.map((q, i) => ({ x: q.x, y: q.y, alt: Math.max(q.alt, floorAt(q.x, q.y) + 60), r: 72, col: TARGET_COLS[i % 5], bob: i * 1.3 }));
   XC.hasTargets = balloons.length > 0;
   XC.targetsTotal = balloons.length;
-  $('#fire').style.display = XC.hasTargets ? '' : 'none';
+  $('#fire').style.display = (XC.hasTargets || StoryCanShoot()) ? '' : 'none';
   syncFireBtn();
 
   const st = cdat.start ? Object.assign({ alt: ALT }, cdat.start) : XdefaultStart(cdat);
@@ -5452,6 +5577,7 @@ function XupdCourse(dt) {
       racers.forEach(r => { if (!r.remote) r.v = r.pl.max * .55; });
     } else msg(Math.ceil(cd - 1));
   }
+  StoryStep(dt);
   if (state === 'run') {
     t += dt;
     for (const r of racers) {
@@ -5462,9 +5588,8 @@ function XupdCourse(dt) {
       XobstStep(r, dt);
     }
     if (state === 'run') {
-      if (XC.hasTargets) handleWeaponsAndCombat(dt);
+      if (XC.hasTargets || StoryCombatOn()) handleWeaponsAndCombat(dt);
       XrecStep(dt);
-      if (XC.endless) XendlessStep(dt);
       XcheckDone();
       const g = XC.cd.goal;
       if (state === 'run' && g.timeLimit && t >= g.timeLimit) Xfail('TIME EXPIRED', 'You needed to finish within ' + g.timeLimit + ' seconds.');
@@ -5516,8 +5641,7 @@ function XobstStep(r, dt) {
       r.inv = 1.1;
       r.v *= .45;
       spark(r.x, r.y, '#ff6b6b', 14, 240);
-      if (r === me && XC.endless) { XendlessHit(); }
-      else if (r === me) {
+      if (r === me) {
         XC.hits++;
         cam.shake = Math.max(cam.shake, 16);
         msg('OBSTACLE HIT  +3s', 1000, 'Hits: ' + XC.hits + (XC.cd.goal.maxHits >= 0 ? ' / ' + XC.cd.goal.maxHits + ' allowed' : ''));
@@ -5536,6 +5660,7 @@ function XgatesDone(r) {
 }
 function XcheckDone() {
   if (state !== 'run' || !me || !me.gatesDone) return;
+  if (StoryHoldFinish()) return;
   if (balloons.length > 0) {
     if (!me.warnedT) { me.warnedT = 1; msg('GATES CLEAR', 1800, 'Shoot the remaining ' + balloons.length + ' target' + (balloons.length === 1 ? '' : 's')); }
     return;
@@ -5547,13 +5672,14 @@ function Xscore() { return t + XC.hits * 3; }
 
 function XfinishCourse() {
   if (state !== 'run') return;
+  if (StoryActive()) { StoryOnCourseComplete(); return; }
   const goal = XC.cd.goal, sco = Xscore();
   if (goal.timeLimit && sco > goal.timeLimit) { Xfail('TOO SLOW', 'Final time ' + fmt(sco) + ' is over the ' + goal.timeLimit + 's limit.'); return; }
   me.fin = sco;
   state = 'done';
   XC.done = true;
   const o = XC.opt || {};
-  const bk = 'ct_cb_' + (o.daily ? 'daily_' + (o.date || '') : (o.weekly ? 'weekly_' + (o.week || '') : (o.id || o.code || XC.cd.name)));
+  const bk = 'ct_cb_' + (o.daily ? 'daily_' + (o.date || '') : (o.id || o.code || XC.cd.name));
   const best = ld(bk, 1e9);
   const pb = sco < best;
   if (pb) sv(bk, +sco.toFixed(2));
@@ -5571,6 +5697,7 @@ function XfinishCourse() {
   XsaveGhost(sco, o);
 }
 function Xfail(title, why) {
+  if (StoryActive()) { StoryFail(title, why); return; }
   if (state === 'done') return;
   state = 'done';
   boom(me.x, me.y, true);
@@ -5668,8 +5795,8 @@ function XstripeTexture() {
 // ---------------------------------------------------------------
 function Xrank() { return course.length ? rank() : 1; }
 function XhudCourse() {
+  if (StoryActive()) { StoryHud(); return; }
   const cdat = XC.cd; if (!cdat) return;
-  if (XC.endless) { XendlessHud(); return; }
   $('#h3').style.color = '';
   const kmh = Math.round(me.v * 1.45), alt = Math.round(me.alt == null ? ALT : me.alt);
   let prog = '';
@@ -5689,6 +5816,7 @@ function XhudCourse() {
   $('#objbar').textContent = bits.length ? bits.join('  ·  ') : (me.ab ? '🔥 AFTERBURNER ENGAGED 🔥' : '');
 }
 function Xarrows() {
+  if (StoryActive()) { StoryArrows(); return; }
   if (!me || state === 'done') return;
   if (!me.gatesDone && course[me.next]) arrow3(course[me.next].x, course[me.next].y, '#ffd166');
   else balloons.slice(0, 5).forEach(b => arrow3(b.x, b.y, b.col));
@@ -6492,11 +6620,6 @@ async function XsubmitScore(score, o) {
         XA.user = Object.assign(XA.user, r.user);
         add('Daily rank #' + r.rank + ' of ' + r.of + ' · streak ' + (r.user.streak || 1) + ' 🔥');
       } else add('Streak ' + n + ' 🔥 · log in to join the leaderboard');
-    } else if (o.weekly) {
-      if (XA.user) {
-        const r = await Xapi('/weekly/score', 'POST', { score, time: t, hits: XC.hits });
-        add('Weekly rank #' + r.rank + ' of ' + r.of);
-      } else add('Log in to join the weekly leaderboard');
     } else if (o.code && XA.user) {
       await Xapi('/courses/' + o.code + '/score', 'POST', { score, time: t, hits: XC.hits });
       add('score posted to the course leaderboard');
@@ -6618,6 +6741,7 @@ function XrtLeave() { if (XR.sock) XR.sock.emit('rt:leave'); XR.lobby = null; XR
 
 // ---------------- Wiring ----------------
 function Xquit() {
+  if (StoryActive()) { StoryQuit(); return true; }
   if (mode !== 'course') return false;
   const o = XC.opt || {};
   if (o.rt && XR.sock) { XR.sock.emit('rt:leave'); XR.lobby = null; XR.code = ''; XR.inGameShown = false; }
@@ -6628,8 +6752,8 @@ function Xquit() {
   return true;
 }
 function XretryCourse() {
+  if (StoryActive()) { StoryRetry(); return; }
   const o = XC.opt || {};
-  if (XC.endless) { XstartEndless(o); return; }
   if (o.rt) {
     if (XR.isHost && XR.sock) XR.sock.emit('rt:rematch');
     XR.inGameShown = false;
@@ -6706,7 +6830,7 @@ XrefreshMe();
 
 
 // ==========================================================
-// CONTRAIL EXTENSIONS v3: Endless Run · Weekly Gauntlet · Ghost Chase
+// CONTRAIL EXTENSIONS v3: Courses · Records · Ghost Replays
 // ==========================================================
 function pad2(n) { return String(n).padStart(2, '0'); }
 function nextDailyMs() { const n = new Date(); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime(); }
@@ -6728,13 +6852,11 @@ function fmtScore(n) { return Math.round(n).toLocaleString('en-GB'); }
 function XtickLabels() {
   const set = (id, txt) => { const e = document.getElementById(id); if (e && e.offsetParent !== null) e.textContent = txt; };
   set('dy-reset', 'New daily challenge in ' + fmtCountdown(nextDailyMs()));
-  set('en-reset', 'New daily run in ' + fmtCountdown(nextDailyMs()));
-  set('wk-reset', 'Gauntlet resets in ' + fmtCountdown(nextWeeklyMs()));
 }
 setInterval(XtickLabels, 1000);
 
 // ---------------------------------------------------------------
-// Incremental obstacle meshes (endless runs add/remove obstacles constantly)
+// Incremental obstacle meshes (courses add/remove obstacles as they change)
 // ---------------------------------------------------------------
 function XbuildObstMesh(o) {
   let m;
@@ -6779,191 +6901,6 @@ function Xsync() {
 }
 
 // ---------------------------------------------------------------
-// ENDLESS RUN: endless seeded gate course, clock, combos
-// ---------------------------------------------------------------
-const XE = { R: null, g: 0, passed: 0, time: 0, score: 0, combo: 1, lastT: -99, px: 0, py: 0, pa: 0, over: false, best: 0, daily: false, date: '' };
-function XstartEndless(opt) {
-  opt = opt || {};
-  const daily = !!opt.daily, date = opt.date || todayUTC();
-  mode = 'course'; misIdx = 0;
-  clearEntities();
-  t = 0; score = 0; wave = 0; wt = 0; serviceCooldown = 0;
-  const seed = daily ? hashStr('contrail-endless-' + date) : (Math.random() * 4294967296) >>> 0;
-  const R = mulberry32(seed);
-  const sky = ['day', 'sunset', 'night'][Math.floor(R() * 3)];
-  const cdat = Xnorm({ kind: 'obstacle', name: daily ? 'Endless Run · ' + date : 'Endless Run · Practice', sky, gates: [], goal: {} });
-  XC.cd = cdat; XC.opt = Object.assign({}, opt, { daily, date }); XC.hits = 0; XC.done = false; XC.netT = 0;
-  XC.endless = true; XC.rec = []; XC.recT = 0; XC.hasTargets = false; XC.targetsTotal = 0;
-  $('#tc').style.display = touch ? 'flex' : 'none';
-  $('#freebar').style.display = 'none'; $('#pause-free').style.display = 'none'; $('#enext').style.display = 'none'; $('#pvp-board').style.display = 'none';
-  $('#h3').style.color = '';
-  msg('');
-  applySky(sky);
-  course = []; obst = []; balloons = [];
-  LAPS = 1e9;
-  const planeIdx = daily ? 0 : pi;
-  const a0 = R() * 6.283;
-  XE.R = R; XE.g = 0; XE.passed = 0; XE.time = 25; XE.score = 0; XE.combo = 1; XE.lastT = -99; XE.over = false;
-  XE.px = 0; XE.py = 0; XE.pa = a0; XE.daily = daily; XE.date = date;
-  XE.best = ld(daily ? 'ct_en_d_' + date : 'ct_en_best', 0);
-  racers = [];
-  me = mkr(0, PL[planeIdx], PL[planeIdx].col, 'You', 0, 0);
-  me.x = 0; me.y = 0; me.a = a0; me.v = 0; me.alt = Math.max(ALT, floorAt(0, 0) + 40);
-  me.gatesDone = false; me.pen = 0;
-  racers.push(me);
-  for (let i = 0; i < 9; i++) XgenGate();
-  state = 'count';
-  cd_set(3.99);
-  cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
-  setZoom(1, true);
-  $('#fire').style.display = 'none'; syncFireBtn();
-  show('hud');
-}
-function XgenGate() {
-  const R = XE.R, g = XE.g++;
-  const d = 950 + Math.min(g * 22, 720) + R() * 330;
-  let turn = (R() - .5) * (0.9 + Math.min(g * .022, .8));
-  if (Math.hypot(XE.px, XE.py) > 10500) turn = nrm(Math.atan2(-XE.py, -XE.px) - XE.pa) * .6 + (R() - .5) * .3;
-  XE.pa += turn;
-  const px = XE.px, py = XE.py;
-  XE.px += Math.cos(XE.pa) * d; XE.py += Math.sin(XE.pa) * d;
-  const amp = Math.min(g * 14, 360);
-  const alt = cl(380 + (R() - .5) * 2 * amp, 170, 950);
-  course.push({ x: XE.px, y: XE.py, rad: Math.max(125, 190 - g * 2.5), boost: g > 0 && g % 8 === 7, alt: Math.max(alt, floorAt(XE.px, XE.py) + 70), alt3d: true });
-  const mx = (px + XE.px) / 2, my = (py + XE.py) / 2, nx = -Math.sin(XE.pa), ny = Math.cos(XE.pa);
-  if (g >= 2 && R() < Math.min(.15 + g * .05, .85)) {
-    const off = (R() - .5) * 140;
-    obst.push({ k: 'p', x: mx + nx * off, y: my + ny * off, r: 55 + R() * 30, h: 380 + R() * 300, g });
-  }
-  if (g >= 6 && R() < Math.min(.12 + (g - 6) * .03, .5)) {
-    const off = (R() - .5) * 120, hl = 380;
-    obst.push({ k: 'w', x1: mx + nx * (off + hl), y1: my + ny * (off + hl), x2: mx + nx * (off - hl), y2: my + ny * (off - hl), h: 330 + R() * 120, g });
-  }
-  if (g >= 12 && R() < .5) {
-    const side = R() < .5 ? 1 : -1;
-    obst.push({ k: 'p', x: XE.px + nx * side * 270, y: XE.py + ny * side * 270, r: 60, h: 600, g });
-  }
-}
-function XonGate(G) {
-  XE.passed++;
-  XE.combo = (t - XE.lastT <= 5.5) ? Math.min(XE.combo + 1, 8) : 1;
-  XE.lastT = t;
-  const pts = 100 * XE.combo + (G.boost ? 150 : 0);
-  XE.score += pts;
-  const bonus = Math.max(2.0, 4.4 - XE.passed * .05) + (G.boost ? 2 : 0);
-  XE.time = Math.min(XE.time + bonus, 45);
-  spark(G.x, G.y, '#ffd166', 12, 240);
-  msg('+' + pts + (XE.combo > 1 ? '  ×' + XE.combo : ''), 650, '+' + bonus.toFixed(1) + 's');
-}
-function XendlessHit() {
-  XC.hits++;
-  XE.time -= 2.5; XE.combo = 1;
-  cam.shake = Math.max(cam.shake, 16);
-  msg('CRASH  −2.5s', 800, 'Combo lost');
-}
-function XendlessStep(dt) {
-  if (XE.over) return;
-  XE.time -= dt;
-  while (course.length - me.next < 9) XgenGate();
-  if (me.next > 6) { const trim = me.next - 3; course = course.slice(trim); me.next -= trim; }
-  const lowG = XE.passed - 4;
-  if (obst.length && obst[0].g < lowG) obst = obst.filter(o => o.g >= lowG);
-  if (XE.time <= 0) XendlessOver();
-}
-function XendlessOver() {
-  XE.over = true; state = 'done'; XC.done = true;
-  boom(me.x, me.y, true);
-  const key = XE.daily ? 'ct_en_d_' + XE.date : 'ct_en_best';
-  const best = ld(key, 0), nb = XE.score > best;
-  if (nb) sv(key, XE.score);
-  if (XE.daily) { const all = ld('ct_en_best', 0); if (XE.score > all) sv('ct_en_best', XE.score); }
-  XC.endSub = 'Score ' + fmtScore(XE.score) + ' · ' + XE.passed + ' gates · Best ' + fmtScore(Math.max(best, XE.score)) + (nb && best > 0 ? ' · NEW BEST!' : '');
-  end('TIME UP!', XC.endSub);
-  if (XE.daily && XA.user) {
-    Xapi('/endless/score', 'POST', { score: XE.score, gates: XE.passed }).then(r => {
-      if (mode === 'course' && state === 'done' && XC.endless) $('#es').textContent = XC.endSub + ' · Daily rank #' + r.rank + ' of ' + r.of;
-    }).catch(() => {});
-  } else if (XE.daily) $('#es').textContent = XC.endSub + ' · Log in to join the daily leaderboard';
-}
-function XendlessHud() {
-  const kmh = Math.round(me.v * 1.45), alt = Math.round(me.alt == null ? ALT : me.alt);
-  $('#h1').textContent = 'ENDLESS RUN · GATE ' + XE.passed;
-  $('#h2').textContent = kmh + ' KM/H · ALT ' + alt;
-  $('#h3').textContent = '⏱ ' + Math.max(0, XE.time).toFixed(1) + 's';
-  $('#h3').style.color = XE.time < 6 ? '#ef476f' : '';
-  $('#objbar').textContent = 'SCORE ' + fmtScore(XE.score) + '  ·  ×' + XE.combo + ' COMBO  ·  BEST ' + fmtScore(Math.max(XE.best, XE.score));
-}
-async function XopenEndless() {
-  show('endless');
-  XtickLabels();
-  $('#en-msg').textContent = '';
-  let info = null;
-  try { info = await Xapi('/endless'); } catch (e) { $('#en-msg').style.color = '#8fb0cc'; $('#en-msg').textContent = 'Offline mode: scores stay on this device.'; }
-  const date = info ? info.today : todayUTC();
-  XE.date = date;
-  const mine = info && info.mine ? info.mine.score : ld('ct_en_d_' + date, 0);
-  $('#en-me').innerHTML = 'Your best today: <b>' + (mine ? fmtScore(mine) : '—') + '</b> · All-time best: <b>' + fmtScore(Math.max(ld('ct_en_best', 0), info && info.best || 0)) + '</b>' + (XA.user ? '' : '<br><span style="color:var(--mut);font-size:12px">Log in to join the leaderboards.</span>');
-  const row = (t, i) => '<div>' + (i + 1) + '. ' + esc(t.user) + ' — ' + fmtScore(t.score) + (t.gates ? ' <span style="color:var(--mut)">(' + t.gates + ' gates)</span>' : '') + '</div>';
-  $('#en-board').innerHTML = '<b>Today\'s top runs</b>' + (info && info.top.length ? info.top.map(row).join('') : '<div style="color:var(--mut)">No runs yet today — be first!</div>');
-  $('#en-hall').innerHTML = '<b>Hall of fame (all-time)</b>' + (info && info.allTime.length ? info.allTime.map(row).join('') : '<div style="color:var(--mut)">Empty</div>');
-}
-
-// ---------------------------------------------------------------
-// WEEKLY GAUNTLET
-// ---------------------------------------------------------------
-function XweeklyCourse(week) {
-  const R = mulberry32(hashStr('contrail-weekly-' + week));
-  let x = (R() - .5) * 7000, y = (R() - .5) * 7000, a = R() * 6.283;
-  const gts = [], pylons = [], walls = [], targets = [];
-  const n = 18 + Math.floor(R() * 7);
-  let len = 0;
-  for (let i = 0; i < n; i++) {
-    a += (R() - .5) * 1.5;
-    if (Math.hypot(x, y) > 9500) a = Math.atan2(-y, -x) + (R() - .5) * .5;
-    const d = 1200 + R() * 900, px = x, py = y;
-    x += Math.cos(a) * d; y += Math.sin(a) * d; len += d;
-    gts.push({ x, y, alt: 200 + Math.floor(R() * 12) * 70, rad: 130 + Math.floor(R() * 4) * 15, boost: i % 6 === 4 });
-    if (i) {
-      const mx = (px + x) / 2, my = (py + y) / 2, nx = -Math.sin(a), ny = Math.cos(a), off = (R() - .5) * 150;
-      pylons.push({ x: mx + nx * off, y: my + ny * off, r: 55 + Math.floor(R() * 4) * 8, h: 420 + Math.floor(R() * 6) * 70 });
-      if (R() < .5) { const hl = 430; walls.push({ x1: mx + nx * (off + hl), y1: my + ny * (off + hl), x2: mx + nx * (off - hl), y2: my + ny * (off - hl), h: 360 + Math.floor(R() * 4) * 40 }); }
-    }
-    if (i % 2 === 1 && targets.length < 12) targets.push({ x: x + Math.cos(a + 1.57) * (350 + R() * 450) * (R() < .5 ? 1 : -1), y: y + Math.sin(a + 1.57) * (350 + R() * 450), alt: 220 + Math.floor(R() * 8) * 70 });
-  }
-  const names = ['The Gauntlet', 'Iron Gate', 'Storm Run', 'Needle Threader', 'Skyline Marathon', 'Razor Circuit', 'Last Light'];
-  return Xnorm({
-    kind: 'obstacle', name: names[hashStr(week) % names.length], desc: 'A long, tough course that lasts all week. Resets every Monday.',
-    sky: ['day', 'sunset', 'night'][Math.floor(R() * 3)], gates: gts, pylons, walls, targets,
-    goal: { timeLimit: Math.round(len / 640 * 1.6 + 70), maxHits: 8, plane: -1, text: '' }
-  });
-}
-const XWK = { week: thisWeek(), ch: null, top: [], mine: null };
-async function XopenWeekly() {
-  show('weekly');
-  XtickLabels();
-  $('#wk-msg').textContent = '';
-  let info = null;
-  try { info = await Xapi('/weekly'); } catch (e) { $('#wk-msg').style.color = '#8fb0cc'; $('#wk-msg').textContent = 'Offline mode: scores stay on this device.'; }
-  XWK.week = info ? info.week : thisWeek();
-  XWK.ch = XweeklyCourse(XWK.week);
-  XWK.top = info ? info.top : []; XWK.mine = info ? info.mine : null;
-  const ch = XWK.ch;
-  $('#wk-date').textContent = 'Week ' + XWK.week;
-  $('#wk-name').textContent = ch.name;
-  $('#wk-desc').textContent = ch.desc;
-  $('#wk-goals').innerHTML = XgoalList(ch).map(s => '<li>' + esc(s) + '</li>').join('');
-  const local = ld('ct_cb_weekly_' + XWK.week, 0);
-  const best = XWK.mine ? XWK.mine.score : (local && local < 1e9 ? local : null);
-  $('#wk-me').innerHTML = 'Your best this week: <b>' + (best ? fmt(best) : '—') + '</b>' + (XA.user ? '' : '<br><span style="color:var(--mut);font-size:12px">Log in to join the leaderboard.</span>');
-  $('#wk-board').innerHTML = '<b>This week\'s leaderboard</b>' + (XWK.top.length ? XWK.top.map((t, i) => '<div>' + (i + 1) + '. ' + esc(t.user) + ' — ' + fmt(t.score) + (t.hits ? ' (' + t.hits + ' hit' + (t.hits === 1 ? '' : 's') + ')' : '') + '</div>').join('') : '<div style="color:var(--mut)">No scores yet — be first!</div>');
-  XghostSelectFill($('#wk-ghost'), 'weekly:' + XWK.week);
-}
-async function XplayWeekly() {
-  const ghost = await XresolveGhost($('#wk-ghost').value, 'weekly:' + XWK.week);
-  XstartCourse(Xclone(XWK.ch), { ai: 0, weekly: true, week: XWK.week, id: 'weekly', ghostKey: 'weekly:' + XWK.week, ghost, back: () => XopenWeekly() });
-}
-
-// ---------------------------------------------------------------
 // GHOSTS: record every run, race your best or a champion
 // ---------------------------------------------------------------
 const XGH_INDEX = 'ct_gh_idx';
@@ -6978,7 +6915,7 @@ function XghostLocalSave(key, g) {
 const XghostServerKey = k => /^(daily:|weekly:|c:)/.test(k);
 function XrecStep(dt) {
   const o = XC.opt;
-  if (XC.endless || !o || o.rt || o.test || !o.ghostKey || XC.rec.length >= 10800) return;
+  if (!o || o.rt || o.test || !o.ghostKey || XC.rec.length >= 10800) return;
   XC.recT -= dt;
   if (XC.recT > 0) return;
   XC.recT += .2;
@@ -7022,7 +6959,7 @@ function Xghostfx(obj, on) {
   });
 }
 function XsaveGhost(sco, o) {
-  if (XC.endless || o.rt || o.test || !o.ghostKey || !XC.rec.length) return;
+  if (o.rt || o.test || !o.ghostKey || !XC.rec.length) return;
   XC.rec.push(Math.round(me.x), Math.round(me.y), Math.round(me.a * 100), Math.round(me.alt == null ? ALT : me.alt), 0, LAPS);
   const key = o.ghostKey, prev = XghostLocalGet(key);
   if (prev && prev.score <= sco) return;
@@ -7052,57 +6989,1188 @@ async function XghostSelectFill(sel, key) {
   sel.value = want;
   sel.onchange = () => sv('ct_ghostpref', sel.value);
 }
-// Ghost Chase hub
-const XGC = { rows: [] };
-async function XopenGhosts() {
-  show('ghosts');
-  $('#gc-msg').textContent = '';
-  const date = todayUTC(), week = thisWeek();
-  const rows = [
-    { id: 'daily', label: 'Daily Challenge', sub: date, key: 'daily:' + date },
-    { id: 'weekly', label: 'Weekly Gauntlet', sub: 'Week ' + week, key: 'weekly:' + week }
-  ];
-  XofficialCourses().forEach(c => rows.push({ id: 'off:' + c.id, label: c.data.name, sub: kindLabel(c.kind) + ' · Official', key: 'off:' + c.id, course: c }));
-  XlocalCourses().slice(0, 12).forEach(c => rows.push({ id: 'loc:' + c.id, label: c.name || c.data.name, sub: kindLabel(c.kind) + ' · My course', key: c.code ? 'c:' + c.code : 'loc:' + c.id, course: c }));
-  XGC.rows = rows;
-  const champs = await Promise.all(rows.map(r => XghostServerKey(r.key) ? Xapi('/ghost/' + encodeURIComponent(r.key) + '?meta=1').then(g => (g && g.none) ? null : g).catch(() => null) : null));
-  $('#gc-list').innerHTML = rows.map((r, i) => {
-    const mine = XghostLocalGet(r.key), ch = champs[i];
-    const bits = [];
-    bits.push(mine ? 'You ' + fmt(mine.score) : 'No personal ghost yet');
-    if (ch) bits.push('Champion ' + esc(ch.user) + ' ' + fmt(ch.score));
-    return '<div class="grow"><div class="gi"><b>' + esc(r.label) + '</b><span>' + esc(r.sub) + ' · ' + bits.join(' · ') + '</span></div><div class="gb">' +
-      '<button class="btn sm' + (mine ? ' p' : '') + '" data-gi="' + i + '" data-g="mine"' + (mine ? '' : ' disabled') + '>VS MY BEST</button>' +
-      '<button class="btn sm" data-gi="' + i + '" data-g="champ"' + (ch ? '' : ' disabled') + '>VS CHAMPION</button>' +
-      '<button class="btn sm" data-gi="' + i + '" data-g="off">FLY</button></div></div>';
-  }).join('');
+
+
+// ===== STORY MODE MODULE =====
+// ==========================================================
+// CONTRAIL STORY MODE
+//   Campaign engine: chapters, radio, briefings, saves.
+//   Reuses the course/mission engine (gates, obstacles,
+//   targets, smart AI, combat) rather than duplicating it.
+// ==========================================================
+var ST = {
+  saves: [null, null, null],
+  cloud: false,
+  cloudErr: '',
+  slot: -1,
+  data: null,
+  brief: -1,
+  saveMode: 'load'
+};
+var STORY = null;
+var ST_SLOTS = 3;
+var ST_LOCAL_KEY = 'ct_story_saves';
+
+// ---------- course building helpers ----------
+// Straight-ish route through waypoints [x, z, alt], one gate roughly every `sp` units.
+function stPath(wps, sp) {
+  sp = sp || 850;
+  const G = [];
+  let carry = 0;
+  for (let i = 1; i < wps.length; i++) {
+    const a = wps[i - 1], b = wps[i];
+    const dx = b[0] - a[0], dz = b[1] - a[1];
+    const L = Math.hypot(dx, dz) || 1;
+    const alt1 = a[2] == null ? 600 : a[2], alt2 = b[2] == null ? 600 : b[2];
+    for (let d = carry; d < L; d += sp) {
+      const u = d / L;
+      G.push({ x: a[0] + dx * u, y: a[1] + dz * u, alt: alt1 + (alt2 - alt1) * u, rad: 168 });
+    }
+    carry = Math.max(0, carry + Math.ceil((L - carry) / sp) * sp - L);
+  }
+  // always finish exactly on the last waypoint so the route ends where intended
+  const last = wps[wps.length - 1];
+  if (G.length && Math.hypot(G[G.length - 1].x - last[0], G[G.length - 1].y - last[1]) > sp * 0.45) {
+    G.push({ x: last[0], y: last[1], alt: last[2] == null ? 600 : last[2], rad: 168 });
+  }
+  return G;
 }
-async function XplayGhostRow(i, choice) {
-  const r = XGC.rows[i]; if (!r) return;
-  const ghost = await XresolveGhost(choice, r.key);
-  if (choice !== 'off' && !ghost) { $('#gc-msg').style.color = '#ef476f'; $('#gc-msg').textContent = 'That ghost is not available.'; return; }
-  const back = () => XopenGhosts();
-  if (r.id === 'daily') {
-    let info = null; try { info = await Xapi('/daily'); } catch (e) {}
-    const ch = info && info.challenge ? Xnorm(info.challenge) : XdefaultDaily(todayUTC());
-    XstartCourse(Xclone(ch), { ai: 0, daily: true, date: todayUTC(), id: 'daily', ghostKey: r.key, ghost, planeIdx: ch.goal.plane >= 0 ? ch.goal.plane : pi, back });
-  } else if (r.id === 'weekly') XstartCourse(Xclone(XweeklyCourse(thisWeek())), { ai: 0, weekly: true, week: thisWeek(), id: 'weekly', ghostKey: r.key, ghost, back });
-  else XstartCourse(Xclone(r.course.data), { ai: 0, id: r.course.id, code: r.course.code, ghostKey: r.key, ghost, back });
+
+// Weaving section between two points: `n` gates drifting side to side.
+function stZig(x1, z1, x2, z2, n, amp, alt1, alt2) {
+  const G = [];
+  const dx = x2 - x1, dz = z2 - z1, L = Math.hypot(dx, dz) || 1;
+  const px = -dz / L, pz = dx / L;
+  for (let i = 0; i < n; i++) {
+    const u = (i + 0.5) / n;
+    const off = Math.sin(u * Math.PI * 3) * amp;
+    G.push({
+      x: x1 + dx * u + px * off,
+      y: z1 + dz * u + pz * off,
+      alt: alt1 + (alt2 - alt1) * u + Math.sin(u * Math.PI * 2) * 55,
+      rad: 158
+    });
+  }
+  return G;
 }
-function XmodesTags() {
+
+// Pylons between every `every`th gate pair, nudged off the racing line.
+function stPylons(G, every, r, h, side) {
+  const P = [];
+  for (let i = 1; i < G.length; i += every) {
+    const a = G[i - 1], b = G[i];
+    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+    const px = -dy / L, pz = dx / L, s = side || 1;
+    P.push({ x: (a.x + b.x) / 2 + px * 210 * s, y: (a.y + b.y) / 2 + pz * 210 * s, r: r || 58, h: h || 640 });
+    if (i % (every * 2) === 0) P.push({ x: (a.x + b.x) / 2 - px * 210 * s, y: (a.y + b.y) / 2 - pz * 210 * s, r: (r || 58) * .9, h: (h || 640) * .85 });
+  }
+  return P;
+}
+
+function stWalls(G, every, gap, h) {
+  const W = [], len = 560;
+  const g = gap || 280;
+  for (let i = 1; i < G.length; i += every) {
+    const a = G[i - 1], b = G[i];
+    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+    const px = -dy / L, pz = dx / L;
+    const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+    W.push({ x1: cx + px * g, y1: cy + pz * g, x2: cx + px * (g + len), y2: cy + pz * (g + len), h: h || 380 });
+    W.push({ x1: cx - px * g, y1: cy - pz * g, x2: cx - px * (g + len), y2: cy - pz * (g + len), h: h || 380 });
+  }
+  return W;
+}
+
+// Patient gate circle used by the racing chapter.
+function stLoop(cx, cz, rx, rz, n, alt, rad) {
+  const G = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.283185;
+    G.push({ x: cx + Math.cos(a) * rx, y: cz + Math.sin(a) * rz, alt: alt == null ? 360 : alt, rad: rad || 175 });
+  }
+  return G;
+}
+
+// ==========================================================
+// CHAPTER DATA — ten missions, roughly an hour of campaign
+// ==========================================================
+var ST_CH = [
+
+{
+  id: 'ch01', n: 1, title: 'First Light', place: 'Port Aurora → Vega City',
+  tag: 'Passenger flight', mins: 5, sky: 'day', plane: 0,
+  brief: 'You have flown this route a hundred times in the simulator. Today it is real: Meridian Air Flight 214, fourteen passengers, and Captain Elena Voss in the right-hand seat grading every input you make. Take the departure corridor out of Port Aurora, follow the valley east, and put her down gently at Vega City International.',
+  comms: [
+    ['Capt. Voss', 'Relax your shoulders. The aircraft can feel your grip on the stick.'],
+    ['Mira Chen · Dispatch', 'Meridian 214, you are cleared for the eastern corridor. Smooth air all the way.'],
+    ['Capt. Voss', 'Landing is the only part that counts. Get the speed down before the threshold.']
+  ],
+  intro: { k: 'CHAPTER ONE', t: 'First Light', s: 'PORT AURORA → VEGA CITY' },
+  build() {
+    const gates = stPath([
+      [-6900, -1500, 760], [-4300, -700, 720], [-1400, 600, 680], [1800, 1500, 640],
+      [4600, 2500, 560], [5400, 3800, 420], [6100, 4900, 280], [7250, 4900, 215]
+    ], 760);
+    return {
+      course: {
+        kind: 'obstacle', name: 'First Light', sky: 'day', gates,
+        pylons: [], walls: [], targets: [],
+        start: { x: -6900, y: -1500, a: 0, alt: 760 },
+        goal: { timeLimit: 480, maxHits: -1, plane: 0, text: '' }
+      },
+      objectives: [
+        { id: 'route', text: 'Fly the departure corridor to Vega City', kind: 'gates' },
+        { id: 'land', text: 'Land on the runway at Vega City International', kind: 'land' }
+      ],
+      dialogue: [
+        { t: 3, who: 'Capt. Voss', text: 'Climb-out looks good. Keep the wings level through the valley and let the aircraft do the work.' },
+        { t: 26, who: 'Mira Chen · Dispatch', text: 'Meridian 214, traffic is light. You are the only thing in the eastern corridor this morning.' },
+        { gate: 8, who: 'Capt. Voss', text: 'Halfway. Your speed is drifting high — ease the throttle back a notch.' },
+        { gate: 16, who: 'Mira Chen · Dispatch', text: 'Vega City approach, Meridian 214. Runway is clear, wind calm.' },
+        { on: 'gateDone', who: 'Capt. Voss', text: 'Gates are behind us. Now the real test: gear down, speed below 580, sink onto the numbers.' }
+      ]
+    };
+  },
+  outro: 'On the apron at Vega City, Voss signs your logbook without a word, then taps the windscreen. "See that?" A matte-black delta is sliding past the terminal, no livery, no transponder light. By the time you ask, it is gone. Dispatch logs it as a glitch.'
+},
+
+{
+  id: 'ch02', n: 2, title: 'Priority Cargo', place: 'Timberline Alps',
+  tag: 'Emergency cargo', mins: 6, sky: 'sunset', plane: 1,
+  brief: 'A hospital in Ashford is waiting on a donor organ and the courier flight has gone technical. Meridian is asking you to fly the crate through the Timberline pass — below the ridgeline, around the pylons, and fast. The weather is closing and the clock started the moment the cooler was sealed.',
+  comms: [
+    ['Mira Chen · Dispatch', 'You are the only aircraft with the range. Six hours of viability in that cooler.'],
+    ['Capt. Voss', 'Low and slow through the pass. The mountains do not negotiate.'],
+    ['Mira Chen · Dispatch', 'Ashford is standing by. Do not be late.']
+  ],
+  intro: { k: 'CHAPTER TWO', t: 'Priority Cargo', s: 'TIMBERLINE ALPS · TIME CRITICAL' },
+  build() {
+    let gates = [];
+    gates = gates.concat(stZig(-11200, -6200, -10600, -8100, 13, 240, 700, 520));
+    gates = gates.concat(stZig(-10600, -8100, -12900, -8500, 13, 230, 500, 470));
+    gates = gates.concat(stZig(-12900, -8500, -11600, -10200, 13, 210, 500, 640));
+    const pylons = stPylons(gates, 4, 56, 620, 1);
+    return {
+      course: {
+        kind: 'obstacle', name: 'Priority Cargo', sky: 'sunset', gates,
+        pylons, walls: [], targets: [],
+        start: { x: -11350, y: -5900, a: -1.62, alt: 720 },
+        goal: { timeLimit: 330, maxHits: 3, plane: 1, text: 'Deliver the cargo before the timer runs out.' }
+      },
+      objectives: [
+        { id: 'route', text: 'Fly the mountain pass to Ashford without losing the cargo', kind: 'gates' },
+        { id: 'clean', text: 'Keep obstacle hits to three or fewer', kind: 'hits', n: 3 }
+      ],
+      dialogue: [
+        { t: 4, who: 'Mira Chen · Dispatch', text: 'Cargo is live and the cooler is green. Timberline pass is ahead — stay under the cloud base.' },
+        { t: 35, who: 'Capt. Voss', text: 'Those pylons are unlit. Fly the gaps, not the line.' },
+        { gate: 12, who: 'Mira Chen · Dispatch', text: 'Ashford confirms they have a surgical team scrubbed and waiting. Keep going.' },
+        { gate: 26, who: 'Capt. Voss', text: 'Last ridge. Breathe. You are through the worst of it.' }
+      ]
+    };
+  },
+  outro: 'The cooler is on a gurney before your engines spool down. Nobody thanks you; they are already running. Voss watches the theatre doors swing shut. "That is the job," she says. "Nobody claps. Somebody lives." Your phone buzzes: a Meridian contract notice, cancelled. The client has "moved to another operator".'
+},
+
+{
+  id: 'ch03', n: 3, title: 'Ridge Race', place: 'Ashford Ridge Circuit',
+  tag: 'Race vs AI', mins: 5, sky: 'sunset', plane: 0,
+  brief: 'Meridian enters a crew in the Ridge Circuit exhibition every year and every year Dax Keller wins it. This year the company needs the publicity, and Voss has put your name on the entry form. Two laps, four aircraft, no handicaps. Beat Dax and the hangar stops calling you "the new kid".',
+  comms: [
+    ['Dax Keller', 'They gave you my slot? Cute. Try not to take the scenic route.'],
+    ['Capt. Voss', 'He will brake late into the ridge turn. Do not copy him. Fly your own line.'],
+    ['Mira Chen · Dispatch', 'All four aircraft confirmed. Two laps. Good luck, Meridian.']
+  ],
+  intro: { k: 'CHAPTER THREE', t: 'Ridge Race', s: 'ASHFORD RIDGE CIRCUIT · 2 LAPS' },
+  build() {
+    const gates = stLoop(0, 2900, 3000, 2350, 12, 360, 178);
+    return {
+      course: {
+        kind: 'race', name: 'Ridge Race', sky: 'sunset', gates, pylons: [], walls: [], targets: [],
+        laps: 2, loop: true, start: null, goal: { timeLimit: 0, maxHits: -1, plane: -1, text: 'Two laps. Beat Dax Keller.' }
+      },
+      ai: 3, diff: 1, laps: 2,
+      objectives: [
+        { id: 'race', text: 'Complete two laps of the Ridge Circuit', kind: 'race' },
+        { id: 'beat', text: 'Finish ahead of Dax Keller', kind: 'flag' }
+      ],
+      dialogue: [
+        { t: 2, who: 'Dax Keller', text: 'Try to keep up, rookie. I will even leave a contrail for you to follow.' },
+        { t: 22, who: 'Capt. Voss', text: 'He is wide into the second turn. That is your gap — take it.' },
+        { gate: 9, who: 'Mira Chen · Dispatch', text: 'Lap one complete. Dax is right behind you. Do not look back.' },
+        { gate: 18, who: 'Capt. Voss', text: 'Final lap. Smooth hands. Let the aircraft carry the speed.' }
+      ]
+    };
+  },
+  onStart(rt) {
+    const dax = racers[1];
+    if (dax) { dax.name = 'Dax Keller'; dax.skill = Math.min(1, dax.skill); }
+    rt.dax = dax || null;
+  },
+  onCourseDone(rt) {
+    const dax = rt.dax;
+    const myTime = t;
+    if (dax && dax.fin && dax.fin < myTime) {
+      stFail('DAX KELLER WINS', 'He crossed the line ' + fmt(dax.fin - myTime) + ' ahead of you. The circuit stays his — for now.');
+      return false;
+    }
+    stObjDone('race'); stObjDone('beat');
+    return true;
+  },
+  outro: 'Dax climbs out of his cockpit and looks at the scoreboard for a long time. Then he laughs, once, and offers you a hand. "Fine. You can fly." Later, in the hangar bar, he leans in: "You ever see a black jet with no markings? I have. Three of them, parked at a private strip out past Ironwood. Nobody would tell me whose."'
+},
+
+{
+  id: 'ch04', n: 4, title: 'Ghost Signal', place: 'Meadowbrook Sector',
+  tag: 'Aircraft interception', mins: 5, sky: 'sunset', plane: 0,
+  brief: 'Air traffic control has a contact with no transponder, no callsign and no flight plan, orbiting Meadowbrook at speed. You are the closest Meridian aircraft. Control wants it identified. The contact does not want to be identified — and when you get close, it turns on you.',
+  comms: [
+    ['Mira Chen · Dispatch', 'Control is asking us to look. Just look. Do not start anything.'],
+    ['Unknown', 'Meridian two-one-four. Turn away. This does not concern you.'],
+    ['Capt. Voss', 'They are armed. You are cleared to defend yourself.']
+  ],
+  intro: { k: 'CHAPTER FOUR', t: 'Ghost Signal', s: 'MEADOWBROOK SECTOR · UNIDENTIFIED CONTACT' },
+  build() {
+    return {
+      course: {
+        kind: 'obstacle', name: 'Ghost Signal', sky: 'sunset', gates: [], pylons: [], walls: [], targets: [],
+        start: { x: 3800, y: -1900, a: -1.57, alt: 720 },
+        goal: { timeLimit: 260, maxHits: -1, plane: -1, text: 'Destroy all three unidentified aircraft.' }
+      },
+      objectives: [{ id: 'kill', text: 'Destroy the three unidentified aircraft', kind: 'kill', n: 3 }],
+      enemies: [
+        { dx: 600, dy: -1500, hp: 5, v: 790, ace: true, cool: 1.0, name: 'Onyx 1' },
+        { dx: -1700, dy: -2400, hp: 4, v: 760, ace: false, cool: 1.3, name: 'Onyx 2' },
+        { dx: 2100, dy: -3000, hp: 4, v: 770, ace: true, cool: 1.15, name: 'Onyx 3' }
+      ],
+      dialogue: [
+        { t: 3, who: 'Mira Chen · Dispatch', text: 'Contact is holding three thousand metres, banking hard. No transponder, no callsign, no response at all.' },
+        { t: 18, who: 'Unknown', text: 'You are entering restricted airspace, Meridian. Turn away now.' },
+        { t: 30, who: 'Capt. Voss', text: 'They just lit us up on radar. Weapons free — put them down before they reach the city.' },
+        { on: 'kill', who: 'Mira Chen · Dispatch', text: 'Contact down. No markings, no registration. Meridian wants this buried — I am sending you the tail number anyway.' }
+      ]
+    };
+  },
+  outro: 'The wreck lies in a meadow, black composite and no insignia. The tail number Mira sends you matches a Meridian test airframe that was written off two years ago. Voss reads the message twice and deletes it. "Do not repeat that to anyone," she says. "Not yet."'
+},
+
+{
+  id: 'ch05', n: 5, title: 'Storm Front', place: 'Harborview Coast',
+  tag: 'Emergency rescue', mins: 6, sky: 'night', plane: 1,
+  brief: 'The coast road is under water and Harborview is cut off. A clinic on the headland has forty people and no power. The only way in is low, at night, through a storm that has already taken one rescue flight. Fly the supply line under the weather and get the crates to the drop markers.',
+  comms: [
+    ['Mira Chen · Dispatch', 'Coast guard cannot get in. You are it.'],
+    ['Clinic · Harborview', 'We can see lights on the water. Please hurry.'],
+    ['Capt. Voss', 'Low, slow and steady. The sea does not forgive a heavy hand.']
+  ],
+  intro: { k: 'CHAPTER FIVE', t: 'Storm Front', s: 'HARBORVIEW COAST · NIGHT RESCUE' },
+  build() {
+    let gates = [];
+    gates = gates.concat(stZig(-7700, 9100, -4500, 11300, 14, 300, 240, 220));
+    gates = gates.concat(stZig(-4500, 11300, -6900, 12100, 14, 260, 230, 200));
+    const walls = stWalls(gates, 7, 420, 300);
+    return {
+      course: {
+        kind: 'obstacle', name: 'Storm Front', sky: 'night', gates,
+        pylons: [], walls, targets: [],
+        start: { x: -7900, y: 8800, a: 0.45, alt: 300 },
+        goal: { timeLimit: 340, maxHits: 4, plane: 1, text: 'Reach every drop marker before the storm closes in.' }
+      },
+      objectives: [
+        { id: 'route', text: 'Fly the supply line through the storm', kind: 'gates' },
+        { id: 'alive', text: 'Keep the aircraft in one piece (max 4 hits)', kind: 'hits', n: 4 }
+      ],
+      dialogue: [
+        { t: 3, who: 'Mira Chen · Dispatch', text: 'Visibility is under a kilometre. Your instruments are better than your eyes tonight.' },
+        { t: 28, who: 'Clinic · Harborview', text: 'We have moved everyone to the upper floor. The water is at the door.' },
+        { gate: 10, who: 'Capt. Voss', text: 'First crates away. They see them. Keep going — two more passes.' },
+        { gate: 22, who: 'Mira Chen · Dispatch', text: 'Coast guard says the tide peaks in four minutes. Make this one count.' }
+      ]
+    };
+  },
+  outro: 'The last crate lands in the clinic courtyard and forty people have water, blankets and a generator. On your way out, lightning lights up the bay and you see it: a black delta, holding station offshore, watching the rescue. It does not move. It does not answer. Then the storm swallows it.'
+},
+
+{
+  id: 'ch06', n: 6, title: 'Blackwake', place: 'New Solis Corridor',
+  tag: 'Escort under fire', mins: 6, sky: 'day', plane: 0,
+  brief: 'Three Meridian freighters are moving flight-control hardware across the New Solis corridor. Intelligence says somebody wants that hardware badly enough to shoot for it. Fly escort: keep the corridor, keep the freighters alive, and put down anything that comes at them.',
+  comms: [
+    ['Mira Chen · Dispatch', 'Freighters are heavy and slow. They cannot manoeuvre. You are their only cover.'],
+    ['Freighter Lead', 'We have fast movers on the scope. Four, maybe five.'],
+    ['Capt. Voss', 'They are drones. No pilot, no hesitation. Shoot first.']
+  ],
+  intro: { k: 'CHAPTER SIX', t: 'Blackwake', s: 'NEW SOLIS CORRIDOR · ESCORT' },
+  build() {
+    const gates = stPath([
+      [400, -7600, 720], [1500, -6100, 620], [2600, -5100, 580], [3400, -4100, 540], [2500, -3000, 580]
+    ], 780);
+    return {
+      course: {
+        kind: 'obstacle', name: 'Blackwake', sky: 'day', gates, pylons: [], walls: [], targets: [],
+        start: { x: 200, y: -7900, a: 1.36, alt: 740 },
+        goal: { timeLimit: 330, maxHits: -1, plane: -1, text: 'Escort the convoy and destroy the attacking drones.' }
+      },
+      objectives: [
+        { id: 'route', text: 'Stay with the freighter convoy through the corridor', kind: 'gates' },
+        { id: 'kill', text: 'Destroy all five attack drones', kind: 'kill', n: 5 }
+      ],
+      enemies: [
+        { dx: 1200, dy: -1200, hp: 3, v: 640, ace: false, cool: 1.4, name: 'Drone A' },
+        { dx: -1400, dy: -900, hp: 3, v: 650, ace: false, cool: 1.4, name: 'Drone B' },
+        { dx: 200, dy: -2600, hp: 4, v: 660, ace: true, cool: 1.2, name: 'Drone C' },
+        { dx: 2400, dy: -2100, hp: 3, v: 640, ace: false, cool: 1.5, name: 'Drone D' },
+        { dx: -2000, dy: -2800, hp: 4, v: 655, ace: true, cool: 1.25, name: 'Drone E' }
+      ],
+      dialogue: [
+        { t: 3, who: 'Freighter Lead', text: 'Meridian escort, we have company. Twenty kilometres and closing fast.' },
+        { t: 24, who: 'Capt. Voss', text: 'Break right and cut across their approach. Make them turn away from the freighters.' },
+        { gate: 8, who: 'Mira Chen · Dispatch', text: 'Convoy is halfway. Two drones left on the scope — finish them.' },
+        { on: 'kill', who: 'Freighter Lead', text: 'All clear. We owe you one, Meridian. Somebody knew exactly when we were moving.' }
+      ]
+    };
+  },
+  outro: 'The freighters land safely. That night Meridian security seals the operations floor and takes statements. Someone leaked the convoy schedule, and the only people with access were senior staff. You notice Anton Reeve, the vice president, watching you from across the hangar.'
+},
+
+{
+  id: 'ch07', n: 7, title: 'The Mole', place: 'Ironwood Industrial Belt',
+  tag: 'High-speed evasion', mins: 6, sky: 'night', plane: 2,
+  brief: 'Meridian security has frozen your flight privileges pending "an internal review" — and two interceptors are already airborne to escort you down. Dax is on the radio with a way out: a stolen jet, a corridor through the Ironwood belt, and a data core that proves who has been selling Meridian flight-control codes. Fly it out. Do not stop.',
+  comms: [
+    ['Dax Keller', 'They are going to pin this on you. I have seen the paperwork.'],
+    ['Capt. Voss', 'I cannot help you officially. Off the record: fly low, fly fast, do not let them box you in.'],
+    ['Dax Keller', 'The core is in the nose. Get it to Silverbay and this whole thing breaks open.']
+  ],
+  intro: { k: 'CHAPTER SEVEN', t: 'The Mole', s: 'IRONWOOD BELT · RUN THE BLOCKADE' },
+  build() {
+    const gates = stPath([
+      [13200, -3600, 620], [12400, -2400, 580], [13600, -1200, 540], [12800, 200, 580], [14100, 1400, 620]
+    ], 700).map((g, i) => ({ x: g.x, y: g.y, alt: g.alt, rad: 162, boost: i % 3 === 1 }));
+    return {
+      course: {
+        kind: 'obstacle', name: 'The Mole', sky: 'night', gates, pylons: [], walls: [], targets: [],
+        start: { x: 13300, y: -3900, a: -1.45, alt: 640 },
+        goal: { timeLimit: 260, maxHits: -1, plane: 2, text: 'Outrun the interceptors and reach Silverbay.' }
+      },
+      objectives: [
+        { id: 'route', text: 'Run the Ironwood corridor at speed', kind: 'gates' },
+        { id: 'alive', text: 'Survive the interceptors', kind: 'survive' }
+      ],
+      enemies: [
+        { dx: 900, dy: 2400, hp: 8, v: 700, ace: true, cool: 1.6, name: 'Interceptor 1' },
+        { dx: -1600, dy: 3000, hp: 8, v: 690, ace: true, cool: 1.7, name: 'Interceptor 2' }
+      ],
+      dialogue: [
+        { t: 3, who: 'Dax Keller', text: 'Two of them behind you. They will try to cut you off at the towers — do not let them.' },
+        { t: 30, who: 'Meridian Security', text: 'Unidentified aircraft, cut your speed and land immediately or you will be treated as hostile.' },
+        { gate: 9, who: 'Capt. Voss', text: 'I am not on this channel. But you are doing fine. Keep the nose down.' },
+        { gate: 18, who: 'Dax Keller', text: 'Core is transmitting. Whatever is on it, it is big. Silverbay is twenty out.' }
+      ]
+    };
+  },
+  outro: 'The data core decrypts on the ground at Silverbay. Flight-control override codes, sold in batches, signed off by an internal account with executive clearance. Every black aircraft in the sky has been flying on Meridian software, and someone inside the company has been handing out the keys.'
+},
+
+{
+  id: 'ch08', n: 8, title: 'Silent Fleet', place: 'Silverbay Outlands',
+  tag: 'Radar strike & landing', mins: 6, sky: 'night', plane: 2,
+  brief: 'The codes point to a private strip in the Silverbay outlands. Four military-grade radar sites are guarding it — blind them, then get in close enough to confirm what is parked on that apron. You will have one pass before they scramble. Make it count, then land at Silverbay Regional with the evidence.',
+  comms: [
+    ['Dax Keller', 'Four radar sites. Take them out and the strip goes blind.'],
+    ['Capt. Voss', 'That is a military air-defence network. Somebody is very well funded.'],
+    ['Mira Chen · Dispatch', 'Whatever you find, bring proof back. Not a story. Proof.']
+  ],
+  intro: { k: 'CHAPTER EIGHT', t: 'Silent Fleet', s: 'SILVERBAY OUTLANDS · NIGHT RECON' },
+  build() {
+    const gates = stPath([
+      [-11800, 4200, 700], [-12600, 5000, 520], [-13300, 5700, 400], [-14200, 6400, 250], [-13700, 6400, 205]
+    ], 800);
+    return {
+      course: {
+        kind: 'obstacle', name: 'Silent Fleet', sky: 'night', gates, pylons: [], walls: [], targets: [],
+        start: { x: -11600, y: 4000, a: 0.72, alt: 720 },
+        goal: { timeLimit: 420, maxHits: -1, plane: 2, text: 'Destroy the radar sites, then land at Silverbay Regional.' }
+      },
+      radars: [
+        { dx: -300, dy: 900, hp: 6 }, { dx: 900, dy: 300, hp: 6 },
+        { dx: -1200, dy: 200, hp: 6 }, { dx: 200, dy: -700, hp: 6 }
+      ],
+      objectives: [
+        { id: 'radar', text: 'Destroy all four radar sites', kind: 'radar', n: 4 },
+        { id: 'route', text: 'Fly the recon corridor', kind: 'gates' },
+        { id: 'land', text: 'Land at Silverbay Regional with the evidence', kind: 'land' }
+      ],
+      dialogue: [
+        { t: 3, who: 'Dax Keller', text: 'Radar sites are hot. They will throw flak the moment you are inside their ring.' },
+        { t: 26, who: 'Capt. Voss', text: 'Hit them from above and keep moving. Do not orbit.' },
+        { on: 'radar', who: 'Mira Chen · Dispatch', text: 'Their scope just went dark. You have a window — get your eyes on that apron.' },
+        { on: 'gateDone', who: 'Dax Keller', text: 'I count thirty airframes. No cockpits. They are autonomous. Get out of there and land.' }
+      ]
+    };
+  },
+  outro: 'Thirty aircraft, no cockpits, all of them wearing Meridian flight-control software. The strip is a launch site. Mira runs the registration data twice and goes very quiet. Then: "Three of them are already airborne. Heading for Port Aurora, Vega City and New Solis."'
+},
+
+{
+  id: 'ch09', n: 9, title: 'Three Cities', place: 'Port Aurora',
+  tag: 'City defence', mins: 6, sky: 'night', plane: 2,
+  brief: 'The first wave is over Port Aurora: six autonomous bombers, no crews, no orders to turn back. If they reach the towers the city loses everything. There is no time to evacuate and no time to argue. Get airborne and stop them.',
+  comms: [
+    ['Mira Chen · Dispatch', 'Six contacts. They are not answering any handshake.'],
+    ['Capt. Voss', 'You are the only armed aircraft in the sector. Make every pass count.'],
+    ['Port Aurora Control', 'We are clearing the airspace. Everything else is going around. Please hurry.']
+  ],
+  intro: { k: 'CHAPTER NINE', t: 'Three Cities', s: 'PORT AURORA · INTERCEPT' },
+  build() {
+    return {
+      course: {
+        kind: 'obstacle', name: 'Three Cities', sky: 'night', gates: [], pylons: [], walls: [], targets: [],
+        start: { x: -7200, y: -600, a: -1.57, alt: 800 },
+        goal: { timeLimit: 210, maxHits: -1, plane: 2, text: 'Destroy all six bombers before they reach the city.' }
+      },
+      objectives: [{ id: 'kill', text: 'Destroy all six autonomous bombers', kind: 'kill', n: 6 }],
+      enemies: [
+        { dx: 1400, dy: -2600, hp: 3, v: 640, ace: false, cool: 1.5, name: 'Bomber 1' },
+        { dx: -1100, dy: -3100, hp: 3, v: 635, ace: false, cool: 1.5, name: 'Bomber 2' },
+        { dx: 2600, dy: -3600, hp: 3, v: 645, ace: false, cool: 1.4, name: 'Bomber 3' },
+        { dx: -2400, dy: -2200, hp: 4, v: 630, ace: true, cool: 1.3, name: 'Bomber 4' },
+        { dx: 300, dy: -4400, hp: 3, v: 640, ace: false, cool: 1.5, name: 'Bomber 5' },
+        { dx: 3400, dy: -2000, hp: 4, v: 650, ace: true, cool: 1.25, name: 'Bomber 6' }
+      ],
+      dialogue: [
+        { t: 3, who: 'Mira Chen · Dispatch', text: 'They are flying straight lines. No evasion. They are not expecting a fighter.' },
+        { t: 30, who: 'Capt. Voss', text: 'Three down. Do not get comfortable — the last two are carrying something heavy.' },
+        { on: 'kill', who: 'Port Aurora Control', text: 'All contacts destroyed. The city is clear. Meridian, we owe you everything.' }
+      ]
+    };
+  },
+  outro: 'Port Aurora is intact. Vega City and New Solis are not so lucky — the other two waves got through before anyone could reach them. The death toll is small only because the targets were infrastructure. On the radio, a calm voice cuts through every channel at once: "You have delayed the schedule, not changed it."'
+},
+
+{
+  id: 'ch10', n: 10, title: 'Last Light', place: 'Northwatch Storm',
+  tag: 'Final mission', mins: 8, sky: 'night', plane: 2,
+  brief: 'The launch orders are coming from a command aircraft holding station inside the Northwatch storm. Reef, escorts, control nodes — it is a flying fortress and it is already transmitting the next wave. Fly into the storm, cut the head off the operation, and end this. Everything Meridian has left is behind you.',
+  comms: [
+    ['Capt. Voss', 'I am flying with you. Not officially. Try to keep up.'],
+    ['Dax Keller', 'Warden is in there. That is the aircraft running the whole thing.'],
+    ['Mira Chen · Dispatch', 'If that transmission completes, three more cities go dark. Stop it.']
+  ],
+  intro: { k: 'FINAL CHAPTER', t: 'Last Light', s: 'NORTHWATCH STORM · END OF THE LINE' },
+  build() {
+    let gates = [];
+    gates = gates.concat(stZig(-5200, -11200, -3000, -12800, 12, 300, 620, 520));
+    gates = gates.concat(stZig(-3000, -12800, -6400, -14000, 12, 280, 520, 600));
+    const targets = [];
+    for (let i = 0; i < 4; i++) {
+      const a = i / 4 * 6.283185;
+      targets.push({ x: -4600 + Math.cos(a) * 1300, y: -13100 + Math.sin(a) * 1100, alt: 520 + (i % 2) * 120 });
+    }
+    return {
+      course: {
+        kind: 'obstacle', name: 'Last Light', sky: 'night', gates, pylons: [], walls: [], targets,
+        start: { x: -5200, y: -10900, a: -1.4, alt: 680 },
+        goal: { timeLimit: 520, maxHits: -1, plane: 2, text: 'Reach Warden, destroy the escorts and the control nodes.' }
+      },
+      objectives: [
+        { id: 'route', text: 'Fly the storm corridor to Warden', kind: 'gates' },
+        { id: 'kill', text: 'Destroy the six escort fighters', kind: 'kill', n: 6 },
+        { id: 'cores', text: 'Destroy the four flight-control nodes', kind: 'targets', n: 4 }
+      ],
+      enemies: [
+        { dx: 900, dy: -1400, hp: 4, v: 700, ace: true, cool: 1.15, name: 'Escort 1' },
+        { dx: -1500, dy: -1800, hp: 4, v: 690, ace: true, cool: 1.2, name: 'Escort 2' },
+        { dx: 2200, dy: -2600, hp: 5, v: 710, ace: true, cool: 1.1, name: 'Escort 3' },
+        { dx: -2400, dy: -3200, hp: 4, v: 700, ace: false, cool: 1.35, name: 'Escort 4' },
+        { dx: 300, dy: -4000, hp: 5, v: 705, ace: true, cool: 1.15, name: 'Escort 5' },
+        { dx: 1600, dy: -4600, hp: 4, v: 695, ace: false, cool: 1.3, name: 'Escort 6' }
+      ],
+      dialogue: [
+        { t: 3, who: 'Capt. Voss', text: 'Storm cell is dense. Fly the corridor or you will lose the target entirely.' },
+        { t: 34, who: 'Dax Keller', text: 'Escorts launching. I will keep them busy — you go for the command ship.' },
+        { gate: 14, who: 'Mira Chen · Dispatch', text: 'Warden is transmitting. You have minutes, not hours.' },
+        { on: 'kill', who: 'Capt. Voss', text: 'Escorts are down. Four control nodes left on the hull. Put them out.' },
+        { on: 'gateDone', who: 'Warden', text: 'You are persistent, Meridian. It will not matter.' }
+      ]
+    };
+  },
+  outro: 'Warden goes down in pieces, its transmission dying mid-sentence. Across three cities, thirty autonomous aircraft lose their orders and spiral into the sea. You land at dawn with no fuel and no voice left. Voss is waiting on the apron, and for once she does not have anything dry to say. She just salutes. Six months later, the new Meridian chief pilot has your name on the door.'
+}
+
+];
+
+// ==========================================================
+// SAVE / LOAD — cloud (Supabase via /api/story) + local fallback
+// ==========================================================
+function stNewData(name) {
   return {
-    endless: 'Endless · Today\'s seed · Hall of fame',
-    weekly: 'Resets in ' + fmtCountdown(nextWeeklyMs()),
-    ghost: 'Race your best time & champions'
+    name: String(name || 'Commander').slice(0, 18), chapter: 0, done: [], best: {},
+    plane: pi, stats: { flights: 0, crashes: 0 }, created: Date.now(), updated: Date.now(), resume: null
   };
 }
+function stLocalAll() {
+  const a = ld(ST_LOCAL_KEY, null), out = [null, null, null];
+  if (Array.isArray(a)) for (let i = 0; i < ST_SLOTS; i++) out[i] = a[i] || null;
+  return out;
+}
+function stSetLocal(slot, rec) {
+  const a = stLocalAll();
+  a[slot] = rec;
+  sv(ST_LOCAL_KEY, a);
+}
+function stPct(d) { return (d && d.done) ? Math.round(d.done.length / ST_CH.length * 100) : 0; }
+function stUnlocked(d, i) { return i === 0 || (d && d.done && d.done.indexOf(i - 1) >= 0); }
+function stLatestSlot() {
+  let best = -1, bt = 0;
+  for (let i = 0; i < ST_SLOTS; i++) {
+    const r = ST.saves[i];
+    if (r && (r.updated || 0) > bt) { bt = r.updated || 0; best = i; }
+  }
+  return best;
+}
+function stCurRec() {
+  if (ST.slot >= 0 && ST.saves[ST.slot]) return ST.saves[ST.slot];
+  const l = stLatestSlot();
+  return l >= 0 ? ST.saves[l] : null;
+}
+function stSync() {
+  if (ST.slot < 0 || !ST.saves[ST.slot]) {
+    const l = stLatestSlot();
+    if (l >= 0) ST.slot = l;
+  }
+  if (ST.slot >= 0 && ST.saves[ST.slot]) ST.data = ST.saves[ST.slot].data;
+  return !!ST.data;
+}
 
-// wiring
-$('#en-daily').addEventListener('click', () => XstartEndless({ daily: true, date: XE.date || todayUTC(), back: () => XopenEndless() }));
-$('#en-practice').addEventListener('click', () => XstartEndless({ daily: false, back: () => XopenEndless() }));
-$('#wk-play').addEventListener('click', XplayWeekly);
-$('#gc-list').addEventListener('click', e => { const b = e.target.closest('[data-gi]'); if (b && !b.disabled) XplayGhostRow(+b.dataset.gi, b.dataset.g); });
+function stCloudNote() {
+  if (ST.cloud) return 'Cloud saves active · ' + (XA.user ? XA.user.username : '');
+  if (!XA.user) return 'Guest mode — progress saves to this browser only. Log in for cloud saves across devices.';
+  return ST.cloudErr ? 'Cloud unavailable (' + ST.cloudErr + '). Saving to this browser instead.' : 'Saving to this browser.';
+}
 
+async function stFetch() {
+  if (XA.token && XA.user) {
+    try {
+      const r = await Xapi('/story');
+      const out = [null, null, null];
+      (r.saves || []).forEach(s => {
+        const i = (s.slot | 0) - 1;
+        if (i < 0 || i >= ST_SLOTS) return;
+        const d = s.data || {};
+        out[i] = { slot: i, name: String(s.name || d.name || 'Pilot'), data: d, updated: Date.parse(s.updated_at || '') || Date.now() };
+      });
+      ST.saves = out; ST.cloud = true; ST.cloudErr = '';
+      return;
+    } catch (e) {
+      ST.cloud = false;
+      ST.cloudErr = e && e.message ? e.message : 'request failed';
+    }
+  } else {
+    ST.cloud = false;
+    ST.cloudErr = '';
+  }
+  ST.saves = stLocalAll();
+}
+
+async function stStore(slot, rec, quiet) {
+  rec.updated = Date.now();
+  rec.name = String(rec.name || (rec.data && rec.data.name) || 'Pilot').slice(0, 18);
+  rec.data.name = rec.name;
+  rec.data.updated = rec.updated;
+  rec.slot = slot;
+  ST.saves[slot] = rec;
+  ST.slot = slot;
+  stSetLocal(slot, rec);
+  if (ST.cloud && XA.token) {
+    try {
+      await Xapi('/story/' + (slot + 1), 'PUT', { name: rec.name, data: rec.data });
+      ST.cloudErr = '';
+      return 'Saved to cloud';
+    } catch (e) {
+      ST.cloudErr = e && e.message ? e.message : 'save failed';
+      return 'Cloud save failed — kept a copy in this browser';
+    }
+  }
+  return 'Saved to this browser';
+}
+
+async function stDeleteSlot(slot) {
+  ST.saves[slot] = null;
+  stSetLocal(slot, null);
+  if (ST.slot === slot) { ST.slot = -1; ST.data = null; }
+  if (ST.cloud && XA.token) { try { await Xapi('/story/' + (slot + 1), 'DELETE'); } catch (e) {} }
+}
+
+// ==========================================================
+// UI
+// ==========================================================
+function StoryModeTag() {
+  try {
+    const r = stLatestSlot() >= 0 ? ST.saves[stLatestSlot()] : null;
+    if (!r) return '10 chapters · Campaign · Cloud saves';
+    return 'Chapter ' + Math.min(ST_CH.length, (r.data && r.data.chapter != null ? r.data.chapter : 0) + 1) + ' of ' + ST_CH.length + ' · ' + stPct(r.data) + '% complete';
+  } catch (e) { return '10 chapters · Campaign'; }
+}
+
+async function StoryOpenHub() {
+  show('story');
+  await stFetch();
+  ST.loaded = true;
+  stSync();
+  stRenderHub();
+}
+
+function stRenderHub() {
+  const rec = stCurRec();
+  const d = rec ? rec.data : null;
+  const pct = stPct(d);
+  $('#st-prog-i').style.width = pct + '%';
+  $('#st-prog-l').textContent = pct + '% COMPLETE';
+  $('#st-tagline').textContent = rec
+    ? (rec.name + ' · Chapter ' + Math.min(ST_CH.length, (d.chapter || 0) + 1) + ' of ' + ST_CH.length + ' · ' + (d.done || []).length + ' cleared')
+    : 'A rookie pilot. A stolen fleet. Ten flights to stop a war.';
+
+  $('#st-continue').textContent = rec ? 'CONTINUE STORY' : 'START STORY';
+  $('#st-continue').disabled = false;
+  $('#st-load').disabled = stLatestSlot() < 0;
+
+  $('#st-slots-mini').innerHTML = ST.saves.map((s, i) =>
+    '<span class="st-sm">SLOT ' + (i + 1) + ': ' + (s ? '<b>' + esc(s.name) + '</b> · ' + stPct(s.data) + '%' : 'empty') + '</span>'
+  ).join('');
+
+  $('#st-msg').style.color = ST.cloud ? '#06d6a0' : '#8fb0cc';
+  $('#st-msg').textContent = stCloudNote();
+
+  const cur = d ? (d.chapter || 0) : 0;
+  $('#st-chaps').innerHTML = ST_CH.map((c, i) => {
+    const done = !!(d && d.done && d.done.indexOf(i) >= 0);
+    const lock = !stUnlocked(d, i);
+    const cls = 'stc' + (done ? ' done' : '') + (lock ? ' lock' : '') + (!lock && !done && i === cur ? ' cur' : '');
+    const status = done ? 'COMPLETE · REPLAY' : (lock ? 'LOCKED' : (i === cur ? 'NEXT MISSION' : 'AVAILABLE'));
+    return '<button class="' + cls + '" data-stch="' + i + '"' + (lock ? ' disabled' : '') + '>' +
+      '<div class="stc-n">' + (done ? '✓' : (lock ? '🔒' : c.n)) + '</div>' +
+      '<div class="stc-t"><b>' + c.title + '</b><span>' + c.tag + ' · ' + c.place + '</span>' +
+      '<em>' + status + ' · ~' + c.mins + ' MIN</em></div></button>';
+  }).join('');
+}
+
+function stOpenBrief(i) {
+  const c = ST_CH[i];
+  if (!c) return;
+  const rec = stCurRec();
+  const done = rec && rec.data.done && rec.data.done.indexOf(i) >= 0;
+  ST.brief = i;
+  $('#sb-kicker').textContent = (done ? 'REPLAY · CHAPTER ' : 'CHAPTER ') + c.n + ' OF ' + ST_CH.length;
+  $('#sb-title').textContent = c.title;
+  $('#sb-loc').textContent = c.place.toUpperCase() + ' · ' + c.tag.toUpperCase() + ' · ~' + c.mins + ' MIN';
+  $('#sb-narr').textContent = c.brief;
+  $('#sb-objs').innerHTML = c.build().objectives.map(o => '<li>' + esc(o.text) + '</li>').join('');
+  $('#sb-comms').innerHTML = c.comms.map(q => '<div><b>' + esc(q[0]) + ':</b> ' + esc(q[1]) + '</div>').join('');
+  $('#sb-go').textContent = done ? 'REPLAY MISSION' : 'LAUNCH MISSION';
+  show('stbrief');
+}
+
+function stOpenSaves(mode) {
+  ST.saveMode = mode || 'manage';
+  stRenderSaves();
+  show('stsaves');
+}
+
+function stRenderSaves() {
+  const m = ST.saveMode;
+  $('#ss-sub').textContent = m === 'load'
+    ? 'Choose a save to load. ' + stCloudNote()
+    : (m === 'new' ? 'Pick a slot for your new campaign. ' + stCloudNote() : 'Manage your save slots. ' + stCloudNote());
+  $('#ss-msg').textContent = '';
+  $('#ss-list').innerHTML = ST.saves.map((s, i) => {
+    const used = !!s;
+    const d = used ? s.data : null;
+    const pct = stPct(d);
+    let btns = '';
+    if (m === 'new') {
+      btns = used
+        ? '<button class="btn" data-stover="' + i + '">OVERWRITE</button>'
+        : '<button class="btn p" data-stnew="' + i + '">START HERE</button>';
+    } else if (m === 'load') {
+      btns = '<button class="btn p" data-stload="' + i + '"' + (used ? '' : ' disabled') + '>LOAD</button>';
+    } else {
+      btns = '<button class="btn p" data-stload="' + i + '"' + (used ? '' : ' disabled') + '>LOAD</button>' +
+        '<button class="btn" data-stdel="' + i + '"' + (used ? '' : ' disabled') + '>DELETE</button>';
+    }
+    return '<div class="st-slot' + (used ? ' used' : '') + '">' +
+      '<div class="si"><b>Slot ' + (i + 1) + (used ? ' · ' + esc(s.name) : ' · Empty') + '</b>' +
+      '<span>' + (used
+        ? ('Chapter ' + Math.min(ST_CH.length, (d.chapter || 0) + 1) + ' of ' + ST_CH.length + ' · ' + pct + '% · ' + (d.done || []).length + ' cleared · ' + new Date(s.updated).toLocaleDateString())
+        : 'No campaign yet') + '</span></div>' +
+      '<div class="sb">' + btns + '</div></div>';
+  }).join('');
+}
+
+// completion screen
+function stShowEnd(rt) {
+  const c = ST_CH[rt.ch], d = ST.data;
+  $('#se-kicker').textContent = c.n === ST_CH.length ? 'CAMPAIGN COMPLETE' : 'CHAPTER ' + c.n + ' COMPLETE';
+  $('#se-title').textContent = c.title;
+  const pct = stPct(d);
+  $('#se-stats').innerHTML =
+    '<span>TIME <b>' + fmt(rt.time) + '</b></span>' +
+    '<span>CAMPAIGN <b>' + pct + '%</b></span>' +
+    '<span>CHAPTERS <b>' + d.done.length + '/' + ST_CH.length + '</b></span>' +
+    (rt.extra ? '<span>' + rt.extra + '</span>' : '');
+  $('#se-story').textContent = c.outro;
+  $('#se-save').textContent = ST.saveMsg || '';
+  const last = c.n >= ST_CH.length;
+  $('#se-next').style.display = last ? 'none' : '';
+  $('#se-next').textContent = 'NEXT CHAPTER';
+  $('#se-replay').style.display = last ? 'none' : '';
+  show('stend');
+}
+
+function stShowFail(title, why) {
+  $('#sf-title').textContent = title || 'MISSION FAILED';
+  $('#sf-why').textContent = why || 'The mission did not go to plan. You can retry from the start or resume from your last checkpoint.';
+  $('#sf-cp').style.display = (STORY && STORY.cp && STORY.cp.gate > 0) ? '' : 'none';
+  show('stfail');
+}
+
+// ==========================================================
+// WIRING — story screens
+// ==========================================================
+document.addEventListener('click', async e => {
+  const tgt = e.target.closest('[data-stch],[data-stnew],[data-stover],[data-stload],[data-stdel]');
+  if (!tgt) return;
+
+  if (tgt.dataset.stch !== undefined) {
+    const i = +tgt.dataset.stch;
+    if (!stSync()) { stOpenSaves('new'); return; }
+    if (!stUnlocked(ST.data, i)) return;
+    stOpenBrief(i);
+    return;
+  }
+  if (tgt.dataset.stnew !== undefined) {
+    const i = +tgt.dataset.stnew;
+    const rec = { slot: i, name: 'Commander', data: stNewData('Commander'), updated: Date.now() };
+    ST.saves[i] = rec; ST.slot = i; ST.data = rec.data;
+    await stStore(i, rec);
+    ST.loaded = true;
+    stOpenBrief(0);
+    return;
+  }
+  if (tgt.dataset.stover !== undefined) {
+    const i = +tgt.dataset.stover;
+    const nm = ST.saves[i] ? ST.saves[i].name : 'Commander';
+    const rec = { slot: i, name: nm, data: stNewData(nm), updated: Date.now() };
+    ST.saves[i] = rec; ST.slot = i; ST.data = rec.data;
+    await stStore(i, rec);
+    ST.loaded = true;
+    stOpenBrief(0);
+    return;
+  }
+  if (tgt.dataset.stload !== undefined) {
+    const i = +tgt.dataset.stload;
+    const rec = ST.saves[i];
+    if (!rec) return;
+    ST.slot = i; ST.data = rec.data;
+    stRenderHub();
+    const ch = Math.min(ST_CH.length - 1, Math.max(0, rec.data.chapter || 0));
+    stOpenBrief(ch);
+    return;
+  }
+  if (tgt.dataset.stdel !== undefined) {
+    const i = +tgt.dataset.stdel;
+    await stDeleteSlot(i);
+    stRenderHub();
+    stRenderSaves();
+    return;
+  }
+});
+
+$('#st-continue').addEventListener('click', async () => {
+  if (!ST.loaded) { await stFetch(); ST.loaded = true; }
+  let l = ST.slot >= 0 && ST.saves[ST.slot] ? ST.slot : stLatestSlot();
+  if (l < 0) { stOpenSaves('new'); return; }
+  ST.slot = l; ST.data = ST.saves[l].data;
+  const ch = Math.min(ST_CH.length - 1, Math.max(0, ST.data.chapter || 0));
+  stOpenBrief(ch);
+});
+$('#st-new').addEventListener('click', async () => {
+  if (!ST.loaded) { await stFetch(); ST.loaded = true; }
+  stOpenSaves('new');
+});
+$('#st-load').addEventListener('click', async () => {
+  if (!ST.loaded) { await stFetch(); ST.loaded = true; }
+  stOpenSaves('load');
+});
+$('#st-saves').addEventListener('click', async () => {
+  if (!ST.loaded) { await stFetch(); ST.loaded = true; }
+  stOpenSaves('manage');
+});
+$('#ss-back').addEventListener('click', () => { stRenderHub(); show('story'); });
+$('#sb-back').addEventListener('click', () => { stRenderHub(); show('story'); });
+$('#sb-go').addEventListener('click', () => { if (ST.brief >= 0) stStartChapter(ST.brief); });
+$('#se-next').addEventListener('click', () => {
+  const n = Math.min(ST_CH.length - 1, (STORY ? STORY.ch : 0) + 1);
+  stOpenBrief(n);
+});
+$('#se-replay').addEventListener('click', () => { if (STORY) stOpenBrief(STORY.ch); });
+$('#se-map').addEventListener('click', async () => { await StoryOpenHub(); });
+$('#sf-retry').addEventListener('click', () => { if (STORY) stStartChapter(STORY.ch); });
+$('#sf-cp').addEventListener('click', () => { if (STORY) stStartChapter(STORY.ch, STORY.cp); });
+$('#sf-map').addEventListener('click', async () => {
+  if (STORY) { STORY.on = false; STORY = null; }
+  await StoryOpenHub();
+});
+
+// ==========================================================
+// RUNTIME — chapter flow, radio, objectives, checkpoints
+// ==========================================================
+function stActive() { return !!(STORY && STORY.on); }
+function StoryActive() { return stActive(); }
+
+function stObj(id) { return STORY ? STORY.objectives.filter(o => o.id === id)[0] || null : null; }
+function stKindDone(kind) {
+  if (!STORY) return false;
+  const list = STORY.objectives.filter(o => o.kind === kind);
+  return list.length > 0 && list.every(o => o.done);
+}
+function stObjSetDone(o, quiet) {
+  if (!o || o.done) return;
+  o.done = true;
+  if (!quiet) { try { msg('OBJECTIVE COMPLETE', 1500, o.text); } catch (e) {} }
+}
+function stObjKindDone(kind, quiet) {
+  if (!STORY) return;
+  STORY.objectives.filter(o => o.kind === kind).forEach(o => stObjSetDone(o, quiet));
+}
+function stProgressDone() {
+  if (!STORY) return true;
+  return STORY.objectives.every(o => o.done || ['hits', 'survive', 'land', 'flag'].indexOf(o.kind) >= 0);
+}
+function stPendingList() { return STORY ? STORY.objectives.filter(o => !o.done) : []; }
+
+// Course completion is held back until the chapter's own objectives are met
+function StoryHoldFinish() {
+  if (!stActive() || STORY.ended) return false;
+  if (STORY.needLand && !STORY.landed) return true;
+  return !stProgressDone();
+}
+function StoryCanShoot() {
+  return stActive() && (en.length > 0 || radars.length > 0 || XC.hasTargets || !!STORY.allowFire);
+}
+function StoryCombatOn() {
+  return stActive() && (en.length > 0 || radars.length > 0 || bl.length > 0);
+}
+
+function stNearestAfield() {
+  const G = course, p = G.length ? G[G.length - 1] : me;
+  let best = null, bd = 1e9;
+  for (const af of AIRFIELDS) {
+    const d = Math.hypot(af.x - p.x, af.z - p.y);
+    if (d < bd) { bd = d; best = af; }
+  }
+  return best;
+}
+
+function stSpawnEnemies(list) {
+  if (!list || !list.length) return;
+  for (const e of list) {
+    en.push({
+      x: me.x + (e.dx || 0), y: me.y + (e.dy || 0), a: me.a + (e.da || 0),
+      v: e.v || 640, hp: e.hp || 3, maxHp: e.hp || 3, cool: e.cool || 1.3,
+      tr: [], alt: e.alt != null ? e.alt : (me.alt || ALT), ace: !!e.ace,
+      name: e.name || '', evade: Math.random() * 6.28
+    });
+  }
+  STORY.enemiesTotal = en.length;
+}
+function stSpawnRadars(list) {
+  if (!list || !list.length) return;
+  for (const r of list) {
+    radars.push({
+      x: me.x + (r.dx || 0), y: me.y + (r.dy || 0), hp: r.hp || 6, maxHp: r.hp || 6,
+      cool: 1.6 + Math.random() * 1.4, rot: Math.random() * 6.28
+    });
+  }
+  STORY.radarsTotal = radars.length;
+}
+
+function stCine(k, t, s) {
+  $('#cine-k').textContent = k || '';
+  $('#cine-t').textContent = t || '';
+  $('#cine-s').textContent = s || '';
+  const el = $('#cine');
+  el.classList.add('on');
+  clearTimeout(stCine._h);
+  stCine._h = setTimeout(() => el.classList.remove('on'), 3100);
+}
+
+function stRadio(who, text) {
+  if (!STORY) return;
+  STORY.radios.push({ who: who, text: text });
+}
+function stRadioStep(dt) {
+  const S = STORY; if (!S) return;
+  if (S.radioHold > 0) {
+    S.radioHold -= dt;
+    if (S.radioHold <= 0) $('#radio').classList.remove('on');
+    return;
+  }
+  if (S.radios.length) {
+    const q = S.radios.shift();
+    $('#radio-who').textContent = String(q.who || '').toUpperCase();
+    $('#radio-txt').textContent = q.text;
+    $('#radio').classList.add('on');
+    S.radioHold = Math.min(8, 2.1 + String(q.text).length * 0.05);
+  }
+}
+
+function stDialogueStep() {
+  const S = STORY; if (!S || !S.dlg) return;
+  const gate = me ? me.next : 0, gd = !!(me && me.gatesDone);
+  for (const e of S.dlg) {
+    if (e.f) continue;
+    let go = false;
+    if (e.t != null && t >= e.t) go = true;
+    else if (e.gate != null && gate > e.gate) go = true;
+    else if (e.on === 'gateDone' && gd) go = true;
+    else if (e.on === 'kill' && stKindDone('kill')) go = true;
+    else if (e.on === 'radar' && stKindDone('radar')) go = true;
+    else if (e.on === 'targets' && stKindDone('targets')) go = true;
+    if (go) { e.f = true; stRadio(e.who, e.text); }
+  }
+}
+
+function stObjectiveStep() {
+  const S = STORY; if (!S) return;
+  if (course.length && me && me.gatesDone) { stObjKindDone('gates', true); stObjKindDone('race', true); }
+  if (S.enemiesTotal > 0 && en.length === 0) stObjKindDone('kill');
+  if (S.radarsTotal > 0 && radars.length === 0) stObjKindDone('radar');
+  if (XC.targetsTotal > 0 && balloons.length === 0) stObjKindDone('targets');
+}
+
+function stApplyCp(cp) {
+  if (!cp || !(cp.gate > 0) || !course.length) return;
+  const g = Math.min(cp.gate, course.length - 1);
+  const q = course[g], p = course[Math.max(0, g - 1)];
+  const a = Math.atan2(q.y - p.y, q.x - p.x);
+  me.x = q.x - Math.cos(a) * 840;
+  me.y = q.y - Math.sin(a) * 840;
+  me.a = a;
+  me.alt = Math.max(q.alt, floorAt(me.x, me.y) + 60);
+  me.v = me.pl.max * 0.72;
+  me.next = g; me.lap = 0; me.gatesDone = false; me.tr = [];
+  t = Math.max(0, cp.t || 0);
+  cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
+  XC.hits = 0;
+}
+
+function stStartChapter(i, cp) {
+  const c = ST_CH[i];
+  if (!c) return;
+  if (!stSync()) {
+    if (ST.slot < 0) ST.slot = 0;
+    const rec = { slot: ST.slot, name: 'Commander', data: stNewData('Commander'), updated: Date.now() };
+    ST.saves[ST.slot] = rec; ST.data = rec.data;
+  }
+  const r = c.build();
+  const cd = r.course;
+  r.dax = null;
+  STORY = {
+    on: true, ch: i, ci: c, rt: r,
+    dlg: (r.dialogue || c.dialogue || []).map(d => Object.assign({}, d)),
+    objectives: (r.objectives || []).map(o => Object.assign({}, o, { done: o.kind === 'hits' || o.kind === 'survive' })),
+    cp: { gate: 0, t: 0 }, ended: false, enemiesTotal: 0, radarsTotal: 0, allowFire: false,
+    radios: [], radioHold: 0, needLand: false, landed: false, land: null, time: 0, extra: ''
+  };
+  STORY.needLand = STORY.objectives.some(o => o.kind === 'land');
+  const psb = document.getElementById('pf-story-save');
+  if (psb) psb.style.display = '';
+  $('#radio').classList.remove('on');
+  $('#cine').classList.remove('on');
+  if (typeof closePvp === 'function') { try { $('#pvp-board').style.display = 'none'; } catch (e) {} }
+  applySky(cd.sky || 'day');
+  show('hud');
+  XstartCourse(JSON.parse(JSON.stringify(cd)), {
+    ai: r.ai || 0, diff: r.diff == null ? 1 : r.diff,
+    laps: r.laps || cd.laps || 1, planeIdx: c.plane, back: function () {}
+  });
+  me.hp = 100; me.fuel = 100; me.supplies = 100;
+  if (c.onStart) { try { c.onStart(STORY.rt, STORY); } catch (e) {} }
+  stSpawnEnemies(r.enemies || []);
+  stSpawnRadars(r.radars || []);
+  STORY.allowFire = (r.enemies || []).length > 0 || (r.radars || []).length > 0;
+  if (STORY.needLand) STORY.land = stNearestAfield();
+  if (cp && cp.gate > 0) stApplyCp(cp);
+  const it = c.intro || {};
+  stCine(it.k || ('CHAPTER ' + c.n), it.t || c.title, it.s || c.place.toUpperCase());
+  const b = c.brief || '';
+  stRadio('Mission Brief', b.length > 180 ? b.slice(0, 180) + '…' : b);
+  if (ST.data && ST.data.stats) ST.data.stats.flights = (ST.data.stats.flights || 0) + 1;
+}
+
+function StoryStep(dt) {
+  const S = STORY;
+  if (!S || !S.on) return;
+  stRadioStep(dt);
+  if (state === 'count') { stDialogueStep(); return; }
+  if (state !== 'run') return;
+
+  // checkpoints: remember the furthest gate reached
+  if (course.length && me && !me.gatesDone && me.next > S.cp.gate) S.cp = { gate: me.next, t: t };
+
+  stDialogueStep();
+  stObjectiveStep();
+
+  // landing objective
+  if (S.needLand && !S.landed && me && me.onGround) {
+    S.landed = true;
+    const lo = stObj('land') || (S.objectives.filter(o => o.kind === 'land')[0]);
+    stObjSetDone(lo);
+  }
+
+  if (me && me.hp <= 0) {
+    StoryFail('AIRCRAFT DESTROYED', 'Your aircraft took too much damage to keep flying.');
+    return;
+  }
+  if (S.ci && S.ci.tick) { try { S.ci.tick(S, dt); } catch (e) {} }
+}
+
+function StoryHud() {
+  const S = STORY; if (!S || !me) return;
+  const c = S.ci;
+  const kmh = Math.round(me.v * 1.45), alt = Math.round(me.alt == null ? ALT : me.alt);
+  let prog = '';
+  if (course.length) {
+    prog = me.gatesDone ? 'ROUTE CLEAR'
+      : (LAPS > 1 ? 'LAP ' + Math.min(me.lap + 1, LAPS) + '/' + LAPS + ' · ' : '') +
+        'GATE ' + Math.min(me.next + 1, course.length) + '/' + course.length;
+  }
+  $('#h3').style.color = '';
+  $('#h1').textContent = 'STORY ' + c.n + ' · ' + c.title.toUpperCase().slice(0, 22) + (prog ? ' · ' + prog : '');
+  $('#h2').textContent = kmh + ' KM/H · ALT ' + alt + ' · HULL ' + Math.max(0, Math.ceil(me.hp)) + '%';
+  $('#h3').textContent = fmt(t) + (XC.hits ? ' +' + (XC.hits * 3) + 's' : '');
+  const bits = [];
+  if (S.needLand && !S.landed) bits.push('🛬 LAND · SLOW BELOW 580');
+  if (S.enemiesTotal) bits.push('✈ ' + en.length + ' HOSTILE' + (en.length === 1 ? '' : 'S'));
+  if (S.radarsTotal) bits.push('📡 ' + radars.length + ' RADAR');
+  if (XC.hasTargets) bits.push('🎯 ' + balloons.length + '/' + XC.targetsTotal);
+  const g = XC.cd ? XC.cd.goal : null;
+  if (g && g.timeLimit) bits.push('⏱ ' + Math.max(0, Math.ceil(g.timeLimit - t)) + 's');
+  const objs = S.objectives, dn = objs.filter(o => o.done).length;
+  bits.push('OBJ ' + dn + '/' + objs.length);
+  $('#objbar').textContent = bits.join('  ·  ');
+}
+
+function StoryArrows() {
+  if (!me || state === 'done') return;
+  if (course.length && !me.gatesDone && course[me.next]) { arrow3(course[me.next].x, course[me.next].y, '#ffd166'); return; }
+  if (balloons.length) { balloons.slice(0, 4).forEach(b => arrow3(b.x, b.y, b.col)); return; }
+  if (en.length) { arrow3(en[0].x, en[0].y, '#ef476f'); return; }
+  if (radars.length) { arrow3(radars[0].x, radars[0].y, '#c77dff'); return; }
+  if (STORY && STORY.needLand && !STORY.landed && STORY.land) arrow3(STORY.land.x, STORY.land.z, '#06d6a0');
+}
+
+function StoryOnCourseComplete() {
+  if (!stActive() || STORY.ended) return;
+  const c = STORY.ci;
+  STORY.ended = true;
+  STORY.time = Xscore();
+  if (c.onCourseDone) {
+    let ok = true;
+    try { ok = c.onCourseDone(STORY.rt, STORY); } catch (e) { ok = true; }
+    if (ok === false) return;
+  }
+  const d = ST.data;
+  d.stats = d.stats || { flights: 0, crashes: 0 };
+  const i = STORY.ch;
+  if (d.done.indexOf(i) < 0) d.done.push(i);
+  d.done.sort((a, b) => a - b);
+  d.best = d.best || {};
+  const bt = d.best[i];
+  if (!bt || STORY.time < bt) d.best[i] = +STORY.time.toFixed(2);
+  d.chapter = Math.min(ST_CH.length - 1, i + 1);
+  d.plane = c.plane;
+  d.resume = null;
+  STORY.extra = (bt && STORY.time >= bt) ? 'BEST ' + fmt(bt) : 'NEW BEST TIME';
+  const rec = ST.saves[ST.slot];
+  if (rec) {
+    ST.saveMsg = 'Saving progress…';
+    stStore(ST.slot, rec).then(function (m) {
+      ST.saveMsg = m;
+      const el = document.getElementById('se-save');
+      if (el) el.textContent = m;
+    });
+  }
+  try { $('#radio').classList.remove('on'); } catch (e) {}
+  stShowEnd(STORY);
+}
+
+function StoryFail(title, why) {
+  if (!stActive()) return;
+  if (state === 'run') {
+    state = 'done';
+    try { boom(me.x, me.y, true); } catch (e) {}
+  }
+  STORY.ended = true;
+  try { $('#radio').classList.remove('on'); } catch (e) {}
+  if (ST.data && ST.data.stats) ST.data.stats.crashes = (ST.data.stats.crashes || 0) + 1;
+  stShowFail(title, why);
+}
+
+function StoryRetry() {
+  if (!STORY) return;
+  const ch = STORY.ch;
+  stStartChapter(ch);
+}
+
+function StoryQuit() {
+  if (!stActive()) return false;
+  const ch = STORY.ch;
+  STORY.on = false;
+  STORY = null;
+  XC.cd = null;
+  const psb = document.getElementById('pf-story-save');
+  if (psb) psb.style.display = 'none';
+  try { $('#radio').classList.remove('on'); } catch (e) {}
+  try { $('#cine').classList.remove('on'); } catch (e) {}
+  attract();
+  menus();
+  ST.brief = ch;
+  if (!ST.data) { const l = stLatestSlot(); if (l >= 0) { ST.slot = l; ST.data = ST.saves[l].data; } }
+  stRenderHub();
+  show('story');
+  return true;
+}
+
+// ---- load saves at startup so the mode card shows real progress ----
+setTimeout(function () {
+  if (ST.loaded) return;
+  stFetch().then(function () {
+    ST.loaded = true;
+    try { menus(); } catch (e) {}
+  }).catch(function () {});
+}, 600);
+
+// ---- manual save from the pause screen ----
+(function () {
+  const b = document.getElementById('pf-story-save');
+  if (!b) return;
+  b.addEventListener('click', async function () {
+    if (!stActive() || !ST.data) return;
+    const rec = ST.saves[ST.slot];
+    if (!rec) return;
+    if (course.length && me && !me.gatesDone) { ST.data.resume = { ch: STORY.ch, cp: { gate: Math.max(STORY.cp.gate, me.next), t: t } }; }
+    else ST.data.resume = { ch: STORY.ch, cp: STORY.cp };
+    ST.data.chapter = Math.min(ST_CH.length - 1, Math.max(ST.data.chapter || 0, STORY.ch));
+    b.textContent = 'SAVING…';
+    const m = await stStore(ST.slot, rec);
+    b.textContent = 'SAVE STORY PROGRESS';
+    try { msg('PROGRESS SAVED', 1400, m); } catch (e) {}
+  });
+})();
+
+// ===== END STORY MODE MODULE =====
 
 let last = 0;
 function loop(ts) {
@@ -7117,5 +8185,7 @@ menus();
 attract();
 requestAnimationFrame(loop);
 </script>
+<div id="radio" aria-live="polite"><div id="radio-who"></div><div id="radio-txt"></div></div>
+<div id="cine" aria-hidden="true"><div class="cine-in"><div class="cine-k" id="cine-k"></div><div class="cine-t" id="cine-t"></div><div class="cine-s" id="cine-s"></div></div></div>
 </body>
 </html>
