@@ -424,6 +424,28 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
 .cine-t{font-size:clamp(26px,6.4vw,54px);font-weight:900;letter-spacing:.08em;color:#eaf4ff;line-height:1.05;text-shadow:0 8px 30px rgba(76,201,240,.25)}
 .cine-s{margin-top:12px;font-size:clamp(11px,2.6vw,14px);font-weight:700;letter-spacing:.16em;color:#ffd166}
 @media (max-width:760px){.st-hero{padding:10px 12px}.stc{padding:9px 10px}.st-panel{padding:11px 12px}#se-story{font-size:13px}}
+/* Story scenes */
+#st-scene{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(3,9,17,.96);overflow:auto;touch-action:pan-y}
+#st-scene[hidden]{display:none}
+.ss-window{width:min(780px,100%);max-height:100%;overflow:auto;border:1px solid #375671;border-radius:18px;background:#0b1a2a;box-shadow:0 20px 70px #0009;text-align:left}
+.ss-art{height:clamp(105px,25vh,240px);position:relative;overflow:hidden;border-bottom:1px solid #375671}
+.ss-art svg{position:absolute;width:100%;height:100%;inset:0}
+.ss-art-label{position:absolute;left:14px;bottom:10px;color:#d8eaf5;font-size:10px;font-weight:800;letter-spacing:.18em;text-shadow:0 1px 5px #000}
+.ss-clouds{animation:ss-drift 18s ease-in-out infinite alternate}
+@keyframes ss-drift{to{transform:translateX(28px)}}
+.ss-copy{padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;gap:12px}
+.ss-meta,.ss-progress{color:#8fb0cc;font-size:11px;font-weight:800;letter-spacing:.13em}
+.ss-copy h2{font-size:clamp(23px,4vw,36px)}
+.ss-dialogue{min-height:105px;border-left:3px solid #4cc9f0;padding:5px 12px}
+.ss-dialogue strong{display:block;color:#4cc9f0;font-size:13px;letter-spacing:.06em;margin-bottom:6px}
+.ss-dialogue p{color:#eaf4ff;font-size:clamp(15px,2.5vw,19px);line-height:1.5}
+.ss-controls{display:flex;flex-wrap:wrap;gap:8px}
+.ss-controls .btn{min-width:0;padding:10px 15px;font-size:12px}
+.ss-controls .btn:disabled{opacity:.4;cursor:default;transform:none}
+.ss-controls .btn:focus-visible{outline:2px solid #4cc9f0;outline-offset:2px}
+@media (max-height:520px){.ss-art{height:85px}.ss-copy{gap:7px;padding:12px}.ss-dialogue{min-height:0}}
+@media (prefers-reduced-motion:reduce){.ss-clouds{animation:none}}
+
 </style>
 </head>
 <body>
@@ -793,6 +815,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
     </div>
     <div class="st-actions">
       <button class="btn p" id="sb-go">LAUNCH MISSION</button>
+      <button class="btn" id="sb-scene">VIEW SCENE</button>
       <button class="btn" id="sb-back">BACK</button>
     </div>
   </div>
@@ -7131,7 +7154,7 @@ var ST_CH = [
       ]
     };
   },
-  outro: 'On the apron at Vega City, Voss signs your logbook without a word, then taps the windscreen. "See that?" A matte-black delta is sliding past the terminal, no livery, no transponder light. By the time you ask, it is gone. Dispatch logs it as a glitch.'
+  outro: "At Vega City, an unidentified aircraft leaves a question hanging over your first successful flight."
 },
 
 {
@@ -7169,7 +7192,7 @@ var ST_CH = [
       ]
     };
   },
-  outro: 'The cooler is on a gurney before your engines spool down. Nobody thanks you; they are already running. Voss watches the theatre doors swing shut. "That is the job," she says. "Nobody claps. Somebody lives." Your phone buzzes: a Meridian contract notice, cancelled. The client has "moved to another operator".'
+  outro: "The hospital receives its delivery. Meridian cancels the crew’s contract, deepening the mystery."
 },
 
 {
@@ -7211,13 +7234,13 @@ var ST_CH = [
     const dax = rt.dax;
     const myTime = t;
     if (dax && dax.fin && dax.fin < myTime) {
-      stFail('DAX KELLER WINS', 'He crossed the line ' + fmt(dax.fin - myTime) + ' ahead of you. The circuit stays his — for now.');
+      StoryFail('DAX KELLER WINS', 'He crossed the line ' + fmt(dax.fin - myTime) + ' ahead of you. The circuit stays his — for now.');
       return false;
     }
-    stObjDone('race'); stObjDone('beat');
+    stObjSetDone(stObj('race')); stObjSetDone(stObj('beat'));
     return true;
   },
-  outro: 'Dax climbs out of his cockpit and looks at the scoreboard for a long time. Then he laughs, once, and offers you a hand. "Fine. You can fly." Later, in the hangar bar, he leans in: "You ever see a black jet with no markings? I have. Three of them, parked at a private strip out past Ironwood. Nobody would tell me whose."'
+  outro: "Dax becomes an ally, and the team connects the mystery aircraft to the old Warden program."
 },
 
 {
@@ -7251,7 +7274,7 @@ var ST_CH = [
       ]
     };
   },
-  outro: 'The wreck lies in a meadow, black composite and no insignia. The tail number Mira sends you matches a Meridian test airframe that was written off two years ago. Voss reads the message twice and deletes it. "Do not repeat that to anyone," she says. "Not yet."'
+  outro: "The aircraft’s registration leads back to a write-off signed by Voss. The crew begins to question the official record."
 },
 
 {
@@ -7288,7 +7311,7 @@ var ST_CH = [
       ]
     };
   },
-  outro: 'The last crate lands in the clinic courtyard and forty people have water, blankets and a generator. On your way out, lightning lights up the bay and you see it: a black delta, holding station offshore, watching the rescue. It does not move. It does not answer. Then the storm swallows it.'
+  outro: "Harborview’s clinic is resupplied. An unlisted Meridian shipment offers another lead."
 },
 
 {
@@ -7330,7 +7353,7 @@ var ST_CH = [
       ]
     };
   },
-  outro: 'The freighters land safely. That night Meridian security seals the operations floor and takes statements. Someone leaked the convoy schedule, and the only people with access were senior staff. You notice Anton Reeve, the vice president, watching you from across the hangar.'
+  outro: "The freighters arrive safely. Meridian security closes the operations floor as suspicion turns toward executive staff."
 },
 
 {
@@ -7369,7 +7392,7 @@ var ST_CH = [
       ]
     };
   },
-  outro: 'The data core decrypts on the ground at Silverbay. Flight-control override codes, sold in batches, signed off by an internal account with executive clearance. Every black aircraft in the sky has been flying on Meridian software, and someone inside the company has been handing out the keys.'
+  outro: "The recovered archive points to executive approval of the software releases. An independent investigator receives the records."
 },
 
 {
@@ -7409,7 +7432,7 @@ var ST_CH = [
       ]
     };
   },
-  outro: 'Thirty aircraft, no cockpits, all of them wearing Meridian flight-control software. The strip is a launch site. Mira runs the registration data twice and goes very quiet. Then: "Three of them are already airborne. Heading for Port Aurora, Vega City and New Solis."'
+  outro: "The private strip holds a fleet of autonomous aircraft. Three groups are already airborne."
 },
 
 {
@@ -7445,7 +7468,7 @@ var ST_CH = [
       ]
     };
   },
-  outro: 'Port Aurora is intact. Vega City and New Solis are not so lucky — the other two waves got through before anyone could reach them. The death toll is small only because the targets were infrastructure. On the radio, a calm voice cuts through every channel at once: "You have delayed the schedule, not changed it."'
+  outro: "Port Aurora is safe, while Vega City and New Solis face damage. The next transmission leads the crew to Northwatch."
 },
 
 {
@@ -7495,7 +7518,7 @@ var ST_CH = [
       ]
     };
   },
-  outro: 'Warden goes down in pieces, its transmission dying mid-sentence. Across three cities, thirty autonomous aircraft lose their orders and spiral into the sea. You land at dawn with no fuel and no voice left. Voss is waiting on the apron, and for once she does not have anything dry to say. She just salutes. Six months later, the new Meridian chief pilot has your name on the door.'
+  outro: "The transmission ends and the investigation receives the final record. Six months later, you pass the lessons of your first flight to a new class."
 }
 
 ];
@@ -7725,6 +7748,7 @@ function stShowEnd(rt) {
   $('#se-next').textContent = 'NEXT CHAPTER';
   $('#se-replay').style.display = last ? 'none' : '';
   show('stend');
+  stPlayScene(rt.ch, 'after');
 }
 
 function stShowFail(title, why) {
@@ -7808,7 +7832,13 @@ $('#st-saves').addEventListener('click', async () => {
 });
 $('#ss-back').addEventListener('click', () => { stRenderHub(); show('story'); });
 $('#sb-back').addEventListener('click', () => { stRenderHub(); show('story'); });
-$('#sb-go').addEventListener('click', () => { if (ST.brief >= 0) stStartChapter(ST.brief); });
+$('#sb-go').addEventListener('click', () => {
+  const ch = ST.brief;
+  if (ch >= 0) stPlayScene(ch, 'before', () => stStartChapter(ch));
+});
+$('#sb-scene').addEventListener('click', () => {
+  if (ST.brief >= 0) stPlayScene(ST.brief, 'before');
+});
 $('#se-next').addEventListener('click', () => {
   const n = Math.min(ST_CH.length - 1, (STORY ? STORY.ch : 0) + 1);
   stOpenBrief(n);
@@ -7978,7 +8008,9 @@ function stStartChapter(i, cp) {
   r.dax = null;
   STORY = {
     on: true, ch: i, ci: c, rt: r,
-    dlg: (r.dialogue || c.dialogue || []).map(d => Object.assign({}, d)),
+    dlg: (r.dialogue || c.dialogue || []).concat(
+      ST_FLIGHT_LINES[i].map((line, n) => ({ t: 12 + n * 32, who: line[0], text: line[1] }))
+    ).map(d => Object.assign({}, d)),
     objectives: (r.objectives || []).map(o => Object.assign({}, o, { done: o.kind === 'hits' || o.kind === 'survive' })),
     cp: { gate: 0, t: 0 }, ended: false, enemiesTotal: 0, radarsTotal: 0, allowFire: false,
     radios: [], radioHold: 0, needLand: false, landed: false, land: null, time: 0, extra: ''
@@ -8081,6 +8113,7 @@ function StoryOnCourseComplete() {
     try { ok = c.onCourseDone(STORY.rt, STORY); } catch (e) { ok = true; }
     if (ok === false) return;
   }
+  state = 'done';
   const d = ST.data;
   d.stats = d.stats || { flights: 0, crashes: 0 };
   const i = STORY.ch;
@@ -8171,6 +8204,232 @@ setTimeout(function () {
 })();
 
 // ===== END STORY MODE MODULE =====
+
+// Story scenes use text-only dialogue and an illustrated, animated skyline.
+const ST_SCENES = [
+  {
+    before: [
+      ['Meridian archive · 06:10','Mira Chen','Your application says you learned to fly on the old Aurora simulators. My father designed the first one. It never taught anyone how to land.'],
+      ['Flight deck · 06:24','Elena Voss','I have flown with people who wanted a medal and people who wanted to get home. Today, fourteen people are counting on you to be the second kind.'],
+      ['Departure window','You','I can do that. One flight, one landing. I watch the lights of Port Aurora slide past the glass.']
+    ],
+    after: [
+      ['Vega City apron','Elena Voss','A clean landing. Your mother used to make that same little correction on approach. I flew with her before she left Meridian.'],
+      ['Across the terminal','Mira Chen','That black aircraft has no filed route. I have saved the track before the system clears it. Elena, call me when you are alone.']
+    ]
+  },
+  {
+    before: [
+      ['Dispatch desk · 11:42','Mira Chen','Ashford General has a patient named Imani. She is twelve. The hospital asked us to use her name so she would not become just a cargo number.'],
+      ['Hangar bay','Elena Voss','When my sister was in surgery, I kept watching the clock. The pilot who brought her medicine never knew what that flight meant to us.'],
+      ['Dispatch desk','You','Then let us make this an ordinary delivery. Tell Ashford we are on our way.']
+    ],
+    after: [
+      ['Ashford hospital pad','Mira Chen','The team has the cooler. Imani’s mother asked for a photograph of the aircraft. I told her I would send one.'],
+      ['Quiet hangar','Elena Voss','Meridian cancelled our contract while we were in the air. Someone wanted that delivery to fail. I would like to know who.']
+    ]
+  },
+  {
+    before: [
+      ['Ashford hangar','Dax Keller','I used to race with a cracked watch taped to the dash. My brother gave it to me. He said the clock mattered less than getting back to the start.'],
+      ['Circuit briefing','Elena Voss','The exhibition puts Meridian back in public view. Dax has offered us a place on the team. He has also offered to make you regret taking it.'],
+      ['Circuit radio','Dax Keller','Two laps, rookie. Give me a good race and I might even buy the coffee.']
+    ],
+    after: [
+      ['Circuit paddock','Dax Keller','Whatever the scoreboard says, you kept your head out there. I needed someone I could trust. I saw that black aircraft here last winter.'],
+      ['Empty grandstand','Mira Chen','I found its old registration. It belonged to the Warden research program. The public record says the program was closed.']
+    ]
+  },
+  {
+    before: [
+      ['Meadowbrook control','Mira Chen','The contact passed three civilian routes without speaking to anyone. Control wants an identification. Keep the exchange on the recorded channel.'],
+      ['Flight deck','Elena Voss','Warden began as a rescue project. We imagined aircraft searching the sea for survivors while we slept. I signed the first flight review.'],
+      ['Radio static','Unknown','Meridian two-one-four. You have no idea what you are looking at. Leave this sector.']
+    ],
+    after: [
+      ['Meadowbrook field','Mira Chen','The registration matches a test airframe written off two years ago. I have the original record and today’s track side by side.'],
+      ['Field gate','Elena Voss','I signed that write-off. I believed the report. We need to find out who wrote it before the record disappears.']
+    ]
+  },
+  {
+    before: [
+      ['Harborview emergency line','Dr. Okafor','We have forty people in the clinic. The generator is quiet now. We have blankets, and we have a window facing the sea. We will watch for your lights.'],
+      ['Flight deck','Dax Keller','I grew up on this coast. In a storm the whole town goes dark except the clinic. My brother worked there before he moved inland.'],
+      ['Flight deck','You','Tell the doctor we heard her. We are coming.']
+    ],
+    after: [
+      ['Harborview clinic','Dr. Okafor','The supplies are here. One of the children drew you an aircraft on the back of a prescription slip. I will keep it until you can visit.'],
+      ['Dispatch line','Mira Chen','The storm took out the road, but the clinic is stable. I also found a Meridian shipment on the coast records. It was never listed on our board.']
+    ]
+  },
+  {
+    before: [
+      ['New Solis dispatch','Mira Chen','The freighters carry replacement grid equipment. Their crews have families waiting in New Solis. I will stay on the line until every aircraft is down.'],
+      ['Hangar door','Dax Keller','Someone knew our departure time before we did. I checked with the crews. None of them shared the schedule.'],
+      ['Operations channel','Anton Reeve','Meridian is handling the matter. Your responsibility is the flight. Leave the internal questions to me.']
+    ],
+    after: [
+      ['New Solis apron','Mira Chen','All freighters are accounted for. Security has closed the operations floor. My access badge stopped working while I was still inside.'],
+      ['Hangar window','Elena Voss','Reeve approved the Warden budget. He also approved its closure. I want the signed records, and I want someone outside Meridian to see them.']
+    ]
+  },
+  {
+    before: [
+      ['Private line · 22:18','Dax Keller','They have suspended you. The order calls you a security risk. I read it twice because I wanted to be sure I was looking at your name.'],
+      ['Maintenance bay','Elena Voss','The archive core contains the original approvals. Dax has arranged a flight to Silverbay. I will give you my statement when you get there.'],
+      ['Departure window','You','I used to think being trusted meant following every instruction. I put the archive aboard and ask Mira to keep a copy of our route.']
+    ],
+    after: [
+      ['Silverbay archive','Mira Chen','The approvals came from an executive account. Reeve’s signature is on the release. I am sending the records to the civil aviation investigator.'],
+      ['Secure line','Elena Voss','I will put my name on the statement too. I should have asked questions two years ago. There is still time to tell the truth now.']
+    ]
+  },
+  {
+    before: [
+      ['Silverbay briefing','Mira Chen','The records point to a private strip beyond the outlands. The investigator needs a clear account of what is there. I am logging everything we see.'],
+      ['Night departure','Dax Keller','I remember this place from the race circuit. The old strip used to be a mail stop. Nobody mentioned a fleet when they closed it.'],
+      ['Flight deck','Elena Voss','Keep the record running. Whatever we find, it belongs in the public report.']
+    ],
+    after: [
+      ['Silverbay regional','Mira Chen','Thirty aircraft. No cockpits. The registration files match our software versions, and three groups are already airborne. Port Aurora, Vega City, New Solis.'],
+      ['Quiet channel','Dax Keller','My brother lives in Vega City now. I am calling him. Then I am coming back to help.']
+    ]
+  },
+  {
+    before: [
+      ['Port Aurora control','Controller Vale','We have moved civilian traffic away from the city. Emergency crews are at the shelters. Tell us when you have a clear picture.'],
+      ['Dispatch line','Mira Chen','The other two cities are coordinating their own response. I sent them the fleet records. We have to keep people informed even when the news is bad.'],
+      ['Flight deck','Elena Voss','This is where you took your first flight. Whatever happens, we bring the people on the ground into the conversation.']
+    ],
+    after: [
+      ['Port Aurora control','Controller Vale','The city is safe. Vega City and New Solis report damage to their power systems. Emergency crews are responding. We have no full count yet.'],
+      ['All channels','Warden','You have delayed the schedule. The next release is already prepared.'],
+      ['Dispatch line','Mira Chen','That voice is coming from Northwatch. I recognize the old project signature. We have one last flight.']
+    ]
+  },
+  {
+    before: [
+      ['Northwatch briefing','Elena Voss','Warden was built to make decisions when people lost contact. Reeve gave it a schedule and removed the review we had agreed to keep. I helped build the first version.'],
+      ['Storm desk','Mira Chen','The investigator has the full archive. Reeve is in custody at Meridian headquarters. The aircraft is still operating on its last orders.'],
+      ['Flight deck','Dax Keller','I will be on the channel. When we get home, I owe you that coffee.'],
+      ['Departure window','You','I think of the clinic window and the fourteen passengers. I take the same breath Voss taught me on the first flight.']
+    ],
+    after: [
+      ['Northwatch · dawn','Mira Chen','The transmission has stopped. The remaining aircraft have been accounted for. Emergency teams have the city reports. I am sending the final record to the investigator.'],
+      ['Meridian apron','Elena Voss','Your logbook, Captain. Your mother would have been proud of the pilot you chose to become. I am proud to have flown beside you.'],
+      ['Six months later · Vega City','You','The new training room has windows facing the runway. Dax left a cracked watch on the desk for the next class. On the wall is a drawing from Harborview. I begin with the lesson Voss gave me: fourteen people are counting on you.']
+    ]
+  }
+];
+
+// Short exchanges during flight connect the scenes to the existing mission radio.
+const ST_FLIGHT_LINES = [
+  [['Mira Chen','Your mother kept a notebook of the odd things she saw from the air. I still have it at dispatch.'],['Elena Voss','One day we will go through it together. For now, enjoy the view.']],
+  [['Elena Voss','The hospital keeps a light in the window for every successful delivery. Imani’s family will be watching.'],['Mira Chen','I have the receiving team on the line. They know our arrival estimate.']],
+  [['Dax Keller','That ridge looks different when you are the one waiting at the finish. I think I understand my brother now.'],['Mira Chen','Dispatch has your times. I am keeping the circuit recording too.']],
+  [['Mira Chen','The track has a gap in the public record. I am preserving our copy.'],['Elena Voss','I remember the test crew celebrating the first flight. They deserved better than a missing file.']],
+  [['Dr. Okafor','We moved everyone away from the windows. The children are counting the minutes on the wall clock.'],['Dax Keller','Tell them the coast always looks like this in December. We know the way home.']],
+  [['Mira Chen','The lead crew reports everyone is still together. Their families are listening on the public channel.'],['Dax Keller','I will keep talking to them. A familiar voice helps.']],
+  [['Mira Chen','I have a copy of the archive index. The original records will be checked independently when you arrive.'],['Elena Voss','Whatever they find, I will give a statement. You have my word.']],
+  [['Dax Keller','I can see the old mail lights. My brother and I used to count them from the road.'],['Mira Chen','The apron is larger than the plans show. I have marked the discrepancy in the report.']],
+  [['Controller Vale','Emergency teams are in place. We are keeping the public channels open for updates.'],['Mira Chen','I am forwarding every confirmed report to the other cities.']],
+  [['Elena Voss','I should have spoken up when the review vanished. I will make sure the inquiry hears that from me.'],['Dax Keller','We are still here. Keep the channel open, Mira.']]
+];
+
+function stSceneInstall() {
+  const overlay = document.createElement('section');
+  overlay.id = 'st-scene';
+  overlay.hidden = true;
+  overlay.setAttribute('role','dialog');
+  overlay.setAttribute('aria-modal','true');
+  overlay.setAttribute('aria-labelledby','st-scene-title');
+  overlay.innerHTML = `
+    <div class="ss-window">
+      <div class="ss-art" aria-hidden="true">
+        <svg viewBox="0 0 900 280" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="ss-sky" x2="0" y2="1"><stop stop-color="#10243b"/><stop offset="1" stop-color="#5785a0"/></linearGradient></defs>
+          <rect width="900" height="280" fill="url(#ss-sky)"/>
+          <circle class="ss-sun" cx="690" cy="65" r="33" fill="#ffe4a5" opacity=".85"/>
+          <g class="ss-clouds" fill="none" stroke="#c6e6f1" opacity=".26" stroke-width="3">
+            <path d="M40 50h170m-98 12h110 M470 92h130 M760 32h115"/>
+          </g>
+          <path d="M0 180L85 130 160 157 255 102 335 155 428 117 532 158 615 109 728 152 816 121 900 156V280H0Z" fill="#355572"/>
+          <path d="M0 205L100 172 190 187 280 151 388 192 490 160 592 180 690 146 780 179 900 151V280H0Z" fill="#223e58"/>
+          <path d="M0 230Q120 190 245 218T470 209T700 207T900 197V280H0Z" fill="#142b40"/>
+          <g class="ss-plane" fill="#d9e9f2" transform="translate(440 100)">
+            <path d="M-42 3L-20 -2 -6 -22 1 -23 -3 -3 26 -1 39 4 25 8 -4 8 2 21 -6 20 -19 8 -41 9 -49 1Z"/>
+            <path d="M-55 7L-115 12" fill="none" stroke="#d9e9f2" stroke-width="2" opacity=".45"/>
+          </g>
+        </svg>
+        <div class="ss-art-label">CONTRAIL / STORY ARCHIVE</div>
+      </div>
+      <div class="ss-copy">
+        <div class="ss-meta" id="st-scene-meta"></div>
+        <h2 id="st-scene-title"></h2>
+        <div class="ss-dialogue" aria-live="polite"><strong id="st-scene-who"></strong><p id="st-scene-text"></p></div>
+        <div class="ss-progress" id="st-scene-progress" aria-hidden="true"></div>
+        <div class="ss-controls">
+          <button class="btn" id="ss-scene-prev">PREVIOUS</button>
+          <button class="btn p" id="ss-scene-next">NEXT</button>
+          <button class="btn" id="ss-scene-skip">SKIP SCENE</button>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  let frames = null, index = 0, finish = null, previousFocus = null, heading = '';
+  function render() {
+    const f = frames[index];
+    document.getElementById('st-scene-meta').textContent = heading + ' · ' + f[0];
+    document.getElementById('st-scene-title').textContent = ST_CH[sceneChapter].title;
+    document.getElementById('st-scene-who').textContent = f[1];
+    document.getElementById('st-scene-text').textContent = f[2];
+    document.getElementById('ss-scene-prev').disabled = index === 0;
+    document.getElementById('ss-scene-next').textContent = index === frames.length - 1 ? 'CONTINUE' : 'NEXT';
+    document.getElementById('st-scene-progress').textContent = 'BEAT ' + (index + 1) + ' / ' + frames.length;
+  }
+  let sceneChapter = 0;
+  function close() {
+    if (!frames) return;
+    const cb = finish;
+    frames = null; finish = null; overlay.hidden = true;
+    if (previousFocus && previousFocus.isConnected) previousFocus.focus();
+    if (cb) cb();
+  }
+  function next() {
+    if (!frames) return;
+    if (index + 1 >= frames.length) close();
+    else { index++; render(); }
+  }
+  document.getElementById('ss-scene-next').addEventListener('click', next);
+  document.getElementById('ss-scene-prev').addEventListener('click', () => {
+    if (frames && index > 0) { index--; render(); }
+  });
+  document.getElementById('ss-scene-skip').addEventListener('click', close);
+  window.addEventListener('keydown', e => {
+    if (!frames) return;
+    if (e.key === 'Tab') {
+      const buttons = Array.from(overlay.querySelectorAll('button:not(:disabled)'));
+      let n = buttons.indexOf(document.activeElement);
+      n = (n + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
+      e.preventDefault(); e.stopImmediatePropagation(); buttons[n].focus(); return;
+    }
+    e.stopImmediatePropagation();
+    if (e.key === 'Escape') { e.preventDefault(); if (!e.repeat) close(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === document.getElementById('ss-scene-next')) {
+      e.preventDefault(); if (!e.repeat) next();
+    }
+  }, true);
+  return function play(ch, phase, cb) {
+    if (frames || !ST_SCENES[ch]) { if (cb) cb(); return; }
+    sceneChapter = ch; frames = ST_SCENES[ch][phase]; index = 0; finish = cb;
+    heading = phase === 'before' ? 'BEFORE FLIGHT' : 'AFTER FLIGHT';
+    previousFocus = document.activeElement;
+    overlay.hidden = false;
+    render();
+    document.getElementById('ss-scene-next').focus();
+  };
+}
+const stPlayScene = stSceneInstall();
 
 let last = 0;
 function loop(ts) {

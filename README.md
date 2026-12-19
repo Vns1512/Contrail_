@@ -1,3 +1,13 @@
+# Contrail – Story Mode Narrative Edition
+
+This edition expands the ten-chapter campaign with illustrated, interactive scenes before and after every flight, additional in-flight radio exchanges, and a character-focused storyline. The existing missions and save formats are retained.
+
+From a chapter briefing, choose **View Scene** to preview the opening or **Launch Mission** to watch it before flying. Use Next, Previous, or Skip Scene to navigate. The closing scene opens after a successful flight. Escape skips the current scene.
+
+Run `npm install` and `npm start` with Node.js 18 or newer. Open the server address shown in the terminal. Existing Supabase configuration and setup instructions are below.
+
+---
+
 # Contrail 2.3 – Story Mode
 
 Files in this zip: everything from 2.2 plus the new **Story Mode** module, `supabase/story_saves.sql` and the `/api/story` endpoints in `server.js`. Replace your old files, keep your existing `supabase/` folder and your existing Supabase project. Run `npm install` then `npm start` (Node 18+).
