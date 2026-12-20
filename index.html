@@ -353,6 +353,14 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
 .sb-obj{text-align:left;margin:8px auto;padding-left:20px;font-size:13.5px;line-height:1.5;display:inline-block}
 #radio{display:none;position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(660px,92vw);background:rgba(7,19,32,.88);border:2px solid #3a5f80;border-radius:12px;padding:9px 14px;font-size:14.5px;line-height:1.45;color:#eaf4ff;z-index:9;pointer-events:none;text-align:left}
 
+
+/* Wide, game-like home menu: responsive horizontal tile grid. */
+#home{gap:16px;padding:clamp(18px,4vw,48px);justify-content:center;}
+#home>p{max-width:680px;margin:0 auto 8px;}
+#home .home-actions{display:grid;grid-template-columns:repeat(3,minmax(170px,1fr));gap:12px;width:min(900px,94vw);}
+#home .home-actions .btn{min-width:0;width:100%;min-height:66px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:clamp(13px,1.5vw,16px);}
+#home .home-actions .btn:first-child{grid-column:span 1;}
+@media(max-width:650px){#home .home-actions{grid-template-columns:repeat(2,minmax(130px,1fr));gap:9px;}#home .home-actions .btn{min-height:58px;padding:10px 8px;font-size:12px;}#home{gap:12px;}}
 </style>
 </head>
 <body>
@@ -363,13 +371,15 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
 <div class="scr" id="home">
   <h1>CONTRAIL</h1>
   <p>Supersonic air racing, tactical missions, dogfights, and open-world free flight across 14 cities & towns.</p>
-  <button class="btn p" data-go="modes">PLAY</button>
-  <button class="btn p" id="home-story">STORY MODE</button>
-  <button class="btn p" id="home-daily">DAILY CHALLENGE</button>
-  <button class="btn" data-go="hangar">HANGAR</button>
-  <button class="btn" id="home-tut">TUTORIAL</button>
-  <button class="btn" data-go="how">HOW TO PLAY</button>
-  <a class="btn" href="/legal" style="text-decoration:none;text-align:center">LEGAL &amp; PRIVACY</a>
+  <div class="home-actions">
+    <button class="btn p" data-go="modes">✈ PLAY</button>
+    <button class="btn p" id="home-story">▣ STORY MODE</button>
+    <button class="btn p" id="home-daily">◷ DAILY CHALLENGE</button>
+    <button class="btn" data-go="hangar">✧ HANGAR</button>
+    <button class="btn" id="home-tut">▶ TUTORIAL</button>
+    <button class="btn" data-go="how">⌨ HOW TO PLAY</button>
+    <a class="btn" href="/legal" style="text-decoration:none;text-align:center">LEGAL &amp; PRIVACY</a>
+  </div>
 </div>
 
 <!-- Mode Selection -->
@@ -413,7 +423,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
     <b>Airbrake:</b> ▼ or S &nbsp;|&nbsp; <b>Cannons:</b> Space or <b>FIRE</b><br>
     <b>Takeoff:</b> Hold BOOST / W on any runway, then press Q above 250 kt<br>
     <b>Landing, Fuel & Supplies:</b> Descend to any city or town runway at low speed to touch down, brake to a stop, and automatically refuel, repair hull, and restock supplies (or press <b>F</b> on ground)<br>
-    <b>Free Flight Hotkeys:</b> <b>B</b> Balloons · <b>R</b> Ring · <b>T</b> Sky · <b>P</b> Plane<br><b>Buildings & mountains are solid:</b> if you head toward one, <b>AUTO PULL-UP</b> lifts you over it.<br><b>Obstacle courses:</b> pass gates in order (match their altitude), dodge striped pylons and orange walls (each hit = +3 s), shoot targets with <b>Space</b>.
+    <b>Free Flight Hotkeys:</b> <b>B</b> Balloons · <b>R</b> Ring · <b>T</b> Sky · <b>P</b> Plane<br><b>Buildings & mountains are solid:</b> collisions will crash your aircraft, so climb or steer around them.<br><b>Obstacle courses:</b> pass gates in order (match their altitude), dodge striped pylons and orange walls (each hit = +3 s), shoot targets with <b>Space</b>.
   </p>
   <button class="btn" data-go="home">BACK</button>
 </div>
@@ -598,6 +608,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
     <div id="dy-me" style="font-size:13.5px"></div>
   </div>
   <button class="btn p" id="dy-play">PLAY TODAY'S CHALLENGE</button>
+  <button class="btn sm" id="dy-unlock">🔒 DEVELOPER UNLOCK / EDIT DAILY CHALLENGE</button>
   <div class="pvp-panel pvp-roster" id="dy-board" style="width:min(460px,92vw);box-sizing:border-box"></div>
   <div class="pvp-panel" id="dy-dev" style="display:none;border-color:#ffd166">
     <b style="color:#ffd166">DEVELOPER · SET DAILY CHALLENGE</b>
@@ -1442,8 +1453,15 @@ function step(r, dt) {
     }
   }
 
-  // Terrain, mountains and buildings are solid: the flight computer lifts you over them.
-  if (!r.onGround) applyTerrainSafety(r, dt);
+  // Real terrain/building/mountain collision: no automatic pull-up.
+  // Altitude is measured against the same world-height surface used by the renderer.
+  if (r === me && !r.onGround && state !== 'done') {
+    const surface = floorAt(r.x, r.y);
+    if (r.alt <= surface + 8) {
+      crashAircraft('You struck the ground, a mountain or a building. Avoid obstacles or climb higher.');
+      return;
+    }
+  }
 
   if (mode === 'dog' || !course.length || r.gatesDone) return;
 
@@ -2862,7 +2880,7 @@ function streetTexture(N, BS, ST, PITCH, seed) {
 // ==========================================
 // COLLISION AVOIDANCE: terrain, mountains and buildings are solid.
 // Aircraft are never allowed inside them; the flight computer lifts
-// the plane over anything in its path ("AUTO PULL-UP").
+// the plane over anything in its path.
 // ==========================================
 const BLD_CELL = 180;
 const BLD = new Map();
@@ -2946,31 +2964,6 @@ function floorAt(x, z) {
   const b = bldFloor(x, z);
   if (b > 0) f = Math.max(f, b + 24);
   return f;
-}
-let pullWarn = 0;
-function applyTerrainSafety(r, dt) {
-  if (r === me && pullWarn > 0) pullWarn -= dt;
-  const v = r.v || 0, ca = Math.cos(r.a), sa = Math.sin(r.a);
-  const here = floorAt(r.x, r.y);
-  let need = here;
-  const look = Math.min(1.3, 0.55 + v / 1400);
-  for (let k = 1; k <= 4; k++) {
-    const d = v * look * k / 4;
-    need = Math.max(need, floorAt(r.x + ca * d, r.y + sa * d));
-  }
-  const wx = -sa * 60, wy = ca * 60;
-  need = Math.max(need, floorAt(r.x + wx, r.y + wy), floorAt(r.x - wx, r.y - wy));
-  let alt = r.alt == null ? 360 : r.alt;
-  const gap = need - alt;
-  if (gap > 0) {
-    alt = Math.min(need, alt + 640 * dt);
-    if (gap > 30) r.climb = 1;
-    if (r === me && gap > 40 && pullWarn <= 0) {
-      pullWarn = 2.6;
-      msg('AUTO PULL-UP', 900, 'Terrain / building avoidance');
-    }
-  }
-  r.alt = Math.max(alt, here);
 }
 
 function buildCity(city) {
@@ -6389,6 +6382,7 @@ async function XopenDaily() {
   show('daily');
   $('#dy-msg').textContent = '';
   $('#dy-dev').style.display = XsUnlocked() ? '' : 'none';
+  $('#dy-unlock').textContent = XsUnlocked() ? '🔓 DEVELOPER ACCESS ACTIVE' : '🔒 DEVELOPER UNLOCK / EDIT DAILY CHALLENGE';
   let info = null;
   try { info = await Xapi('/daily'); } catch (e) { $('#dy-msg').style.color = '#8fb0cc'; $('#dy-msg').textContent = 'Offline mode: playing today\'s automatic challenge. Scores stay on this device.'; }
   XDY.date = info ? info.today : todayUTC();
@@ -6603,6 +6597,14 @@ $('#cd-share').addEventListener('click', async () => {
   } catch (e) { $('#cd-msg').style.color = '#ef476f'; $('#cd-msg').textContent = e.message; }
 });
 $('#dy-play').addEventListener('click', XplayDaily);
+$('#dy-unlock').addEventListener('click', () => {
+  if (XsUnlocked()) { XopenDaily(); return; }
+  XunlockReturn = 'daily';
+  show('story');
+  XsShowLock();
+  $('#st-lockmsg').textContent = 'Enter the developer password to unlock the Daily Challenge editor.';
+  $('#st-unlock').textContent = 'UNLOCK DAILY CHALLENGE EDITOR';
+});
 $('#dy-make').addEventListener('click', () => {
   const d = XDY.ch ? Xclone(XDY.ch) : null;
   const date = $('#dy-setdate').value || XDY.date;
@@ -7222,6 +7224,7 @@ const XsDoneOf = s => Object.keys(s.done).length;
 
 // ---------------- screens ----------------
 // Story Mode is locked behind the developer password
+let XunlockReturn = 'story';
 function XsUnlocked() {
   const t = ld('ct_unlock', null);
   if (!t) return false;
@@ -7229,6 +7232,7 @@ function XsUnlocked() {
 }
 function XsShowLock() {
   XsPanel('lock');
+  $('#st-unlock').textContent = 'UNLOCK STORY MODE';
   $('#st-lockmsg').textContent = '';
   $('#st-pw').value = '';
 }
@@ -7239,7 +7243,8 @@ async function XsTryUnlock() {
   try {
     const r = await Xapi('/dev/unlock', 'POST', { devPassword: pw });
     sv('ct_unlock', r.unlock);
-      XopenStory();
+    if (XunlockReturn === 'daily') { XunlockReturn = 'story'; XopenDaily(); }
+    else XopenStory();
   } catch (e) { el.style.color = '#ef476f'; el.textContent = e.message; }
 }
 function XsPanel(name) {
