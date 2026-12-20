@@ -16,54 +16,70 @@ p,li{color:#d5e4f1}.muted,.updated{color:var(--mut);font-size:13px}.notice{borde
 </style></head>
 <body>
 <header><h1>CONTRAIL</h1><p>Legal information, privacy and site rules</p></header>
-<nav aria-label="Legal pages"><a href="#privacy">Privacy policy</a><a href="#terms">Terms of service</a><a href="#cookies">Cookies & storage</a><a href="#community">Community rules</a><a href="#contact">Contact & rights</a><a class="back" href="/">Back to game</a></nav>
+<nav aria-label="Legal pages">
+<a href="#privacy">Privacy notice</a><a href="#terms">Terms of use</a><a href="#cookies">Cookies &amp; storage</a><a href="#community-guidelines">Community rules</a><a href="#contact">Contact</a><a class="back" href="/">Back to game</a>
+</nav>
 <main>
-<div class="notice"><strong>Important setup note for the site owner:</strong> This is a starter policy pack based on the Contrail code supplied for this release. Replace every square-bracket placeholder with accurate details and have a parent/guardian or suitably qualified UK adviser review it before publication. These pages are not legal advice and do not guarantee compliance.</div>
 <section id="privacy">
-<h2>Privacy policy</h2><p class="updated">Last updated: 12 December 2026</p>
-<p>This notice explains how Contrail (“we”, “us” or “the game”) handles information when you use the Contrail browser game and its online features.</p>
-<h3>Who is responsible?</h3><p>Data controller / site operator: <strong>[Insert the responsible adult or business name]</strong>.</p><p>Contact: <strong>[Insert a monitored privacy contact email]</strong>. Do not publish a personal home address. Get advice on an appropriate contact address if one is required.</p>
-<h3>Information the game handles</h3><ul>
-<li><strong>Account details:</strong> usernames and password hashes. The supplied server code uses a per-account salt and scrypt password hashing; it does not store plain-text account passwords. Accounts are stored in a database hosted by Supabase (data region: <strong>[Insert Supabase project region]</strong>). Usernames are screened automatically for inappropriate words, reserved names and personal details such as phone numbers.</li>
-<li><strong>Website visit counts:</strong> when the game page or this legal page is loaded, the server records the date, which page was opened, the type of device (mobile or desktop), the website you arrived from (domain only) and, only if the hosting provider supplies it, your country. It also stores a short anonymous visitor code created by one-way scrambling (hashing) your IP address and browser details together with a secret that changes every day, so visits can be counted without identifying you and without linking you from one day to the next. The IP address itself is not saved in the traffic table. Known automated crawlers and monitoring services are not counted. This counting does not use cookies or browser storage.</li>
-<li><strong>Game progress:</strong> XP, daily streaks, best streaks, daily challenge, weekly gauntlet and endless-run scores, times, hit counts, gate counts and score dates.</li>
-<li><strong>Ghost replays:</strong> a short recording of your aircraft's path during a finished run. Replays are stored in your browser; for the daily challenge, weekly gauntlet and published courses the fastest run is also stored on the server with your username as the “champion” ghost, so other players can race it.</li>
-<li><strong>Player-created content:</strong> saved/shared course names, descriptions, course layouts and the account name associated with a published course.</li>
-<li><strong>Authentication:</strong> a signed login token is stored in browser local storage and sent to the Contrail server when account features are used.</li>
-<li><strong>Technical/security information:</strong> the current code temporarily uses network/IP information in memory to rate-limit login and developer-password attempts. Hosting providers may keep separate server logs.</li>
-<li><strong>Online play:</strong> room codes, player names and temporary game-state information are used for multiplayer rooms. Room state is held in server memory.</li>
+<h2>Privacy notice</h2><p class="updated">Last updated: 20 December 2026</p>
+<p>Contrail is a non-commercial UK personal project operated by <strong>[YOUR_NAME]</strong>. This notice explains the limited information handled when you use the browser game and its online features.</p>
+<h3>Who operates Contrail?</h3>
+<p>The project operator is <strong>[YOUR_NAME]</strong>. For privacy questions or requests, contact <strong>[YOUR_CONTACT_EMAIL]</strong>.</p>
+<h3>What information is handled?</h3>
+<ul>
+<li><strong>No accounts or player database.</strong> Contrail has no user accounts, passwords, account profiles, cloud saves, or database of player records. It does not run analytics, advertising trackers, or server-side website traffic counting.</li>
+<li><strong>Temporary security information.</strong> The server temporarily handles IP addresses in memory for brute-force rate-limiting of attempts to enter the developer password. The rate-limit records expire automatically and are lost when the server restarts. Multiplayer connections use temporary socket and room identifiers, guest callsigns and live game state in server memory; this room data is cleared when the room closes or the server restarts. Contrail does not use multiplayer connection data to build player profiles.</li>
+<li><strong>Optional community content.</strong> If you choose to publish a shared course, its guest callsign, title, description and course data are stored locally on the game server so other players can access it. Guest callsigns and published course titles and descriptions are automatically screened by <code>moderation.js</code> to block offensive text and personal details such as phone numbers or email addresses. Content may be removed if it breaks the community rules.</li>
+<li><strong>Hosting and content delivery.</strong> The hosting provider, Render, receives standard connection information including IP addresses when it serves the site. The game also loads third-party libraries from <code>cdnjs</code> (Three.js) and <code>unpkg</code> (PeerJS); those services may receive standard connection data, including your IP address, when your browser requests those files. Their own privacy terms apply.</li>
 </ul>
-<h3>Why information is used</h3><ul><li>To create/authenticate accounts and provide saved courses, scores, streaks and leaderboards.</li><li>To operate multiplayer rooms and keep the service working.</li><li>To count how many people visit the game and which pages they open (anonymous traffic statistics).</li><li>To screen usernames, online callsigns and published course text for inappropriate content and personal details.</li><li>To prevent abuse, investigate faults and protect accounts.</li><li>To respond to privacy or support requests.</li></ul>
-<h3>Legal basis</h3><p>The operator must confirm and document the appropriate UK GDPR lawful basis for each use (for example, providing a requested account/game service, legitimate interests in service security, or consent where required). Obtain advice and update this section to match the actual operation; do not treat these examples as a completed legal assessment. For anonymous traffic counts and name screening the operator will usually rely on legitimate interests, but that assessment must be carried out and documented.</p>
-<h3>Who receives information?</h3><p>Information is processed by the hosting provider used to run Contrail (Render, if that remains the provider). The supplied game loads Three.js from cdnjs and PeerJS from unpkg; your browser contacts those providers to retrieve the scripts. Multiplayer/realtime features may also use the configured game server and PeerJS infrastructure. Account records and traffic counts are processed by Supabase, which provides the database. Confirm the exact providers, purposes, locations (including the Supabase region and any international transfer safeguards), data-processing terms and privacy notices before launch.</p>
-<h3>How long is information kept?</h3><p>Individual website visit records are deleted automatically after 90 days. Account records, saved courses and leaderboard records remain in the game database until deleted by the operator or the service is retired. The current code does not provide self-service account deletion. Temporary multiplayer room state and rate-limit records are held in memory and expire when rooms close or the server process restarts. Hosting logs follow the provider's retention settings. Set and publish specific retention periods and implement a process for deletion requests.</p>
-<h3>Security</h3><p>The server hashes account passwords and signs session tokens. No online service can promise perfect security. Use a unique password and contact the operator if you suspect unauthorised account access.</p>
-<h3>Your privacy rights</h3><p>Depending on the circumstances, UK users may have rights to request access, correction, deletion, restriction or portability of personal information, and to object to certain processing. Contact the operator below. You may also complain to the UK Information Commissioner's Office (ICO). Requests must be handled within applicable legal time limits.</p>
-<h3>Children and young players</h3><p>Contrail may be used by younger players. The operator must decide and state the intended minimum age, how parental/guardian involvement works where required, and how children's information is handled. Usernames and published course text are screened to help keep the game suitable for young players, and players are asked not to put personal details in them. Collect only information genuinely needed. Do not add behavioural advertising or tracking without specialist review.</p>
-<h3>Changes</h3><p>This notice may be updated when the game, hosting, analytics or data practices change. Update the date above whenever it is materially revised.</p>
-</section>
-<section id="terms">
-<h2>Terms of service</h2><p class="updated">Last updated: 12 December 2026</p>
-<p>By accessing or using Contrail, you agree to these terms. If you do not agree, do not use the service. Operator: <strong>[Insert responsible adult/business name and contact email]</strong>.</p>
-<h3>Using the game</h3><ul>
-<li>Use Contrail lawfully. Do not disrupt, attack, overload or attempt unauthorised access to the service, accounts or infrastructure.</li><li>Do not exploit bugs, manipulate leaderboards, impersonate players, harass others or interfere with multiplayer sessions.</li><li>Keep login details private. You are responsible for activity through your account, except where applicable law says otherwise.</li><li>Do not upload unlawful, threatening, hateful, abusive, infringing content or another person's private information.</li><li>Do not bypass access controls or use developer-only functions without permission.</li><li>Usernames, online callsigns, course names and course descriptions are checked automatically. Names or text that are inappropriate, pretend to be the Contrail team, or contain personal details (such as phone numbers, e-mail addresses or links) may be refused, replaced or removed, and accounts that break these rules may be suspended.</li></ul>
-<h3>Player-created courses and content</h3><p>You retain ownership of content you create, subject to other people's rights. When you publish content, you grant the operator a non-exclusive, worldwide, royalty-free permission to host, store, display and distribute it as needed to operate and promote the game. Only upload content you have the right to share. Published courses and leaderboard usernames may be visible to other players.</p>
-<h3>Accounts and service availability</h3><p>The operator may suspend or remove accounts/content that breach these terms, threaten the service or create safety/legal risks. The game may be changed, interrupted or discontinued. Scores are currently submitted by the player's browser and may not be fully protected against cheating; leaderboards are not verified competitions or prize results.</p>
-<h3>Disclaimers and liability</h3><p>Contrail is provided for entertainment on an “as available” basis. Nothing in these terms excludes or limits liability where unlawful, including applicable consumer rights or liability for death or personal injury caused by negligence. Any other limitation must be reviewed for the operator's circumstances and UK consumer law before publication.</p>
-<h3>Changes and governing law</h3><p>These terms may be updated by publishing a revised version. Specify governing law and courts only after the operator's location and intended audience have been confirmed: <strong>[Have a UK adviser complete this clause]</strong>.</p>
+<h3>Why this information is used</h3>
+<p>Temporary security and connection information is used to protect the developer-password endpoint and provide multiplayer functionality. Published courses are stored so they can be shared. The project does not use this information for advertising, analytics, behavioural profiling or sale.</p>
+<h3>Your UK data protection rights</h3>
+<p>Depending on the circumstances, UK data protection law gives you rights to request access to, correction or erasure of personal data, to restrict or object to certain processing, and to complain to the Information Commissioner's Office (ICO). For guidance or to make a complaint, visit <a href="https://ico.org.uk/" rel="noopener noreferrer">ico.org.uk</a>. You can contact the operator at <strong>[YOUR_CONTACT_EMAIL]</strong> with a privacy request. Some temporary technical information may no longer exist by the time a request is received because it is held only in memory.</p>
 </section>
 <section id="cookies">
-<h2>Cookies and local storage notice</h2><p class="updated">Last updated: 12 December 2026</p>
-<p>The supplied Contrail HTML does not appear to set conventional browser cookies for analytics or advertising. It does use browser local storage for game data and the account login token. Local storage is not technically a cookie, but it is a browser-storage technology that should be explained.</p>
-<ul><li><strong>Login token:</strong> keeps an account signed in and is used for account features.</li><li><strong>Local game data:</strong> stores locally saved courses and other game data so features can work between visits on the same browser.</li><li><strong>Third-party scripts:</strong> Three.js and PeerJS are loaded from external CDNs. Those providers may receive technical request information and their storage behaviour may change; check their current policies.</li></ul>
-<p>No Google Analytics or advertising tracker was found in the supplied HTML file. If analytics, advertising, social embeds or optional tracking are added later, update this notice and implement a compliant consent mechanism before those technologies run where consent is required. Do not call the site “cookie-free” without checking all deployed scripts and providers.</p><p>Visit counting happens on the server when a page is requested. It does not set cookies and does not store or read anything on your device; it uses an anonymous code that changes every day instead of an identifier saved in your browser. If a client-side analytics script or any other technology that stores or reads information on your device is added later, update this notice and obtain consent where required.</p><p>You can clear local storage using your browser's site-data settings. Doing so may sign you out and remove locally saved game data.</p>
+<h2>Cookies &amp; local storage</h2>
+<p>Contrail sets zero HTTP cookies and uses zero analytics or advertising trackers.</p>
+<p>The game stores information in the <strong>localStorage</strong> area of your own browser, rather than in an account or cloud database:</p>
+<ul>
+<li><strong>Story Mode save slots</strong>, including campaign progress and statistics, so you can continue playing in that browser. The Copy Save Code / Import feature lets you move a save yourself.</li>
+<li><strong>Locally saved courses</strong> that you create, so they remain available in that browser.</li>
+<li><strong>The developer unlock token</strong>, which remembers a successful developer-password unlock for up to 30 days on that browser.</li>
+</ul>
+<p>The game may also keep small local gameplay preferences, guest callsign and local challenge results in browser storage. None of this is sent as an account profile or cloud save. You can clear Contrail's localStorage data at any time using your browser's site-data or privacy settings; doing so may permanently remove local saves, courses and the unlock token.</p>
 </section>
-<section id="community">
-<h2>Community rules & acceptable use</h2><ul>
-<li>Be respectful. No bullying, harassment, threats, hate speech or discriminatory abuse.</li><li>Do not share personal details, passwords, contact information or private information about yourself or another person in usernames or course descriptions.</li><li>Usernames and course titles are checked automatically, so choose a friendly name; offensive names, names that pretend to be the team, and names containing personal details are blocked.</li><li>Use an appropriate username and course title. Do not impersonate another player or the Contrail team.</li><li>No cheating, leaderboard manipulation, exploits, spam or attempts to disrupt multiplayer rooms.</li><li>Only share courses and material you created or have permission to use.</li><li>Report problems to <strong>[Insert support contact]</strong>. The operator may remove content or restrict accounts to protect players or the service.</li></ul>
+<section id="terms">
+<h2>Terms of use</h2>
+<p>Contrail is provided as a non-commercial personal project for entertainment. By using it, you agree to use it lawfully and respectfully.</p>
+<ul>
+<li>Do not cheat, exploit vulnerabilities, disrupt the server, overload the service, or interfere with other players' ability to use the game.</li>
+<li>Do not use offensive, abusive, misleading or impersonating callsigns, course titles or descriptions.</li>
+<li>Do not publish or share personal information about yourself or anyone else, including names, addresses, phone numbers, email addresses or identifying details.</li>
+<li>Only publish course content and other material that you created or have permission to use. Do not infringe copyright, trade marks or other rights.</li>
+<li>Do not attempt to bypass the developer unlock or access restricted features without permission.</li>
+</ul>
+<h3>Availability and disclaimer</h3>
+<p>The game is provided free of charge and on an “as is” and “as available” basis. The operator makes no promise that the site will always be available, uninterrupted, secure, error-free or that locally stored progress will never be lost. Nothing in these terms excludes or limits any consumer right or liability that cannot lawfully be excluded or limited under UK law, including liability for death or personal injury caused by negligence or for fraud.</p>
+<h3>Governing law</h3>
+<p>These terms and any dispute relating to Contrail are governed by the laws of <strong>England and Wales</strong>, and the courts of England and Wales will have jurisdiction, subject to any mandatory consumer protections that apply.</p>
+</section>
+<section id="community-guidelines">
+<h2>Community rules</h2>
+<p>Keep Contrail welcoming and safe for everyone:</p>
+<ul>
+<li>Choose a friendly callsign. Do not use slurs, harassment, threats, impersonation or deliberately offensive wording.</li>
+<li>Keep course titles and descriptions appropriate. Do not include personal information, contact details or links intended to expose someone.</li>
+<li>Do not cheat, disrupt multiplayer rooms, attack the service, spam content or interfere with other players.</li>
+<li>Respect copyright. Publish only content you made or have permission to share.</li>
+<li>Report content that appears abusive, unsafe, unlawful or infringing. The operator may hide or remove content and restrict access to protect the community.</li>
+</ul>
 </section>
 <section id="contact">
-<h2>Contact, complaints and requests</h2><p>For account help, content reports or privacy requests, contact: <strong>[Insert monitored contact email]</strong>.</p><p>For UK privacy complaints, information about the Information Commissioner's Office is available at <a href="https://ico.org.uk/">ico.org.uk</a>.</p><p class="notice">Before going live, complete the operator identity/contact placeholders, age policy, lawful bases, retention periods, hosting/CDN provider details (including the Supabase region and data-processing terms), account deletion process and governing-law clause. Make sure the live service follows these statements.</p>
+<h2>Contact &amp; rights</h2>
+<p>For privacy queries, content reports, or takedown requests, email <strong>[YOUR_CONTACT_EMAIL]</strong>.</p>
+<p>When reporting content, include the course code or relevant details so it can be located. Please do not include unnecessary personal information in your message.</p>
+<p class="muted">Project operator: [YOUR_NAME]</p>
 </section>
-</main><footer>Contrail · <a href="/">Return to the game</a></footer>
+</main>
+<footer>Contrail · Non-commercial personal project</footer>
 </body></html>

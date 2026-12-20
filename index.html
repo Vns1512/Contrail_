@@ -341,110 +341,17 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
   #b-params input[type=range]{width:90px}
 }
 
-.grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:rgba(9,22,38,.85);border:2px solid #31516d;border-radius:12px;padding:10px 12px}
-.grow .gi{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0}
-.grow .gi b{font-size:15px}.grow .gi span{font-size:12px;color:var(--mut)}
-.grow .gb{display:flex;gap:6px;flex-wrap:wrap}
-.grow .gb .btn{min-width:0;padding:6px 10px;font-size:11px}
-.grow .gb .btn[disabled]{opacity:.4;cursor:not-allowed}
-
-/* ===== Story Mode ===== */
-#story,#stbrief,#stend,#stfail,#stsaves{justify-content:flex-start;gap:10px;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px))}
-.st-wrap{width:min(1060px,100%);margin:auto;display:flex;flex-direction:column;align-items:center;gap:11px}
-.st-hero{position:relative;width:100%;height:clamp(108px,19vh,170px);border-radius:16px;overflow:hidden;border:2px solid #31516d;display:flex;align-items:flex-end;padding:13px 18px;background:linear-gradient(165deg,#08243c 0%,#0d3a5c 36%,#3b2a52 68%,#63243a 100%);box-shadow:0 12px 34px rgba(0,0,0,.45)}
-.st-hero:before{content:'';position:absolute;inset:0;background:radial-gradient(58% 88% at 82% 22%,rgba(255,209,102,.34),transparent 62%),radial-gradient(46% 70% at 12% 96%,rgba(76,201,240,.3),transparent 66%),repeating-linear-gradient(116deg,rgba(255,255,255,.055) 0 2px,transparent 2px 30px)}
-.st-hero:after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(rgba(4,10,18,0),rgba(4,10,18,.82))}
-.st-plane{position:absolute;right:4%;top:0;height:100%;width:auto;opacity:.92;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
-.st-hero-txt{position:relative;z-index:2;text-align:left}
-.st-kicker{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:#4cc9f0}
-.st-hero h2{margin:2px 0 4px;font-size:clamp(24px,4.6vw,40px);letter-spacing:.14em;background:linear-gradient(90deg,#eaf4ff,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
-.st-tag{font-size:clamp(10.5px,1.8vw,12.5px);color:#c9dcef;font-weight:700;letter-spacing:.04em}
-.st-bar{width:100%;display:flex;align-items:center;gap:10px}
-.st-prog{flex:1;height:9px;border-radius:6px;background:#12283c;border:1px solid #2b4b69;overflow:hidden}
-.st-prog-i{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#4cc9f0,#ffd166);transition:width .5s ease}
-.st-prog-l{font-size:11px;font-weight:900;letter-spacing:.1em;color:#ffd166;white-space:nowrap}
-.st-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;width:100%}
-.st-actions .btn{min-width:0;padding:11px 20px;font-size:13px}
-.st-sub{width:100%;text-align:left;font-size:10.5px;font-weight:900;letter-spacing:.18em;color:#8fb0cc;margin-top:2px}
-.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:8px;width:100%}
-.stc{position:relative;text-align:left;font:inherit;color:var(--fg);background:var(--pn);border:2px solid #3a5f80;border-radius:12px;padding:10px 11px;cursor:pointer;display:flex;gap:9px;align-items:flex-start;transition:border-color .15s,transform .12s,background .15s}
-.stc:hover{border-color:var(--acc);transform:translateY(-2px)}
-.stc.lock{opacity:.46;cursor:not-allowed;transform:none}
-.stc.lock:hover{border-color:#3a5f80;transform:none}
-.stc.done{border-color:rgba(6,214,160,.5)}
-.stc.cur{border-color:var(--acc);box-shadow:0 0 0 2px rgba(255,209,102,.3) inset}
-.stc-n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:rgba(76,201,240,.15);color:#4cc9f0;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center}
-.stc.done .stc-n{background:rgba(6,214,160,.18);color:#06d6a0}
-.stc-t{min-width:0;flex:1}
-.stc b{display:block;font-size:14px;line-height:1.2}
-.stc span{display:block;font-size:11px;color:var(--mut);margin-top:3px;line-height:1.32}
-.stc em{display:block;font-size:10.5px;font-style:normal;font-weight:900;letter-spacing:.04em;margin-top:6px;color:#ffd166}
-.stc.done em{color:#06d6a0}
-.stc.lock em{color:#7d93a8}
-.st-slot-mini{display:flex;flex-wrap:wrap;gap:7px;width:100%;justify-content:center}
-.st-sm{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#8fb0cc;background:rgba(9,22,38,.8);border:1px solid #31516d;border-radius:8px;padding:5px 9px}
-.st-sm b{color:#ffd166}
-/* briefing / end panels */
-.st-panel{width:100%;background:rgba(9,22,38,.9);border:2px solid #31516d;border-radius:14px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:8px}
-.st-panel p{margin:0;max-width:none;text-align:left}
-.st-obj-h{font-size:10px;font-weight:900;letter-spacing:.18em;color:#4cc9f0;margin-top:4px}
-#sb-objs{margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:#c9dcef;text-align:left}
-#sb-objs li{margin:2px 0}
-#sb-comms{display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.4}
-#sb-comms div b{color:#ffd166}
-.st-loc{font-size:11px;font-weight:800;letter-spacing:.12em;color:#8fb0cc}
-.st-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.st-stats span{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#bfe9ff;background:rgba(9,22,38,.85);border:1px solid #31516d;border-radius:8px;padding:6px 11px}
-.st-stats span b{color:#ffd166}
-.st-save{font-size:11.5px;color:#8fb0cc;min-height:16px}
-#se-story{max-width:720px;text-align:left;color:#c9dcef;line-height:1.55}
-/* save slots */
-.st-slots{display:flex;flex-direction:column;gap:9px;width:100%}
-.st-slot{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;background:rgba(9,22,38,.9);border:2px solid #31516d;border-radius:12px;padding:10px 13px;text-align:left}
-.st-slot.used{border-color:#3f6d90}
-.st-slot .si{flex:1 1 220px;min-width:0}
-.st-slot .si b{font-size:14.5px;display:block}
-.st-slot .si span{font-size:11.5px;color:var(--mut);display:block;margin-top:2px}
-.st-slot .sb{display:flex;gap:6px;flex-wrap:wrap}
-.st-slot .sb .btn{min-width:0;padding:6px 11px;font-size:11px}
-.st-slot .sb .btn[disabled]{opacity:.38;cursor:not-allowed}
-.st-name-in{font:inherit;font-weight:700;color:var(--fg);background:#071322;border:2px solid #3a5f80;border-radius:8px;padding:6px 9px;font-size:12.5px;outline:none;width:100%;max-width:220px}
-.st-name-in:focus{border-color:var(--acc)}
-/* radio + cinematic */
-#radio{position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);width:min(640px,calc(100vw - 22px));background:rgba(5,15,26,.94);border-left:3px solid #4cc9f0;border-radius:10px;padding:8px 13px 9px;z-index:9;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;text-align:left;box-shadow:0 10px 26px rgba(0,0,0,.5)}
-#radio.on{opacity:1;transform:translateX(-50%) translateY(0)}
-#radio-who{font-size:10px;font-weight:900;letter-spacing:.16em;color:#4cc9f0;margin-bottom:2px}
-#radio-txt{font-size:13px;line-height:1.4;color:#eaf4ff}
-@media (pointer:coarse){#radio{bottom:calc(186px + env(safe-area-inset-bottom,0px));padding:7px 11px}#radio-txt{font-size:12px}}
-@media (orientation:landscape) and (max-height:520px){#radio{bottom:calc(64px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100vw - 260px))}#radio-txt{font-size:11.5px}}
-#cine{position:fixed;inset:0;z-index:31;display:none;align-items:center;justify-content:center;background:#040a12;opacity:0;transition:opacity .5s;pointer-events:none}
-#cine.on{display:flex;opacity:1}
-.cine-in{text-align:center;padding:0 22px;max-width:760px}
-.cine-k{font-size:11px;font-weight:900;letter-spacing:.34em;color:#4cc9f0;margin-bottom:10px}
-.cine-t{font-size:clamp(26px,6.4vw,54px);font-weight:900;letter-spacing:.08em;color:#eaf4ff;line-height:1.05;text-shadow:0 8px 30px rgba(76,201,240,.25)}
-.cine-s{margin-top:12px;font-size:clamp(11px,2.6vw,14px);font-weight:700;letter-spacing:.16em;color:#ffd166}
-@media (max-width:760px){.st-hero{padding:10px 12px}.stc{padding:9px 10px}.st-panel{padding:11px 12px}#se-story{font-size:13px}}
-/* Story scenes */
-#st-scene{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(3,9,17,.96);overflow:auto;touch-action:pan-y}
-#st-scene[hidden]{display:none}
-.ss-window{width:min(780px,100%);max-height:100%;overflow:auto;border:1px solid #375671;border-radius:18px;background:#0b1a2a;box-shadow:0 20px 70px #0009;text-align:left}
-.ss-art{height:clamp(105px,25vh,240px);position:relative;overflow:hidden;border-bottom:1px solid #375671}
-.ss-art svg{position:absolute;width:100%;height:100%;inset:0}
-.ss-art-label{position:absolute;left:14px;bottom:10px;color:#d8eaf5;font-size:10px;font-weight:800;letter-spacing:.18em;text-shadow:0 1px 5px #000}
-.ss-clouds{animation:ss-drift 18s ease-in-out infinite alternate}
-@keyframes ss-drift{to{transform:translateX(28px)}}
-.ss-copy{padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;gap:12px}
-.ss-meta,.ss-progress{color:#8fb0cc;font-size:11px;font-weight:800;letter-spacing:.13em}
-.ss-copy h2{font-size:clamp(23px,4vw,36px)}
-.ss-dialogue{min-height:105px;border-left:3px solid #4cc9f0;padding:5px 12px}
-.ss-dialogue strong{display:block;color:#4cc9f0;font-size:13px;letter-spacing:.06em;margin-bottom:6px}
-.ss-dialogue p{color:#eaf4ff;font-size:clamp(15px,2.5vw,19px);line-height:1.5}
-.ss-controls{display:flex;flex-wrap:wrap;gap:8px}
-.ss-controls .btn{min-width:0;padding:10px 15px;font-size:12px}
-.ss-controls .btn:disabled{opacity:.4;cursor:default;transform:none}
-.ss-controls .btn:focus-visible{outline:2px solid #4cc9f0;outline-offset:2px}
-@media (max-height:520px){.ss-art{height:85px}.ss-copy{gap:7px;padding:12px}.ss-dialogue{min-height:0}}
-@media (prefers-reduced-motion:reduce){.ss-clouds{animation:none}}
+.st-panel{display:flex;flex-direction:column;gap:12px;align-items:center;width:min(580px,94vw)}
+.st-list{display:flex;flex-direction:column;gap:8px;width:100%}
+.st-list .card{width:100%;text-align:left}
+.st-ch{margin-top:8px;color:#ffd166;font-weight:800;letter-spacing:.1em;font-size:12.5px;text-transform:uppercase}
+.card.locked{opacity:.45;cursor:not-allowed}
+.st-det{width:100%;color:var(--mut);font-size:13px}.st-det summary{cursor:pointer;margin-bottom:8px}
+.sb-dlg{display:flex;gap:14px;align-items:flex-start;width:min(620px,94vw);background:rgba(9,22,38,.92);border:2px solid #3a5f80;border-radius:16px;padding:16px;min-height:112px;box-sizing:border-box}
+.sb-port{flex:0 0 58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#06121f;font-weight:900;font-size:17px;letter-spacing:.04em}
+.sb-txt{flex:1;min-width:0}.sb-txt b{font-size:14px;letter-spacing:.04em}.sb-txt p{margin:6px 0 0;font-size:15.5px;line-height:1.55;color:#eaf4ff}
+.sb-obj{text-align:left;margin:8px auto;padding-left:20px;font-size:13.5px;line-height:1.5;display:inline-block}
+#radio{display:none;position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(660px,92vw);background:rgba(7,19,32,.88);border:2px solid #3a5f80;border-radius:12px;padding:9px 14px;font-size:14.5px;line-height:1.45;color:#eaf4ff;z-index:9;pointer-events:none;text-align:left}
 
 </style>
 </head>
@@ -457,10 +364,9 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
   <h1>CONTRAIL</h1>
   <p>Supersonic air racing, tactical missions, dogfights, and open-world free flight across 14 cities & towns.</p>
   <button class="btn p" data-go="modes">PLAY</button>
+  <button class="btn p" id="home-story">STORY MODE</button>
   <button class="btn p" id="home-daily">DAILY CHALLENGE</button>
   <button class="btn" data-go="hangar">HANGAR</button>
-  <button class="btn" id="home-acct">LOG IN / SIGN UP</button>
-  <p id="home-user"></p>
   <button class="btn" id="home-tut">TUTORIAL</button>
   <button class="btn" data-go="how">HOW TO PLAY</button>
   <a class="btn" href="/legal" style="text-decoration:none;text-align:center">LEGAL &amp; PRIVACY</a>
@@ -605,7 +511,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
     <button class="btn sm" id="pf-rng">SPAWN PRACTICE RING</button>
   </div>
   <button class="btn p" data-go="resume">RESUME</button>
-  <button class="btn" id="pf-story-save" style="display:none">SAVE STORY PROGRESS</button>
   <button class="btn" data-go="retry">RESTART</button>
   <button class="btn" data-go="quit">QUIT TO MENU</button>
 </div>
@@ -617,27 +522,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
   <button class="btn p" id="enext" style="display:none">NEXT MISSION</button>
   <button class="btn p" data-go="retry">PLAY AGAIN</button>
   <button class="btn" data-go="quit">MENU</button>
-</div>
-
-<!-- ===== Account ===== -->
-<div class="scr dim" id="auth">
-  <h2>Pilot Account</h2>
-  <p id="au-sub">Log in to save courses, post daily-challenge scores and keep your streak.</p>
-  <div class="pvp-panel" id="au-form">
-    <div class="pvp-row"><button class="btn sm p" id="au-tab-login">LOG IN</button><button class="btn sm" id="au-tab-signup">SIGN UP</button></div>
-    <input class="pvp-in" id="au-user" maxlength="16" placeholder="USERNAME" autocomplete="username" autocapitalize="off" spellcheck="false" style="text-transform:none">
-    <input class="pvp-in" id="au-pass" type="password" maxlength="64" placeholder="PASSWORD" autocomplete="current-password" style="text-transform:none">
-    <label class="au-chk"><input type="checkbox" id="au-dev"> <span id="au-dev-lbl">Developer login (unlock developer perks)</span></label>
-    <input class="pvp-in" id="au-devpw" type="password" maxlength="40" placeholder="DEVELOPER PASSWORD" autocomplete="off" style="display:none;text-transform:none">
-    <div class="au-msg" id="au-note"></div>
-    <div class="au-msg" id="au-msg"></div>
-    <button class="btn p" id="au-go">LOG IN</button>
-  </div>
-  <div class="pvp-panel" id="au-out" style="display:none">
-    <div id="au-who" style="text-align:center;line-height:1.6"></div>
-    <button class="btn" id="au-logout">LOG OUT</button>
-  </div>
-  <button class="btn" data-go="home">BACK</button>
 </div>
 
 <!-- ===== Course hub (draw race / obstacle courses) ===== -->
@@ -670,7 +554,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
       <label class="au-sel">AI skill <select class="pvp-in" id="cd-diff"><option value="0">Rookie</option><option value="1" selected>Pro</option><option value="2">Ace</option></select></label>
       <label class="au-sel" id="cd-laps-l">Laps <select class="pvp-in" id="cd-laps"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
     </div>
-    <label class="au-sel" style="align-items:center">Ghost <select class="pvp-in" id="cd-ghost" style="min-width:230px"></select></label>
     <div class="pvp-row"><button class="btn p" id="cd-play">FLY</button><button class="btn" id="cd-host">HOST ONLINE (FRIENDS)</button></div>
     <div class="pvp-row" id="cd-manage"><button class="btn sm" id="cd-edit">EDIT</button><button class="btn sm" id="cd-share">PUBLISH ONLINE</button><button class="btn sm" id="cd-del">DELETE</button></div>
     <div class="pvp-roster" id="cd-board" style="width:100%;box-sizing:border-box"></div>
@@ -714,8 +597,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
     <ul id="dy-goals" style="text-align:left;margin:6px auto;padding-left:20px;font-size:13.5px;line-height:1.5"></ul>
     <div id="dy-me" style="font-size:13.5px"></div>
   </div>
-  <div id="dy-reset" style="color:#ffd166;font-weight:700;font-size:13px">New daily challenge in --</div>
-  <label class="au-sel">Ghost <select class="pvp-in" id="dy-ghost" style="min-width:230px"></select></label>
   <button class="btn p" id="dy-play">PLAY TODAY'S CHALLENGE</button>
   <div class="pvp-panel pvp-roster" id="dy-board" style="width:min(460px,92vw);box-sizing:border-box"></div>
   <div class="pvp-panel" id="dy-dev" style="display:none;border-color:#ffd166">
@@ -765,102 +646,80 @@ input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:man
   </div>
 </div>
 
-<!-- ===== Story Mode hub ===== -->
+<!-- ===== Story Mode: save slots + campaign hub ===== -->
 <div class="scr dim" id="story">
-  <div class="st-wrap">
-    <div class="st-hero">
-      <svg class="st-plane" viewBox="0 0 220 170" aria-hidden="true">
-        <defs><linearGradient id="stc" gradientUnits="userSpaceOnUse" x1="8" y1="90" x2="92" y2="90"><stop stop-color="#4cc9f0" stop-opacity="0"/><stop offset="1" stop-color="#4cc9f0" stop-opacity=".95"/></linearGradient></defs>
-        <path d="M8 70 L92 84" stroke="url(#stc)" stroke-width="2" stroke-linecap="round"/>
-        <path d="M20 104 L92 92" stroke="url(#stc)" stroke-width="2" stroke-linecap="round"/>
-        <path d="M150 86 L102 58 L56 52 L28 70 L58 85 L28 100 L56 112 L102 106 Z" fill="#eaf4ff" opacity=".9"/>
-        <path d="M102 58 L88 85 L102 106 L114 85 Z" fill="#4cc9f0" opacity=".5"/>
-      </svg>
-      <div class="st-hero-txt">
-        <div class="st-kicker">CAMPAIGN · MERIDIAN AIR</div>
-        <h2>STORY MODE</h2>
-        <div class="st-tag" id="st-tagline">A rookie pilot. A stolen fleet. Ten flights to stop a war.</div>
-      </div>
-    </div>
-    <div class="st-bar">
-      <div class="st-prog"><div class="st-prog-i" id="st-prog-i"></div></div>
-      <div class="st-prog-l" id="st-prog-l">0% COMPLETE</div>
-    </div>
-    <div class="st-actions">
-      <button class="btn p" id="st-continue">CONTINUE STORY</button>
-      <button class="btn" id="st-new">NEW GAME</button>
-      <button class="btn" id="st-load">LOAD GAME</button>
-      <button class="btn" id="st-saves">SAVE SLOTS</button>
-    </div>
-    <div class="au-msg" id="st-msg"></div>
-    <div class="st-slot-mini" id="st-slots-mini"></div>
-    <div class="st-sub">CHAPTER SELECT</div>
-    <div class="st-grid" id="st-chaps"></div>
-    <button class="btn" data-go="modes">BACK</button>
+  <h2>Story Mode · Skyfall</h2>
+  <p id="st-sub" style="max-width:520px;text-align:center">A 14-mission campaign (about an hour of flying). Your progress saves automatically.</p>
+  <div id="st-slots" class="st-panel">
+    <div id="st-slotlist" class="st-list"></div>
+    <div id="st-cloud" class="au-msg"></div>
+    <details class="st-det"><summary>Save codes: move a save to another device</summary>
+      <textarea id="st-code" class="pvp-in" rows="3" placeholder="Paste a save code here, then press IMPORT" style="width:100%;box-sizing:border-box;text-transform:none"></textarea>
+      <div class="pvp-row"><label class="au-sel">Import into <select class="pvp-in" id="st-impslot"><option value="1">Slot 1</option><option value="2">Slot 2</option><option value="3">Slot 3</option></select></label><button class="btn sm" id="st-import">IMPORT</button></div>
+    </details>
   </div>
+  <div id="st-new" class="st-panel" style="display:none">
+    <h3 id="st-newslot" style="margin:0;color:var(--acc)"></h3>
+    <label class="au-sel">Call sign <select class="pvp-in" id="st-callsign"></select></label>
+    <label class="au-sel">Difficulty <select class="pvp-in" id="st-diff" style="min-width:260px"></select></label>
+    <div class="pvp-row"><button class="btn p" id="st-start">BEGIN CAMPAIGN</button><button class="btn" id="st-new-back">CANCEL</button></div>
+  </div>
+  <div id="st-hub" class="st-panel" style="display:none">
+    <div id="st-who" style="text-align:center;line-height:1.5"></div>
+    <button class="btn p" id="st-cont">CONTINUE</button>
+    <div id="st-list" class="st-list"></div>
+    <div class="pvp-row"><button class="btn sm" id="st-export">COPY SAVE CODE</button><button class="btn sm" id="st-del">DELETE SAVE</button><button class="btn" id="st-hub-back">SAVE SLOTS</button></div>
+    <div id="st-cloud2" class="au-msg"></div>
+  </div>
+  <div id="st-lock" class="st-panel" style="display:none">
+    <div style="font-size:44px">🔒</div>
+    <p style="max-width:440px;text-align:center;margin:0">Story Mode is locked. Enter the developer password to unlock it.</p>
+    <input class="pvp-in" id="st-pw" type="password" maxlength="40" placeholder="DEVELOPER PASSWORD" autocomplete="off" style="text-transform:none">
+    <button class="btn p" id="st-unlock">UNLOCK STORY MODE</button>
+    <div class="au-msg" id="st-lockmsg"></div>
+  </div>
+  <div class="au-msg" id="st-msg"></div>
+  <button class="btn sm" id="st-relock">LOCK STORY MODE AGAIN</button>
+  <button class="btn" id="st-back">BACK</button>
 </div>
 
-<!-- ===== Story briefing ===== -->
-<div class="scr dim" id="stbrief">
-  <div class="st-wrap">
-    <div class="st-kicker" id="sb-kicker">CHAPTER 1</div>
-    <h2 id="sb-title">First Light</h2>
-    <div class="st-loc" id="sb-loc"></div>
-    <div class="st-panel">
-      <p id="sb-narr"></p>
-      <div class="st-obj-h">MISSION OBJECTIVES</div>
-      <ul id="sb-objs"></ul>
-      <div class="st-obj-h">COMMS</div>
-      <div id="sb-comms"></div>
-    </div>
-    <div class="st-actions">
-      <button class="btn p" id="sb-go">LAUNCH MISSION</button>
-      <button class="btn" id="sb-scene">VIEW SCENE</button>
-      <button class="btn" id="sb-back">BACK</button>
-    </div>
+<!-- ===== Story: mission briefing ===== -->
+<div class="scr dim" id="sbrief">
+  <div style="color:var(--mut);letter-spacing:.14em;font-size:12px;font-weight:700" id="sb-ch"></div>
+  <h2 id="sb-title"></h2>
+  <div id="sb-meta" style="max-width:560px;text-align:center"></div>
+  <div class="sb-dlg">
+    <div class="sb-port" id="sb-port"></div>
+    <div class="sb-txt"><b id="sb-name"></b><p id="sb-text"></p></div>
   </div>
+  <div class="pvp-row"><button class="btn" id="sb-skip">SKIP BRIEFING</button><button class="btn p" id="sb-next">NEXT ▶</button></div>
+  <button class="btn sm" id="sb-back">BACK TO MISSIONS</button>
 </div>
 
-<!-- ===== Story chapter complete ===== -->
-<div class="scr dim" id="stend">
-  <div class="st-wrap">
-    <div class="st-kicker" id="se-kicker">CHAPTER COMPLETE</div>
-    <h2 id="se-title">First Light</h2>
-    <div class="st-stats" id="se-stats"></div>
-    <div class="st-panel"><p id="se-story"></p></div>
-    <div class="st-save" id="se-save"></div>
-    <div class="st-actions">
-      <button class="btn p" id="se-next">NEXT CHAPTER</button>
-      <button class="btn" id="se-replay">REPLAY CHAPTER</button>
-      <button class="btn" id="se-map">STORY MAP</button>
-    </div>
+<!-- ===== Story: debrief ===== -->
+<div class="scr dim" id="sdebrief">
+  <h2 id="sd-title">MISSION COMPLETE</h2>
+  <div id="sd-stars" style="font-size:38px;color:#ffd166;letter-spacing:.2em"></div>
+  <div id="sd-stats" style="max-width:560px;text-align:center;line-height:1.6"></div>
+  <div class="sb-dlg" id="sd-dlg">
+    <div class="sb-port" id="sd-port"></div>
+    <div class="sb-txt"><b id="sd-name"></b><p id="sd-text"></p></div>
   </div>
+  <div class="pvp-row" id="sd-dlgbtns"><button class="btn" id="sd-skip">SKIP</button><button class="btn p" id="sd-next">NEXT ▶</button></div>
+  <div id="sd-end" class="pvp-panel" style="display:none;text-align:center;border-color:#ffd166"></div>
+  <div class="pvp-row" id="sd-btns" style="display:none"><button class="btn p" id="sd-nextm">NEXT MISSION ▶</button><button class="btn" id="sd-hub">MISSION SELECT</button><button class="btn" id="sd-replay">REPLAY</button></div>
 </div>
 
-<!-- ===== Story mission failed ===== -->
-<div class="scr dim" id="stfail">
-  <div class="st-wrap">
-    <div class="st-kicker" id="sf-kicker">MISSION FAILED</div>
-    <h2 id="sf-title">Flight Aborted</h2>
-    <div class="st-panel"><p id="sf-why"></p></div>
-    <div class="st-actions">
-      <button class="btn p" id="sf-retry">RETRY CHAPTER</button>
-      <button class="btn" id="sf-cp">RESUME FROM CHECKPOINT</button>
-      <button class="btn" id="sf-map">STORY MAP</button>
-    </div>
-  </div>
+<!-- ===== Story: failed ===== -->
+<div class="scr dim" id="sfail">
+  <h2 id="sf-title" style="color:#ef476f">MISSION FAILED</h2>
+  <p id="sf-why"></p>
+  <p id="sf-phase" style="color:var(--mut);font-size:13px"></p>
+  <button class="btn p" id="sf-retry">RETRY FROM CHECKPOINT</button>
+  <button class="btn" id="sf-restart">RESTART MISSION</button>
+  <button class="btn" id="sf-quit">MISSION SELECT</button>
 </div>
-
-<!-- ===== Save slots ===== -->
-<div class="scr dim" id="stsaves">
-  <div class="st-wrap">
-    <h2>Save Slots</h2>
-    <p id="ss-sub"></p>
-    <div class="st-slots" id="ss-list"></div>
-    <div class="au-msg" id="ss-msg"></div>
-    <button class="btn" id="ss-back">BACK</button>
-  </div>
-</div>
+<div id="radio"></div>
 
 <!-- Guided Tutorial Overlay -->
 <div id="tut" aria-live="polite">
@@ -901,7 +760,7 @@ const PL = [
 ];
 
 const MODES = {
-  story:    { n: 'Story Mode',  d: 'Ten-chapter campaign: a rookie pilot, a stolen fleet, and one hour to stop a war.' },
+  story:    { n: 'Story Mode', d: 'A 14-mission campaign about a rookie pilot, a jamming conspiracy and the Skyfall array. About an hour, with save slots.' },
   missions: { n: 'Missions',    d: '5 tactical campaigns: Canyon Slalom, Balloon Blitz, Ace Intercept, Radar Strike & Gauntlet.' },
   free:     { n: 'Free Flight', d: 'Explore 14 cities & towns, land at 10 airfields, refuel, repair & resupply.' },
   daily:    { n: 'Daily Challenge', d: 'A fresh obstacle challenge every day. Beat the leaderboard and build a streak.' },
@@ -911,7 +770,7 @@ const MODES = {
   trial:    { n: 'Time Trial',  d: 'Fly solo at supersonic speeds and chase your personal best lap record.', gates: 'loop', laps: 3, ai: 0 },
   sprint:   { n: 'Sprint',      d: 'All-out drag run through 14 gates. Beat three rivals to the finish line.', gates: 'line', laps: 1, ai: 3 },
   pvp:      { n: 'Online PvP',  d: 'Live WebRTC multiplayer dogfight arena with room codes, killfeed & rival bots.' },
-  dog:      { n: 'Dogfight',    d: 'Nonstop aerial combat against escalating waves of enemy fighters.' }
+  dog:      { n: 'Dogfight',    d: 'Endless aerial combat against escalating waves of enemy fighters.' }
 };
 
 const MISSIONS = [
@@ -1655,7 +1514,7 @@ function finish() {
 
 function handleWeaponsAndCombat(dt) {
   me.cool -= dt;
-  const canShoot = mode === 'dog' || mode === 'free' || XhasTargets() || StoryCanShoot() ||
+  const canShoot = mode === 'dog' || mode === 'free' || XhasTargets() ||
     (mode === 'missions' && ['balloons', 'aces', 'radars', 'gauntlet'].includes(MISSIONS[misIdx].type));
 
   if (canShoot && F() && me.cool <= 0) {
@@ -1711,7 +1570,7 @@ function handleWeaponsAndCombat(dt) {
       });
     }
     if (dist < 46) {
-      e.hp = 0;
+      e.hp = e.boss ? e.hp - 3 : 0;
       me.hp -= 20;
     }
   }
@@ -4492,7 +4351,6 @@ function draw(dt = 1 / 60) {
     }
     const obj = pR[i], ud = obj.userData;
     ud.mat.color.set(r.col);
-    Xghostfx(obj, !!r.ghost);
     obj.position.set(r.x, 0, r.y);
     obj.rotation.y = -r.a;
 
@@ -5238,7 +5096,7 @@ function menus() {
     } else if (k === 'daily') {
       tag = XdailyTag();
     } else if (k === 'story') {
-      tag = StoryModeTag();
+      tag = XsTag();
     } else if (k === 'draw') {
       tag = 'Draw tracks · Smart AI · Online';
     } else if (k === 'obstacle') {
@@ -5302,8 +5160,8 @@ document.addEventListener('click', e => {
     if (c.dataset.m === 'missions') { menus(); show('missions'); }
     else if (c.dataset.m === 'free') { showLaunch(); }
     else if (c.dataset.m === 'pvp') { openPvpLobby(); }
+    else if (c.dataset.m === 'story') { XopenStory(); }
     else if (c.dataset.m === 'daily') { XopenDaily(); }
-    else if (c.dataset.m === 'story') { StoryOpenHub(); }
     else if (c.dataset.m === 'draw') { XopenHub('race'); }
     else if (c.dataset.m === 'obstacle') { XopenHub('obstacle'); }
     else start(c.dataset.m);
@@ -5459,7 +5317,7 @@ const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 const ordinal = n => ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'][n] || (n + 'th');
 
 let obst = [];                    // pylons + walls of the current course
-const XC = { cd: null, opt: null, hits: 0, done: false, netT: 0, hasTargets: false, targetsTotal: 0 };
+const XC = { cd: null, opt: null, hits: 0, done: false, netT: 0, hasTargets: false, targetsTotal: 0, story: null };
 const AI_LEVELS = [
   { n: 'Rookie', speed: .80, gain: 2.5, burn: 0,  line: .25 },
   { n: 'Pro',    speed: .91, gain: 3.2, burn: .5, line: .5 },
@@ -5517,8 +5375,7 @@ function XstartCourse(cdIn, opt) {
   mode = 'course'; misIdx = 0;
   clearEntities();
   t = 0; score = 0; wave = 0; wt = 0; serviceCooldown = 0;
-  XC.cd = cdat; XC.opt = opt; XC.hits = 0; XC.done = false; XC.netT = 0;
-  XC.rec = []; XC.recT = 0;
+  XC.cd = cdat; XC.opt = opt; XC.hits = 0; XC.done = false; XC.netT = 0; XC.story = null;
   $('#tc').style.display = touch ? 'flex' : 'none';
   $('#freebar').style.display = 'none';
   $('#pause-free').style.display = 'none';
@@ -5540,7 +5397,7 @@ function XstartCourse(cdIn, opt) {
   balloons = cdat.targets.map((q, i) => ({ x: q.x, y: q.y, alt: Math.max(q.alt, floorAt(q.x, q.y) + 60), r: 72, col: TARGET_COLS[i % 5], bob: i * 1.3 }));
   XC.hasTargets = balloons.length > 0;
   XC.targetsTotal = balloons.length;
-  $('#fire').style.display = (XC.hasTargets || StoryCanShoot()) ? '' : 'none';
+  $('#fire').style.display = XC.hasTargets ? '' : 'none';
   syncFireBtn();
 
   const st = cdat.start ? Object.assign({ alt: ALT }, cdat.start) : XdefaultStart(cdat);
@@ -5577,7 +5434,6 @@ function XstartCourse(cdIn, opt) {
       racers.push(r);
     }
   }
-  XaddGhost(opt);
   me.gatesDone = !course.length;
   me.pen = 0;
   state = 'count';
@@ -5597,22 +5453,24 @@ function XupdCourse(dt) {
     cd -= dt;
     if (cd <= 1) {
       state = 'run'; t = 0; msg('GO!', 900);
-      racers.forEach(r => { if (!r.remote) r.v = r.pl.max * .55; });
+      racers.forEach(r => { if (!r.remote && !r.onGround) r.v = r.pl.max * .55; });
     } else msg(Math.ceil(cd - 1));
   }
-  StoryStep(dt);
   if (state === 'run') {
     t += dt;
     for (const r of racers) {
-      if (r.ghost) { XghostStep(r, dt); continue; }
       if (r.remote) { XremoteStep(r, dt); continue; }
       step(r, dt);
       if (state !== 'run') break;
       XobstStep(r, dt);
     }
     if (state === 'run') {
-      if (XC.hasTargets || StoryCombatOn()) handleWeaponsAndCombat(dt);
-      XrecStep(dt);
+      if (XC.hasTargets) {
+        const hp0 = me.hp;
+        handleWeaponsAndCombat(dt);
+        if (XC.story && me.hp < hp0) me.hp = hp0 - (hp0 - me.hp) * XsDiff().dmg;
+      }
+      if (XC.story) XsStep(dt);
       XcheckDone();
       const g = XC.cd.goal;
       if (state === 'run' && g.timeLimit && t >= g.timeLimit) Xfail('TIME EXPIRED', 'You needed to finish within ' + g.timeLimit + ' seconds.');
@@ -5664,7 +5522,11 @@ function XobstStep(r, dt) {
       r.inv = 1.1;
       r.v *= .45;
       spark(r.x, r.y, '#ff6b6b', 14, 240);
-      if (r === me) {
+      if (r === me && XC.story) {
+        me.hp -= 12 * XsDiff().dmg;
+        cam.shake = Math.max(cam.shake, 16);
+        msg('OBSTACLE HIT', 800, 'Hull damaged');
+      } else if (r === me) {
         XC.hits++;
         cam.shake = Math.max(cam.shake, 16);
         msg('OBSTACLE HIT  +3s', 1000, 'Hits: ' + XC.hits + (XC.cd.goal.maxHits >= 0 ? ' / ' + XC.cd.goal.maxHits + ' allowed' : ''));
@@ -5682,8 +5544,8 @@ function XgatesDone(r) {
   r.fin = (t || 1) + (r.pen || 0) + XC.targetsTotal * 1.4;
 }
 function XcheckDone() {
+  if (XC.story) return;
   if (state !== 'run' || !me || !me.gatesDone) return;
-  if (StoryHoldFinish()) return;
   if (balloons.length > 0) {
     if (!me.warnedT) { me.warnedT = 1; msg('GATES CLEAR', 1800, 'Shoot the remaining ' + balloons.length + ' target' + (balloons.length === 1 ? '' : 's')); }
     return;
@@ -5695,7 +5557,6 @@ function Xscore() { return t + XC.hits * 3; }
 
 function XfinishCourse() {
   if (state !== 'run') return;
-  if (StoryActive()) { StoryOnCourseComplete(); return; }
   const goal = XC.cd.goal, sco = Xscore();
   if (goal.timeLimit && sco > goal.timeLimit) { Xfail('TOO SLOW', 'Final time ' + fmt(sco) + ' is over the ' + goal.timeLimit + 's limit.'); return; }
   me.fin = sco;
@@ -5710,17 +5571,13 @@ function XfinishCourse() {
   const place = 1 + others.filter(r => r.fin && r.fin < sco).length;
   const solo = others.length === 0;
   const pen = XC.hits ? ' (+' + (XC.hits * 3) + 's for ' + XC.hits + ' hit' + (XC.hits === 1 ? '' : 's') + ')' : '';
-  const gh = racers.find(r => r.ghost);
-  let title = solo ? 'COURSE COMPLETE' : (place === 1 ? '1st · YOU WIN!' : ordinal(place) + ' PLACE');
-  if (gh && others.length === 1) title = sco < gh.ghostScore ? 'GHOST BEATEN!' : 'THE GHOST WINS';
-  XC.endSub = 'Time ' + fmt(sco) + pen + ' · Best ' + fmt(Math.min(best, sco)) + (pb && best < 1e9 ? ' · NEW PERSONAL BEST!' : '') + (gh ? ' · Ghost ' + fmt(gh.ghostScore) : '');
+  const title = solo ? 'COURSE COMPLETE' : (place === 1 ? '1st · YOU WIN!' : ordinal(place) + ' PLACE');
+  XC.endSub = 'Time ' + fmt(sco) + pen + ' · Best ' + fmt(Math.min(best, sco)) + (pb && best < 1e9 ? ' · NEW PERSONAL BEST!' : '');
   end(title, XC.endSub);
   if (o.rt && XR.sock) XR.sock.emit('rt:fin', { time: sco });
   XsubmitScore(sco, o);
-  XsaveGhost(sco, o);
 }
 function Xfail(title, why) {
-  if (StoryActive()) { StoryFail(title, why); return; }
   if (state === 'done') return;
   state = 'done';
   boom(me.x, me.y, true);
@@ -5771,7 +5628,7 @@ function aiControl(r, dt) {
   }
   // keep clear of other aircraft
   for (const o of racers) {
-    if (o === r || o.ghost) continue;
+    if (o === r) continue;
     const dx = o.x - r.x, dy = o.y - r.y;
     const along = dx * ca + dy * sa, side = -dx * sa + dy * ca;
     if (along > 0 && along < 300 && Math.abs(side) < 110 && Math.abs((o.alt || ALT) - ralt) < 120) avoid -= Math.sign(side || 1) * .7;
@@ -5813,14 +5670,39 @@ function XstripeTexture() {
   stripeTex.wrapS = stripeTex.wrapT = THREE.RepeatWrapping;
   return stripeTex;
 }
+function Xsync() {
+  if (obstSrc === obst && obstMeshes.length === obst.length) return;
+  obstMeshes.forEach(o => { sc.remove(o); o.traverse(c => { if (c.geometry) c.geometry.dispose(); if (c.material && c.material.map && c.material.map !== stripeTex) c.material.map.dispose(); if (c.material) c.material.dispose(); }); });
+  obstMeshes = []; obstSrc = obst;
+  for (const o of obst) {
+    let m;
+    if (o.k === 'p') {
+      const tex = XstripeTexture().clone(); tex.needsUpdate = true; tex.repeat.set(1, Math.max(1, o.h / 90));
+      m = new THREE.Mesh(new THREE.CylinderGeometry(o.r, o.r * 1.08, o.h, 18), new THREE.MeshLambertMaterial({ map: tex }));
+      m.position.set(o.x, o.h / 2, o.y);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(o.r * .5, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
+      cap.position.y = o.h / 2 + o.r * .3; m.add(cap);
+    } else {
+      const len = Math.hypot(o.x2 - o.x1, o.y2 - o.y1) + 40;
+      const tex = XstripeTexture().clone(); tex.needsUpdate = true; tex.repeat.set(Math.max(1, len / 90), 1);
+      tex.rotation = Math.PI / 2;
+      m = new THREE.Mesh(new THREE.BoxGeometry(len, o.h, 28), new THREE.MeshLambertMaterial({ color: 0xff8a3d }));
+      m.position.set((o.x1 + o.x2) / 2, o.h / 2, (o.y1 + o.y2) / 2);
+      m.rotation.y = -Math.atan2(o.y2 - o.y1, o.x2 - o.x1);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(len, 8, 34), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
+      top.position.y = o.h / 2; m.add(top);
+    }
+    sc.add(m); obstMeshes.push(m);
+  }
+}
+
 // ---------------------------------------------------------------
 // HUD, arrows, minimap extras
 // ---------------------------------------------------------------
 function Xrank() { return course.length ? rank() : 1; }
 function XhudCourse() {
-  if (StoryActive()) { StoryHud(); return; }
   const cdat = XC.cd; if (!cdat) return;
-  $('#h3').style.color = '';
+  if (XC.story) { XsHud(); return; }
   const kmh = Math.round(me.v * 1.45), alt = Math.round(me.alt == null ? ALT : me.alt);
   let prog = '';
   if (course.length) {
@@ -5839,7 +5721,7 @@ function XhudCourse() {
   $('#objbar').textContent = bits.length ? bits.join('  ·  ') : (me.ab ? '🔥 AFTERBURNER ENGAGED 🔥' : '');
 }
 function Xarrows() {
-  if (StoryActive()) { StoryArrows(); return; }
+  if (XC.story) { XsArrows(); return; }
   if (!me || state === 'done') return;
   if (!me.gatesDone && course[me.next]) arrow3(course[me.next].x, course[me.next].y, '#ffd166');
   else balloons.slice(0, 5).forEach(b => arrow3(b.x, b.y, b.col));
@@ -5870,79 +5752,21 @@ function XnetSend(dt) {
 
 // ==========================================================
 // CONTRAIL EXTENSIONS
-//   ui: accounts · course hub · builder · daily challenge · online rooms
+//   ui: course hub · builder · daily challenge · online rooms
 // ==========================================================
 
-// ---------------- Accounts ----------------
-const XA = { token: ld('ct_token', null), user: null };
+// ---------------- Public API + developer unlock ----------------
+const XA = { user: null };
 async function Xapi(path, method, body) {
   const opt = { method: method || 'GET', headers: {} };
-  if (XA.token) opt.headers.Authorization = 'Bearer ' + XA.token;
+  const ul = ld('ct_unlock', null); if (ul) opt.headers['X-Unlock'] = ul;
   if (body) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
   let res;
   try { res = await fetch('/api' + path, opt); }
   catch (e) { throw new Error('Cannot reach the Contrail server. Online features need the game to be opened from your server address.'); }
-  let data = null;
-  try { data = await res.json(); } catch (e) {}
-  if (!res.ok) {
-    if (res.status === 401 && XA.token && path !== '/login') XsetUser(null, null);
-    const err = new Error((data && data.error) || ('Request failed (' + res.status + ')'));
-    err.status = res.status;
-    throw err;
-  }
+  let data = null; try { data = await res.json(); } catch (e) {}
+  if (!res.ok) { const err = new Error((data && data.error) || ('Request failed (' + res.status + ')')); err.status = res.status; throw err; }
   return data;
-}
-function XsetUser(u, token) {
-  XA.user = u;
-  if (token !== undefined) {
-    XA.token = token;
-    if (token) sv('ct_token', token); else { try { localStorage.removeItem('ct_token'); } catch (e) {} }
-    if (XR.sock) { try { XR.sock.disconnect(); } catch (e) {} XR.sock = null; }
-  }
-  XupdateAccountUI();
-}
-async function XrefreshMe() {
-  if (!XA.token) { XupdateAccountUI(); return; }
-  try { const r = await Xapi('/me'); XA.user = r.user; } catch (e) {}
-  XupdateAccountUI();
-}
-function XupdateAccountUI() {
-  const u = XA.user;
-  $('#home-acct').textContent = u ? ('ACCOUNT · ' + u.username.toUpperCase() + (u.dev ? ' · DEV' : '')) : 'LOG IN / SIGN UP';
-  $('#home-user').textContent = u ? (u.dev ? 'Developer perks unlocked' : (u.isDev ? 'Developer account (perks locked — log in with the developer password)' : '')) : '';
-  $('#au-form').style.display = u ? 'none' : '';
-  $('#au-out').style.display = u ? '' : 'none';
-  if (u) {
-    $('#au-who').innerHTML = '<b>' + esc(u.username) + '</b>' + (u.dev ? ' <span class="pvp-tag" style="background:rgba(255,209,102,.25);color:#ffd166">DEVELOPER</span>' : '') +
-      '<br><span style="color:var(--mut);font-size:13px">Daily streak: ' + (u.streak || 0) + ' · best ' + (u.bestStreak || 0) + '</span>' +
-      (u.isDev && !u.dev ? '<br><span style="color:#ef476f;font-size:13px">Developer perks are locked. Log out and log in again with the developer password.</span>' : '');
-  }
-  menus();
-}
-let auMode = 'login';
-function XauMode(m) {
-  auMode = m;
-  $('#au-tab-login').classList.toggle('p', m === 'login');
-  $('#au-tab-signup').classList.toggle('p', m === 'signup');
-  $('#au-go').textContent = m === 'login' ? 'LOG IN' : 'CREATE ACCOUNT';
-  $('#au-dev-lbl').textContent = m === 'login' ? 'Developer login (unlock developer perks)' : 'Create a developer account';
-  $('#au-msg').textContent = '';
-  $('#au-note').textContent = m === 'signup' ? 'Pick a friendly username (3-16 letters, numbers or _). Usernames are checked automatically; rude names, phone numbers and names that pretend to be the team are not allowed.' : '';
-}
-async function XauGo() {
-  const msgEl = $('#au-msg');
-  msgEl.style.color = '#4cc9f0'; msgEl.textContent = 'Working…';
-  const body = { username: $('#au-user').value.trim(), password: $('#au-pass').value };
-  const dev = $('#au-dev').checked;
-  if (dev) { body.devPassword = $('#au-devpw').value; if (auMode === 'signup') body.developer = true; }
-  try {
-    const r = await Xapi(auMode === 'login' ? '/login' : '/signup', 'POST', body);
-    XsetUser(r.user, r.token);
-    $('#au-pass').value = ''; $('#au-devpw').value = '';
-    msgEl.textContent = '';
-    if (r.devLocked) $('#au-sub').textContent = 'Logged in. This is a developer account — log in again with the developer password to unlock developer perks.';
-    else $('#au-sub').textContent = 'Log in to save courses, post daily-challenge scores and keep your streak.';
-  } catch (e) { msgEl.style.color = '#ef476f'; msgEl.textContent = e.message; }
 }
 
 // ---------------- Course storage + official courses ----------------
@@ -6065,18 +5889,8 @@ async function XrenderHub() {
   let list = [];
   if (XH.tab === 'official') list = XofficialCourses().filter(c => c.kind === kind);
   else if (XH.tab === 'mine') {
-    list = XlocalCourses().filter(c => c.kind === kind).map(c => Object.assign({}, c, { author: XA.user ? XA.user.username : 'You', local: true }));
-    if (XA.user) {
-      try {
-        const r = await Xapi('/courses?mine=1&kind=' + kind);
-        if (seq !== XH.seq) return;
-        for (const m of r.courses) {
-          const ex = list.find(c => c.code === m.code);
-          if (ex) { ex.mine = true; continue; }
-          list.push({ id: 'srv_' + m.code, code: m.code, kind: m.kind, name: m.name, author: m.author, gates: m.gates, hasTargets: m.hasTargets, mine: true });
-        }
-      } catch (e) { msgEl.style.color = '#ef476f'; msgEl.textContent = e.message; }
-    } else { msgEl.textContent = 'Courses saved on this device. Log in to publish courses online and use them from any device.'; }
+    list = XlocalCourses().filter(c => c.kind === kind).map(c => Object.assign({}, c, { author: c.author || 'You', local: true }));
+    if (!list.length) msgEl.textContent = 'No courses saved in this browser yet.';
   } else {
     listEl.innerHTML = '<p>Loading community courses…</p>';
     try {
@@ -6144,22 +5958,19 @@ function XrenderDetail() {
   $('#cd-laps-l').style.display = (isRace && d && (d.loop || d.laps > 1)) ? '' : 'none';
   if (d) $('#cd-laps').value = String(cl(d.laps || 1, 1, 5));
   $('#cd-play').disabled = !d;
-  if (d) XghostSelectFill($('#cd-ghost'), rec.code ? 'c:' + rec.code : (rec.official ? 'off:' : 'loc:') + rec.id);
   $('#cd-host').disabled = !d;
   const mineish = rec.local || rec.mine;
   $('#cd-edit').style.display = (mineish && d) ? '' : 'none';
-  $('#cd-share').style.display = (rec.local && !rec.code && XA.user && d) ? '' : 'none';
-  $('#cd-del').style.display = (mineish || (XA.user && XA.user.dev && rec.code)) ? '' : 'none';
+  $('#cd-share').style.display = (rec.local && !rec.code && d) ? '' : 'none';
+  $('#cd-del').style.display = (mineish || (XsUnlocked() && rec.code)) ? '' : 'none';
   $('#cd-manage').style.display = ($('#cd-edit').style.display === 'none' && $('#cd-share').style.display === 'none' && $('#cd-del').style.display === 'none') ? 'none' : '';
 }
-async function XplayDetail() {
+function XplayDetail() {
   if (!XD.data) return;
   const rec = XD.rec;
-  const gkey = rec.code ? 'c:' + rec.code : (rec.official ? 'off:' : 'loc:') + rec.id;
-  const ghost = await XresolveGhost($('#cd-ghost').value, gkey);
   XstartCourse(XD.data, {
     ai: +$('#cd-ai').value, diff: +$('#cd-diff').value, laps: +$('#cd-laps').value,
-    id: rec.id, code: rec.code, ghostKey: gkey, ghost, back: () => { show('cdetail'); XrenderDetail(); Xapi && rec.code && Xapi('/courses/' + rec.code).then(r => { XD.top = r.top || []; XrenderBoard(); }).catch(() => {}); }
+    id: rec.id, code: rec.code, back: () => { show('cdetail'); XrenderDetail(); Xapi && rec.code && Xapi('/courses/' + rec.code).then(r => { XD.top = r.top || []; XrenderBoard(); }).catch(() => {}); }
   });
 }
 
@@ -6206,9 +6017,9 @@ function XopenBuilder(kind, data, meta) {
   $('#b-goalrow').style.display = isRace ? 'none' : '';
   $('#b-planerow').style.display = isDaily ? '' : 'none';
   $('#b-sharerow').style.display = isDaily ? 'none' : '';
-  $('#b-share').checked = !!XA.user;
-  $('#b-share').disabled = !XA.user;
-  $('#b-sharelbl').textContent = XA.user ? 'Publish online (get a share code)' : 'Log in to publish online';
+  $('#b-share').checked = true;
+  $('#b-share').disabled = false;
+  $('#b-sharelbl').textContent = 'Publish online (get a share code)';
   $('#b-pop').style.display = 'none';
   XbTools();
   show('builder');
@@ -6457,34 +6268,20 @@ async function XbSave() {
   const rec = { id, kind: c.kind, name: c.name, data: c, code: XB.meta.code || null, at: Date.now() };
   XB.meta.id = id;
   XsaveLocal(rec); XB.dirty = false;
-  if (XA.user && $('#b-share').checked) {
+  if ($('#b-share').checked) {
     try {
-      const r = await Xapi('/courses', 'POST', { data: c, kind: c.kind, code: XB.meta.code || undefined, public: true });
+      const r = await Xapi('/courses', 'POST', { data: c, kind: c.kind, code: XB.meta.code || undefined, public: true, author: ld('ct_callsign', 'Pilot') });
       rec.code = r.code; XB.meta.code = r.code; XsaveLocal(rec);
       XbToast('Saved & published · share code: ' + r.code);
     } catch (e) { XbToast('Saved on this device. Publishing failed: ' + e.message); }
-  } else XbToast('Saved on this device' + (XA.user ? '' : ' — log in to publish online and share a code') + '.');
+  } else XbToast('Saved on this device.');
 }
 async function XbPublishDaily() {
   if (!XbValidate()) return;
   const date = $('#b-date').value;
   if (!date) { XbToast('Pick a date.'); return; }
 
-  // Refresh from the server so a stale account display cannot mislead the publisher.
-  await XrefreshMe();
-  if (!XA.user || !XA.user.dev) {
-    show('auth');
-    XupdateAccountUI();
-    if (!XA.user) {
-      $('#au-sub').textContent = 'Sign in with a developer account to publish a daily challenge. Tick “Developer login” and enter the developer password.';
-    } else if (XA.user.isDev) {
-      $('#au-sub').textContent = 'Your developer account is signed in, but developer perks are locked. Log out, then log in again with “Developer login” ticked and enter the developer password.';
-    } else {
-      $('#au-sub').textContent = 'This account is not a developer account. Log out and sign in with a developer account to publish daily challenges.';
-    }
-    XbToast('Developer access is required. See the account screen for the next step.');
-    return;
-  }
+  if (!XsUnlocked()) { XbToast('Unlock developer access from Story Mode first.'); return; }
 
   const c = Xclone(XB.c); c.kind = 'daily'; c.name = c.name;
   try {
@@ -6492,11 +6289,6 @@ async function XbPublishDaily() {
     XB.dirty = false;
     XbToast('Daily challenge set for ' + date + (r.reset ? ' (that day\'s leaderboard was reset)' : '') + '!');
   } catch (e) {
-    if (e.status === 403 || e.status === 401) {
-      show('auth');
-      XupdateAccountUI();
-      $('#au-sub').textContent = 'The server did not accept developer access. Log out, then log in again with “Developer login” ticked and enter the developer password.';
-    }
     XbToast(e.message);
   }
 }
@@ -6596,19 +6388,16 @@ function XlocalStreak() {
 async function XopenDaily() {
   show('daily');
   $('#dy-msg').textContent = '';
-  $('#dy-dev').style.display = (XA.user && XA.user.dev) ? '' : 'none';
+  $('#dy-dev').style.display = XsUnlocked() ? '' : 'none';
   let info = null;
   try { info = await Xapi('/daily'); } catch (e) { $('#dy-msg').style.color = '#8fb0cc'; $('#dy-msg').textContent = 'Offline mode: playing today\'s automatic challenge. Scores stay on this device.'; }
   XDY.date = info ? info.today : todayUTC();
   XDY.custom = !!(info && info.challenge);
   XDY.ch = info && info.challenge ? Xnorm(info.challenge) : XdefaultDaily(XDY.date);
   XDY.setBy = info ? info.setBy : null;
-  XDY.top = info ? info.top : []; XDY.mine = info ? info.mine : null;
-  if (info && info.user) XA.user = Object.assign(XA.user || {}, info.user);
+  XDY.top = []; XDY.mine = null;
   XrenderDaily();
-  XtickLabels();
-  XghostSelectFill($('#dy-ghost'), 'daily:' + XDY.date);
-  if (XA.user && XA.user.dev) XloadUpcoming();
+  if (XsUnlocked()) XloadUpcoming();
 }
 function XrenderDaily() {
   const ch = XDY.ch;
@@ -6617,10 +6406,10 @@ function XrenderDaily() {
   $('#dy-desc').textContent = ch.desc || '';
   $('#dy-goals').innerHTML = XgoalList(ch).map(s => '<li>' + esc(s) + '</li>').join('');
   const local = ld('ct_cb_daily_' + XDY.date, 0);
-  const myBest = XDY.mine ? XDY.mine.score : (local && local < 1e9 ? local : null);
-  const streak = XA.user ? (XA.user.streak || 0) : ld('ct_dstreak', { n: 0 }).n;
-  $('#dy-me').innerHTML = 'Your best today: <b>' + (myBest ? fmt(myBest) : '—') + '</b> · Streak: <b>' + streak + '</b> 🔥' + (XA.user ? '' : '<br><span style="color:var(--mut);font-size:12px">Log in to join the leaderboard and keep your streak across devices.</span>');
-  $('#dy-board').innerHTML = '<b>Today\'s leaderboard</b>' + (XDY.top.length ? XDY.top.map((t, i) => '<div>' + (i + 1) + '. ' + esc(t.user) + ' — ' + fmt(t.score) + (t.hits ? ' (' + t.hits + ' hit' + (t.hits === 1 ? '' : 's') + ')' : '') + '</div>').join('') : '<div style="color:var(--mut)">No scores yet — be first!</div>');
+  const myBest = local && local < 1e9 ? local : null;
+  const streak = ld('ct_dstreak', { n: 0 }).n;
+  $('#dy-me').innerHTML = 'Your best today: <b>' + (myBest ? fmt(myBest) : '—') + '</b> · Local streak: <b>' + streak + '</b> 🔥';
+  $('#dy-board').innerHTML = '<b>Leaderboard unavailable</b><div style="color:var(--mut)">Daily scores are kept on this device only.</div>';
 }
 async function XloadUpcoming() {
   try {
@@ -6628,26 +6417,15 @@ async function XloadUpcoming() {
     $('#dy-upcoming').innerHTML = r.list.length ? r.list.map(d => '<div>' + esc(d.date) + ' — ' + esc(d.name) + ' <span style="color:var(--mut)">(' + esc(d.setBy) + ')</span></div>').join('') : '<div style="color:var(--mut)">No challenges scheduled. Days without one use the automatic challenge.</div>';
   } catch (e) {}
 }
-async function XplayDaily() {
-  const ch = XDY.ch, key = 'daily:' + XDY.date;
-  const ghost = await XresolveGhost($('#dy-ghost').value, key);
-  XstartCourse(Xclone(ch), { ai: 0, daily: true, date: XDY.date, id: 'daily', ghostKey: key, ghost, planeIdx: ch.goal.plane >= 0 ? ch.goal.plane : pi, back: () => XopenDaily() });
+function XplayDaily() {
+  const ch = XDY.ch;
+  XstartCourse(Xclone(ch), { ai: 0, daily: true, date: XDY.date, id: 'daily', planeIdx: ch.goal.plane >= 0 ? ch.goal.plane : pi, back: () => XopenDaily() });
 }
 async function XsubmitScore(score, o) {
-  const add = txt => { if (mode === 'course' && state === 'done' && XC.endSub != null) $('#es').textContent = XC.endSub + ' · ' + txt; };
-  try {
-    if (o.daily) {
-      const n = XlocalStreak();
-      if (XA.user) {
-        const r = await Xapi('/daily/score', 'POST', { score, time: t, hits: XC.hits });
-        XA.user = Object.assign(XA.user, r.user);
-        add('Daily rank #' + r.rank + ' of ' + r.of + ' · streak ' + (r.user.streak || 1) + ' 🔥');
-      } else add('Streak ' + n + ' 🔥 · log in to join the leaderboard');
-    } else if (o.code && XA.user) {
-      await Xapi('/courses/' + o.code + '/score', 'POST', { score, time: t, hits: XC.hits });
-      add('score posted to the course leaderboard');
-    }
-  } catch (e) {}
+  if (o.daily) {
+    XlocalStreak();
+    sv('ct_cb_daily_' + XDY.date, Math.min(ld('ct_cb_daily_' + XDY.date, 1e9), score));
+  }
 }
 
 // ---------------- Online rooms ----------------
@@ -6709,12 +6487,12 @@ function XrtStandings(final, results) {
   const list = (results || XR.fins).slice().sort((a, b) => (a.time == null) - (b.time == null) || a.time - b.time);
   $('#es').textContent = XC.endSub + '  |  ' + (final ? 'FINAL: ' : 'Standings: ') + list.map((r, i) => (i + 1) + '. ' + r.name + ' ' + (r.time == null ? 'DNF' : fmt(r.time))).join('  ');
 }
-function XmyName() { return XA.user ? XA.user.username : ($('#rl-name').value.trim() || ld('ct_callsign', 'Pilot')).slice(0, 16); }
+function XmyName() { return ($('#rl-name').value.trim() || ld('ct_callsign', 'Pilot')).slice(0, 16); }
 function XopenRtLobby(hostCourse, back) {
   XR.back = back || (() => XopenHub(XH.kind));
   XR.pending = hostCourse || null;
-  $('#rl-name').value = XA.user ? XA.user.username : ld('ct_callsign', 'Viper');
-  $('#rl-name').disabled = !!XA.user;
+  $('#rl-name').value = ld('ct_callsign', 'Viper');
+  $('#rl-name').disabled = false;
   XrtMsg('');
   XR.lobby = null;
   show('rtlobby');
@@ -6725,7 +6503,7 @@ async function XrtHost(course) {
   XrtMsg('Connecting…', true);
   try {
     const s = await XrtConnect();
-    if (!XA.user) sv('ct_callsign', XmyName());
+    sv('ct_callsign', XmyName());
     s.emit('rt:create', { name: XmyName(), plane: pi, course, laps: course.laps });
     XrtMsg('');
   } catch (e) { XrtMsg(e.message); }
@@ -6736,7 +6514,7 @@ async function XrtJoin() {
   XrtMsg('Connecting…', true);
   try {
     const s = await XrtConnect();
-    if (!XA.user) sv('ct_callsign', XmyName());
+    sv('ct_callsign', XmyName());
     s.emit('rt:join', { code, name: XmyName(), plane: pi });
     XrtMsg('');
   } catch (e) { XrtMsg(e.message); }
@@ -6764,7 +6542,6 @@ function XrtLeave() { if (XR.sock) XR.sock.emit('rt:leave'); XR.lobby = null; XR
 
 // ---------------- Wiring ----------------
 function Xquit() {
-  if (StoryActive()) { StoryQuit(); return true; }
   if (mode !== 'course') return false;
   const o = XC.opt || {};
   if (o.rt && XR.sock) { XR.sock.emit('rt:leave'); XR.lobby = null; XR.code = ''; XR.inGameShown = false; }
@@ -6775,8 +6552,8 @@ function Xquit() {
   return true;
 }
 function XretryCourse() {
-  if (StoryActive()) { StoryRetry(); return; }
   const o = XC.opt || {};
+  if (XC.story) { XsRetry(false); return; }
   if (o.rt) {
     if (XR.isHost && XR.sock) XR.sock.emit('rt:rematch');
     XR.inGameShown = false;
@@ -6785,16 +6562,12 @@ function XretryCourse() {
   }
   XstartCourse(XC.cd, o);
 }
-function XdailyTag() { return (XA.user ? 'Streak ' + (XA.user.streak || 0) + ' 🔥 · ' : '') + 'New challenge in ' + fmtCountdown(nextDailyMs()); }
+function XdailyTag() { return 'A new challenge every day'; }
 
-$('#home-acct').addEventListener('click', () => { XauMode('login'); show('auth'); XupdateAccountUI(); });
 $('#home-daily').addEventListener('click', XopenDaily);
-$('#au-tab-login').addEventListener('click', () => XauMode('login'));
-$('#au-tab-signup').addEventListener('click', () => XauMode('signup'));
-$('#au-go').addEventListener('click', XauGo);
-$('#au-pass').addEventListener('keydown', e => { if (e.key === 'Enter') XauGo(); });
-$('#au-dev').addEventListener('change', e => { $('#au-devpw').style.display = e.target.checked ? '' : 'none'; });
-$('#au-logout').addEventListener('click', () => { XsetUser(null, null); $('#au-sub').textContent = 'Log in to save courses, post daily-challenge scores and keep your streak.'; });
+
+
+
 $('#ch-new').addEventListener('click', () => XopenBuilder(XH.kind, null, {}));
 $('#ch-join').addEventListener('click', () => XopenRtLobby(null, () => XopenHub(XH.kind)));
 document.querySelectorAll('[data-ht]').forEach(b => b.addEventListener('click', () => XhubTab(b.dataset.ht)));
@@ -6816,7 +6589,7 @@ $('#cd-del').addEventListener('click', async () => {
   const rec = XD.rec;
   if (!confirm('Delete "' + (rec.name || XD.data.name) + '"? This cannot be undone.')) return;
   try {
-    if (rec.code && (rec.mine || (XA.user && XA.user.dev))) await Xapi('/courses/' + rec.code, 'DELETE');
+    if (rec.code && XsUnlocked()) await Xapi('/courses/' + rec.code, 'DELETE');
     if (rec.local) XdelLocal(rec.id);
     XopenHub(rec.kind === 'race' ? 'race' : 'obstacle');
   } catch (e) { $('#cd-msg').style.color = '#ef476f'; $('#cd-msg').textContent = e.message; }
@@ -6849,1587 +6622,814 @@ $('#rl-start').addEventListener('click', () => XR.sock && XR.sock.emit('rt:start
 $('#rl-laps').addEventListener('change', e => XR.sock && XR.sock.emit('rt:settings', { laps: +e.target.value }));
 $('#rl-copy').addEventListener('click', () => { if (XR.code && navigator.clipboard) { navigator.clipboard.writeText(XR.code); $('#rl-copy').textContent = 'COPIED!'; setTimeout(() => { $('#rl-copy').textContent = 'COPY CODE'; }, 1400); } });
 XauMode('login');
-XrefreshMe();
+
 
 
 // ==========================================================
-// CONTRAIL EXTENSIONS v3: Courses · Records · Ghost Replays
+// STORY MODE: "SKYFALL" (14 missions, ~1 hour)
 // ==========================================================
-function pad2(n) { return String(n).padStart(2, '0'); }
-function nextDailyMs() { const n = new Date(); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime(); }
-function nextWeeklyMs() { const n = new Date(); const d = n.getUTCDay() || 7; return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + (8 - d)) - n.getTime(); }
-function fmtCountdown(ms) {
-  const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-  return d ? d + 'd ' + h + 'h ' + m + 'm' : pad2(h) + ':' + pad2(m) + ':' + pad2(s % 60);
-}
-function weekIdOf(date) {
-  const t = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-  const day = t.getUTCDay() || 7;
-  t.setUTCDate(t.getUTCDate() + 4 - day);
-  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
-  return t.getUTCFullYear() + '-W' + pad2(Math.ceil(((t - y0) / 864e5 + 1) / 7));
-}
-function thisWeek() { return weekIdOf(new Date()); }
-function fmtScore(n) { return Math.round(n).toLocaleString('en-GB'); }
-// live countdown labels
-function XtickLabels() {
-  const set = (id, txt) => { const e = document.getElementById(id); if (e && e.offsetParent !== null) e.textContent = txt; };
-  set('dy-reset', 'New daily challenge in ' + fmtCountdown(nextDailyMs()));
-}
-setInterval(XtickLabels, 1000);
-
-// ---------------------------------------------------------------
-// Incremental obstacle meshes (courses add/remove obstacles as they change)
-// ---------------------------------------------------------------
-function XbuildObstMesh(o) {
-  let m;
-  if (o.k === 'p') {
-    const tex = XstripeTexture().clone(); tex.needsUpdate = true; tex.repeat.set(1, Math.max(1, o.h / 90));
-    m = new THREE.Mesh(new THREE.CylinderGeometry(o.r, o.r * 1.08, o.h, 18), new THREE.MeshLambertMaterial({ map: tex }));
-    m.position.set(o.x, o.h / 2, o.y);
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(o.r * .5, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
-    cap.position.y = o.h / 2 + o.r * .3; m.add(cap);
-  } else {
-    const len = Math.hypot(o.x2 - o.x1, o.y2 - o.y1) + 40;
-    m = new THREE.Mesh(new THREE.BoxGeometry(len, o.h, 28), new THREE.MeshLambertMaterial({ color: 0xff8a3d }));
-    m.position.set((o.x1 + o.x2) / 2, o.h / 2, (o.y1 + o.y2) / 2);
-    m.rotation.y = -Math.atan2(o.y2 - o.y1, o.x2 - o.x1);
-    const top = new THREE.Mesh(new THREE.BoxGeometry(len, 8, 34), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
-    top.position.y = o.h / 2; m.add(top);
-  }
-  m.userData.o = o;
-  return m;
-}
-function XdisposeMesh(m) {
-  sc.remove(m);
-  m.traverse(c => {
-    if (c.geometry) c.geometry.dispose();
-    if (c.material) { if (c.material.map && c.material.map !== stripeTex) c.material.map.dispose(); c.material.dispose(); }
-  });
-}
-function Xsync() {
-  if (obstSrc === obst && obstMeshes.length === obst.length) return;
-  obstSrc = obst;
-  if (obstMeshes.length) {
-    const live = new Set(obst);
-    obstMeshes = obstMeshes.filter(m => { if (live.has(m.userData.o)) return true; XdisposeMesh(m); return false; });
-  }
-  if (obstMeshes.length === obst.length) return;
-  const have = new Set(obstMeshes.map(m => m.userData.o));
-  for (const o of obst) {
-    if (have.has(o)) continue;
-    const m = XbuildObstMesh(o);
-    sc.add(m); obstMeshes.push(m);
-  }
-}
-
-// ---------------------------------------------------------------
-// GHOSTS: record every run, race your best or a champion
-// ---------------------------------------------------------------
-const XGH_INDEX = 'ct_gh_idx';
-function XghostLocalGet(key) { return ld('ct_gh_' + key, null); }
-function XghostLocalSave(key, g) {
-  try { sv('ct_gh_' + key, g); } catch (e) { return; }
-  let idx = ld(XGH_INDEX, []).filter(k => k !== key);
-  idx.push(key);
-  while (idx.length > 24) { const old = idx.shift(); try { localStorage.removeItem('ct_gh_' + old); } catch (e) {} }
-  sv(XGH_INDEX, idx);
-}
-const XghostServerKey = k => /^(daily:|weekly:|c:)/.test(k);
-function XrecStep(dt) {
-  const o = XC.opt;
-  if (!o || o.rt || o.test || !o.ghostKey || XC.rec.length >= 10800) return;
-  XC.recT -= dt;
-  if (XC.recT > 0) return;
-  XC.recT += .2;
-  XC.rec.push(Math.round(me.x), Math.round(me.y), Math.round(me.a * 100), Math.round(me.alt == null ? ALT : me.alt), me.next, me.lap);
-}
-function XaddGhost(opt) {
-  const g = opt.ghost;
-  if (!g || opt.rt || !g.s || g.s.length < 12) return;
-  const r = mkr(racers.length, PL[g.plane] || PL[0], '#9ad7ff', g.name ? g.name + '\'s ghost' : 'Ghost', 0, 0);
-  r.ghost = true; r.gs = g.s; r.ghostScore = g.score; r.fin = 0;
-  r.x = g.s[0]; r.y = g.s[1]; r.a = g.s[2] / 100; r.alt = g.s[3]; r.tr = [];
-  racers.push(r);
-}
-function XghostStep(r, dt) {
-  const s = r.gs, n = (s.length / 6) | 0;
-  const ti = state === 'run' ? t * 5 : 0;
-  const i = Math.min(n - 1, Math.floor(ti)), j = Math.min(n - 1, i + 1), f = i === j ? 0 : Math.min(1, ti - i);
-  const A = i * 6, B = j * 6;
-  r.x = s[A] + (s[B] - s[A]) * f; r.y = s[A + 1] + (s[B + 1] - s[A + 1]) * f;
-  const a0 = s[A + 2] / 100, a1 = s[B + 2] / 100;
-  r.a = a0 + nrm(a1 - a0) * f;
-  r.alt = s[A + 3] + (s[B + 3] - s[A + 3]) * f;
-  r.v = i === j ? 0 : Math.hypot(s[B] - s[A], s[B + 1] - s[A + 1]) * 5;
-  r.s = cl(nrm(a1 - a0) * 5, -1, 1);
-  r.next = Math.min(s[A + 4], Math.max(0, course.length - 1)); r.lap = s[A + 5];
-  if (ti >= n - 1 && !r.fin) r.fin = r.ghostScore;
-  r.tr.push({ x: r.x, y: r.y, ab: false, alt: r.alt });
-  if (r.tr.length > 75) r.tr.shift();
-}
-function Xghostfx(obj, on) {
-  const ud = obj.userData;
-  if (!!ud.gfx === on) return;
-  ud.gfx = on;
-  obj.traverse(c => {
-    if (!c.isMesh || !c.material) return;
-    (Array.isArray(c.material) ? c.material : [c.material]).forEach(m => {
-      if (on) { m.userData._g = { t: m.transparent, o: m.opacity, d: m.depthWrite }; m.transparent = true; m.opacity = Math.min(m.opacity, .36); m.depthWrite = false; }
-      else if (m.userData._g) { const q = m.userData._g; m.transparent = q.t; m.opacity = q.o; m.depthWrite = q.d; delete m.userData._g; }
-      m.needsUpdate = true;
-    });
-  });
-}
-function XsaveGhost(sco, o) {
-  if (o.rt || o.test || !o.ghostKey || !XC.rec.length) return;
-  XC.rec.push(Math.round(me.x), Math.round(me.y), Math.round(me.a * 100), Math.round(me.alt == null ? ALT : me.alt), 0, LAPS);
-  const key = o.ghostKey, prev = XghostLocalGet(key);
-  if (prev && prev.score <= sco) return;
-  const g = { score: +sco.toFixed(2), plane: Math.max(0, PL.indexOf(me.pl)), name: XA.user ? XA.user.username : 'You', s: XC.rec.slice() };
-  XghostLocalSave(key, g);
-  if (XA.user && XghostServerKey(key)) Xapi('/ghost', 'POST', { key, score: g.score, plane: g.plane, s: g.s }).catch(() => {});
-}
-async function XresolveGhost(choice, key) {
-  try {
-    if (choice === 'mine') return XghostLocalGet(key) || null;
-    if (choice === 'champ' && XghostServerKey(key)) { const g = await Xapi('/ghost/' + encodeURIComponent(key)); return g.none ? null : { name: g.user, score: g.score, plane: g.plane, s: g.s }; }
-  } catch (e) {}
-  return null;
-}
-// Fill a <select> with ghost choices for a key
-async function XghostSelectFill(sel, key) {
-  const mine = XghostLocalGet(key);
-  const pref = ld('ct_ghostpref', 'mine');
-  const opts = [['off', 'No ghost'], ['mine', mine ? 'My best (' + fmt(mine.score) + ')' : 'My best (none yet)']];
-  let champ = null;
-  if (XghostServerKey(key)) {
-    try { champ = await Xapi('/ghost/' + encodeURIComponent(key) + '?meta=1'); if (champ && champ.none) champ = null; } catch (e) {}
-    opts.push(['champ', champ ? 'Champion: ' + champ.user + ' (' + fmt(champ.score) + ')' : 'Champion (none yet)']);
-  }
-  sel.innerHTML = opts.map(o => '<option value="' + o[0] + '">' + esc(o[1]) + '</option>').join('');
-  const want = (pref === 'champ' && champ) ? 'champ' : (pref === 'mine' && mine ? 'mine' : (pref === 'off' ? 'off' : (mine ? 'mine' : 'off')));
-  sel.value = want;
-  sel.onchange = () => sv('ct_ghostpref', sel.value);
-}
-
-
-// ===== STORY MODE MODULE =====
-// ==========================================================
-// CONTRAIL STORY MODE
-//   Campaign engine: chapters, radio, briefings, saves.
-//   Reuses the course/mission engine (gates, obstacles,
-//   targets, smart AI, combat) rather than duplicating it.
-// ==========================================================
-var ST = {
-  saves: [null, null, null],
-  cloud: false,
-  cloudErr: '',
-  slot: -1,
-  data: null,
-  brief: -1,
-  saveMode: 'load'
+const XS_DIFF = [
+  { n: 'Cadet', time: 1.4, dmg: .5, d: 'More time, tougher hull' },
+  { n: 'Pilot', time: 1, dmg: .8, d: 'The intended challenge' },
+  { n: 'Ace',   time: .85, dmg: 1.25, d: 'Tight timers, hard hits' }
+];
+const XS_CALLSIGNS = ['Comet', 'Nimbus', 'Maverick', 'Halo', 'Rocket', 'Stardust', 'Tempest', 'Zephyr'];
+const XS_CHAPTERS = ['', 'Chapter 1 · Fledgling', 'Chapter 2 · Storm Season', 'Chapter 3 · The Syndicate', 'Chapter 4 · Skyfall'];
+const XS_WHO = {
+  NARR:    { n: 'Aurelia, 1 hour before dawn', c: '#c9dcef', i: '✦' },
+  VOSS:    { n: 'Cdr. Mara Voss', c: '#4cc9f0', i: 'MV' },
+  WRENCH:  { n: 'Tobi "Wrench" Adeyemi', c: '#ffd166', i: 'TA' },
+  SPARROW: { n: 'Lt. Kit "Sparrow" Okoro', c: '#06d6a0', i: 'KO' },
+  ROOK:    { n: 'Rook', c: '#ff9f1c', i: 'RK' },
+  RAVEN:   { n: 'Raven', c: '#ef476f', i: 'RV' },
+  TOWER:   { n: 'Tower', c: '#9ad7ff', i: 'TC' },
+  ME:      { n: 'You', c: '#a0e060', i: 'YOU' }
 };
-var STORY = null;
-var ST_SLOTS = 3;
-var ST_LOCAL_KEY = 'ct_story_saves';
 
-// ---------- course building helpers ----------
-// Straight-ish route through waypoints [x, z, alt], one gate roughly every `sp` units.
-function stPath(wps, sp) {
-  sp = sp || 850;
-  const G = [];
-  let carry = 0;
-  for (let i = 1; i < wps.length; i++) {
-    const a = wps[i - 1], b = wps[i];
-    const dx = b[0] - a[0], dz = b[1] - a[1];
-    const L = Math.hypot(dx, dz) || 1;
-    const alt1 = a[2] == null ? 600 : a[2], alt2 = b[2] == null ? 600 : b[2];
-    for (let d = carry; d < L; d += sp) {
-      const u = d / L;
-      G.push({ x: a[0] + dx * u, y: a[1] + dz * u, alt: alt1 + (alt2 - alt1) * u, rad: 168 });
-    }
-    carry = Math.max(0, carry + Math.ceil((L - carry) / sp) * sp - L);
+// ---- helpers used to author missions ----
+const afIdx = name => AIRFIELDS.findIndex(a => a.n.indexOf(name) === 0);
+const afAt = name => { const i = afIdx(name), a = AIRFIELDS[i]; return { i, x: a.x, y: a.z, a: a.ang, len: a.len || 1500, n: a.n }; };
+const takeoffAt = name => { const f = afAt(name); return { onGround: true, x: f.x - Math.cos(f.a) * f.len * .44, y: f.y - Math.sin(f.a) * f.len * .44, a: f.a, alt: 0 }; };
+const gpath = (pts, alt, rad) => pts.map(p => ({ x: p[0], y: p[1], alt: p[2] == null ? alt : p[2], rad: p[4] || rad || 190, boost: !!p[3] }));
+const gring = (cx, cy, r, n, a0, alt, rad, dir) => Array.from({ length: n }, (_, i) => {
+  const a = a0 + (dir || 1) * i * 6.283185 / n;
+  return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, alt, rad: rad || 200 };
+});
+const pyl = (x, y, r, h) => ({ x, y, r: r || 60, h: h || 520 });
+const wal = (x1, y1, x2, y2, h) => ({ x1, y1, x2, y2, h: h || 440 });
+const bal = (cx, cy, r, n, a0, altLo, altHi) => Array.from({ length: n }, (_, i) => {
+  const a = a0 + i * 6.283185 / n, rr = r * (0.8 + (i % 3) * .2);
+  return { x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr, alt: altLo + (altHi - altLo) * ((i * 37 % 11) / 10) };
+});
+const rdr = (cx, cy, r, n, a0, hp) => Array.from({ length: n }, (_, i) => {
+  const a = a0 + i * 6.283185 / n;
+  return { x: cx + Math.cos(a) * r * (i % 2 ? 1 : .72), y: cy + Math.sin(a) * r * (i % 2 ? 1 : .72), hp: hp || 8 };
+});
+const foes = (n, o) => Array.from({ length: n }, () => Object.assign({ hp: 7, v: 560 }, o || {}));
+// winding route between two points (n gates, sideways swing amp)
+const wind = (x1, y1, x2, y2, n, amp, a0, a1, rad) => {
+  const L = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / L, ny = (x2 - x1) / L;
+  return Array.from({ length: n }, (_, i) => {
+    const t = (i + 1) / n, sw = Math.sin((i + 1) * 1.35) * amp * Math.sin(t * Math.PI);
+    return { x: x1 + (x2 - x1) * t + nx * sw, y: y1 + (y2 - y1) * t + ny * sw, alt: a0 + (a1 - a0) * t + (i % 3 - 1) * 40, rad: rad || 190 };
+  });
+};
+// pylons (and the odd wall) in the middle of the legs between gates
+const hazards = (g, o) => {
+  o = o || {}; const pylons = [], walls = [];
+  for (let i = 1; i < g.length; i++) {
+    const a = g[i - 1], b = g[i], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, L = Math.hypot(b.x - a.x, b.y - a.y) || 1, nx = -(b.y - a.y) / L, ny = (b.x - a.x) / L;
+    if (i % 2 === 0 || o.every) pylons.push(pyl(mx + nx * ((i % 3 - 1) * 55), my + ny * ((i % 3 - 1) * 55), 55, o.h || 640));
+    if (o.walls && i % 4 === 3) { const off = (i % 2 ? 90 : -90); walls.push(wal(mx + nx * (off + 380), my + ny * (off + 380), mx + nx * (off - 380), my + ny * (off - 380), o.wh || 470)); }
   }
-  // always finish exactly on the last waypoint so the route ends where intended
-  const last = wps[wps.length - 1];
-  if (G.length && Math.hypot(G[G.length - 1].x - last[0], G[G.length - 1].y - last[1]) > sp * 0.45) {
-    G.push({ x: last[0], y: last[1], alt: last[2] == null ? 600 : last[2], rad: 168 });
-  }
-  return G;
-}
+  return { pylons, walls };
+};
+const rev = g => g.slice().reverse();
 
-// Weaving section between two points: `n` gates drifting side to side.
-function stZig(x1, z1, x2, z2, n, amp, alt1, alt2) {
-  const G = [];
-  const dx = x2 - x1, dz = z2 - z1, L = Math.hypot(dx, dz) || 1;
-  const px = -dz / L, pz = dx / L;
-  for (let i = 0; i < n; i++) {
-    const u = (i + 0.5) / n;
-    const off = Math.sin(u * Math.PI * 3) * amp;
-    G.push({
-      x: x1 + dx * u + px * off,
-      y: z1 + dz * u + pz * off,
-      alt: alt1 + (alt2 - alt1) * u + Math.sin(u * Math.PI * 2) * 55,
-      rad: 158
-    });
-  }
-  return G;
-}
+const CAN = gates('canyon').map(g => ({ x: g.x, y: g.y, alt: 380, rad: 170 }));
+const GAU = gates('gauntlet').map(g => ({ x: g.x, y: g.y, alt: 400, rad: 190, boost: g.boost }));
+const NO_FIGHT = [];
 
-// Pylons between every `every`th gate pair, nudged off the racing line.
-function stPylons(G, every, r, h, side) {
-  const P = [];
-  for (let i = 1; i < G.length; i += every) {
-    const a = G[i - 1], b = G[i];
-    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
-    const px = -dy / L, pz = dx / L, s = side || 1;
-    P.push({ x: (a.x + b.x) / 2 + px * 210 * s, y: (a.y + b.y) / 2 + pz * 210 * s, r: r || 58, h: h || 640 });
-    if (i % (every * 2) === 0) P.push({ x: (a.x + b.x) / 2 - px * 210 * s, y: (a.y + b.y) / 2 - pz * 210 * s, r: (r || 58) * .9, h: (h || 640) * .85 });
-  }
-  return P;
-}
+const XS_MISSIONS = [
+  // ------------------------------------------------------------------ CHAPTER 1
+  { id: 'm1', ch: 1, n: 'First Flight', sky: 'day', plane: 0, par: 160,
+    brief: [
+      ['NARR', 'Aurelia: fourteen cities, ten runways, one sky. For thirty years the Contrail Wing has kept that sky open for everyone.'],
+      ['VOSS', 'Welcome to the Wing, {cs}. I am Commander Voss. Port Aurora is our home field, and today it is your classroom.'],
+      ['WRENCH', 'Tobi Adeyemi, but everybody calls me Wrench. Your Falcon is fuelled and polished. Please try not to bend her.'],
+      ['VOSS', 'Simple lesson: take off, fly three laps of the rings around the city skyline, then bring her home. The buildings are solid, but the flight computer will lift you over them if you drift too low.'],
+      ['ME', 'Understood, Commander. Wheels up in sixty seconds.']
+    ],
+    phases: [
+      { text: 'Take off from Port Aurora', takeoff: 'Port Aurora', start: takeoffAt('Port Aurora'), time: 120,
+        radio: [{ at: 2, who: 'WRENCH', text: 'Hold the throttle (W) until you pass 250 knots, then pull up with Q. Nice and easy.' }, { at: 25, who: 'TOWER', text: 'Climb out when ready. You have the whole sky to yourself.' }] },
+      { text: 'Fly three laps of the skyline rings', laps: 3, gates: gring(-7200, -2400, 2700, 6, 1.57, 480, 215).map((g, i) => Object.assign(g, { alt: i % 2 ? 660 : 430 })), time: 200,
+        radio: [{ at: 1, who: 'VOSS', text: 'Follow the yellow arrow to the next ring. Some rings are higher than others: match their height with Q and E.' }, { gate: 4, who: 'WRENCH', text: 'Smooth. You are making my Falcon look good.' }] },
+      { text: 'Land back at Port Aurora', land: 'Port Aurora', time: 170,
+        radio: [{ at: 1, who: 'TOWER', text: 'Port Aurora Tower: runway clear. Line up with the runway, slow down with S (airbrake), and drop below 26 metres over the strip.' }, { at: 35, who: 'WRENCH', text: 'Brake with S and let her roll to a stop, {cs}. You must come to a complete stop.' }] }
+    ],
+    debrief: [['VOSS', 'Textbook. Smooth climb, clean rings, gentle landing.'], ['WRENCH', 'Not a scratch! I may let you borrow her again.'], ['VOSS', 'Get some rest. Tomorrow you start flying for real.']] },
 
-function stWalls(G, every, gap, h) {
-  const W = [], len = 560;
-  const g = gap || 280;
-  for (let i = 1; i < G.length; i += every) {
-    const a = G[i - 1], b = G[i];
-    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
-    const px = -dy / L, pz = dx / L;
-    const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-    W.push({ x1: cx + px * g, y1: cy + pz * g, x2: cx + px * (g + len), y2: cy + pz * (g + len), h: h || 380 });
-    W.push({ x1: cx - px * g, y1: cy - pz * g, x2: cx - px * (g + len), y2: cy - pz * (g + len), h: h || 380 });
-  }
-  return W;
-}
+  { id: 'm2', ch: 1, n: 'Mail Run', sky: 'day', plane: 0, par: 130,
+    brief: [
+      ['VOSS', 'Storms have knocked out the phone lines to the market towns. Until they are fixed, the mail goes by air.'],
+      ['SPARROW', 'Lieutenant Kit Okoro, call sign Sparrow. I will be your wing. Well... ahead of you, if you can keep up.'],
+      ['VOSS', 'Your run: Port Aurora to Ashford, land, pick up the outgoing post and fly it home. The route weaves between radio masts, so watch your height.'],
+      ['ME', 'Mail to Ashford and back, copy.']
+    ],
+    phases: [
+      { text: 'Fly the mail route to Ashford', start: { x: -6900, y: -900, a: 0.96, alt: 430 }, gates: wind(-6900, -900, -4300, 5050, 10, 650, 430, 270, 195), time: 170,
+        radio: [{ at: 2, who: 'SPARROW', text: 'Masts ahead. Go around them or over them, your choice, rookie.' }, { gate: 6, who: 'TOWER', text: '[static] ...unauthorised carrier on this channel... say again... [static]' }, { gate: 9, who: 'SPARROW', text: 'You hear that? That is not weather.' }] },
+      { text: 'Land at Ashford Town Strip', land: 'Ashford', time: 170,
+        radio: [{ at: 1, who: 'TOWER', text: 'Ashford Strip, you are cleared to land. Short runway, so stay low and slow.' }] },
+      { text: 'Take off with the outgoing post', takeoff: 'Ashford', start: takeoffAt('Ashford'), time: 100,
+        radio: [{ at: 2, who: 'TOWER', text: 'Outgoing sacks are loaded. Cleared for take-off, {cs}.' }] },
+      { text: 'Fly the return route to Port Aurora', gates: wind(-1500, 4700, -9600, -500, 10, 650, 520, 320, 200), time: 160,
+        radio: [{ at: 2, who: 'SPARROW', text: 'Same masts, opposite direction. Try not to clip one on the way home.' }] },
+      { text: 'Land at Port Aurora', land: 'Port Aurora', time: 170 }
+    ],
+    debrief: [['VOSS', 'Mail delivered and collected. But that static on your radio was not the weather.'], ['SPARROW', 'Someone is jamming our channels. I do not like it.'], ['VOSS', 'Neither do I. First, though: gunnery range tomorrow.']] },
 
-// Patient gate circle used by the racing chapter.
-function stLoop(cx, cz, rx, rz, n, alt, rad) {
-  const G = [];
-  for (let i = 0; i < n; i++) {
-    const a = i / n * 6.283185;
-    G.push({ x: cx + Math.cos(a) * rx, y: cz + Math.sin(a) * rz, alt: alt == null ? 360 : alt, rad: rad || 175 });
-  }
-  return G;
-}
+  { id: 'm3', ch: 1, n: 'Range Day', sky: 'day', plane: 0, par: 140,
+    brief: [
+      ['SPARROW', 'Live-fire day! Meadowbrook range. Hit the balloons before the clock hits you.'],
+      ['WRENCH', 'Twin cannons are on SPACE or the fire button. Bullets drop away fast, so close the distance and match their height.'],
+      ['SPARROW', 'Loser buys dinner, {cs}.']
+    ],
+    phases: [
+      { text: 'Take off from Meadowbrook Strip', takeoff: 'Meadowbrook', start: takeoffAt('Meadowbrook'), time: 100 },
+      { text: 'Pop all sixteen target balloons', targets: bal(3800, -5300, 2100, 16, .3, 250, 650), time: 170,
+        radio: [{ at: 2, who: 'SPARROW', text: 'Targets are spread all round. Follow the arrows and match their altitude.' }, { at: 70, who: 'WRENCH', text: 'Clock is ticking. Fewer circles, more shooting!' }] },
+      { text: 'Slalom run: ten gates, ten targets',
+        gates: Array.from({ length: 10 }, (_, i) => ({ x: 3800 + (i % 2 ? 450 : -450), y: -4900 + i * 480, alt: 360 + (i % 3) * 40, rad: 190 })),
+        targets: Array.from({ length: 10 }, (_, i) => ({ x: 3800, y: -4660 + i * 480, alt: 340 + (i % 3) * 50 })), time: 150 },
+      { text: 'Land at Meadowbrook Strip', land: 'Meadowbrook', time: 170,
+        radio: [{ at: 1, who: 'TOWER', text: 'Meadowbrook Strip, wind calm. Land when ready.' }] }
+    ],
+    debrief: [['SPARROW', 'Not bad! I am still buying dinner, though. Do not get used to it.'], ['VOSS', 'Good shooting. The Wing is putting you on the active roster, {cs}. Welcome aboard properly.'], ['WRENCH', 'I will tune up a Stunt for you. It turns like a dream.']] },
 
-// ==========================================================
-// CHAPTER DATA — ten missions, roughly an hour of campaign
-// ==========================================================
-var ST_CH = [
+  // ------------------------------------------------------------------ CHAPTER 2
+  { id: 'm4', ch: 2, n: 'The Rival', sky: 'sunset', plane: 1, par: 170,
+    brief: [
+      ['ROOK', 'So you are the new kid. Rook. Best pilot in the Wing. You may call me sir after the race.'],
+      ['VOSS', 'Friendly rivalry builds skill. Three laps around Vega City, three rivals. Finish in the top two and Rook buys the coffee.'],
+      ['WRENCH', 'You are in the Stunt: razor turns, instant acceleration. Cut every corner, but do not clip a tower.'],
+      ['ROOK', 'Try to keep up. Not that you will.']
+    ],
+    phases: [
+      { text: 'Race! Three laps, finish in the top two', race: true, loop: true, laps: 3, place: 2,
+        gates: gring(7600, 3000, 3350, 10, 0, 360, 220), time: 330,
+        ai: [{ name: 'Rook', lvl: 2, plane: 1 }, { name: 'Nova', lvl: 1, plane: 0 }, { name: 'Ghost', lvl: 1, plane: 2 }],
+        start: { x: 7600 + 3350, y: 3000 - 500, a: 1.57 + .15, alt: 360 },
+        radio: [{ at: 3, who: 'ROOK', text: 'Eat my contrails, {cs}!' }, { gate: 8, who: 'WRENCH', text: 'Take the inside line on the turns. The Stunt loves it.' }, { gate: 14, who: 'ROOK', text: 'Not bad... but not good enough!' }, { gate: 24, who: 'VOSS', text: 'Final lap, {cs}. Do not lift.' }] }
+    ],
+    debrief: [['ROOK', 'Hmph. Fine. You are not just a mail carrier.'], ['VOSS', 'Rook is not easily impressed. Take the compliment, {cs}.'], ['ROOK', 'Coffee is on me. One cup. Do not push it.']] },
 
-{
-  id: 'ch01', n: 1, title: 'First Light', place: 'Port Aurora → Vega City',
-  tag: 'Passenger flight', mins: 5, sky: 'day', plane: 0,
-  brief: 'You have flown this route a hundred times in the simulator. Today it is real: Meridian Air Flight 214, fourteen passengers, and Captain Elena Voss in the right-hand seat grading every input you make. Take the departure corridor out of Port Aurora, follow the valley east, and put her down gently at Vega City International.',
-  comms: [
-    ['Capt. Voss', 'Relax your shoulders. The aircraft can feel your grip on the stick.'],
-    ['Mira Chen · Dispatch', 'Meridian 214, you are cleared for the eastern corridor. Smooth air all the way.'],
-    ['Capt. Voss', 'Landing is the only part that counts. Get the speed down before the threshold.']
-  ],
-  intro: { k: 'CHAPTER ONE', t: 'First Light', s: 'PORT AURORA → VEGA CITY' },
-  build() {
-    const gates = stPath([
-      [-6900, -1500, 760], [-4300, -700, 720], [-1400, 600, 680], [1800, 1500, 640],
-      [4600, 2500, 560], [5400, 3800, 420], [6100, 4900, 280], [7250, 4900, 215]
-    ], 760);
-    return {
-      course: {
-        kind: 'obstacle', name: 'First Light', sky: 'day', gates,
-        pylons: [], walls: [], targets: [],
-        start: { x: -6900, y: -1500, a: 0, alt: 760 },
-        goal: { timeLimit: 480, maxHits: -1, plane: 0, text: '' }
-      },
-      objectives: [
-        { id: 'route', text: 'Fly the departure corridor to Vega City', kind: 'gates' },
-        { id: 'land', text: 'Land on the runway at Vega City International', kind: 'land' }
-      ],
-      dialogue: [
-        { t: 3, who: 'Capt. Voss', text: 'Climb-out looks good. Keep the wings level through the valley and let the aircraft do the work.' },
-        { t: 26, who: 'Mira Chen · Dispatch', text: 'Meridian 214, traffic is light. You are the only thing in the eastern corridor this morning.' },
-        { gate: 8, who: 'Capt. Voss', text: 'Halfway. Your speed is drifting high — ease the throttle back a notch.' },
-        { gate: 16, who: 'Mira Chen · Dispatch', text: 'Vega City approach, Meridian 214. Runway is clear, wind calm.' },
-        { on: 'gateDone', who: 'Capt. Voss', text: 'Gates are behind us. Now the real test: gear down, speed below 580, sink onto the numbers.' }
-      ]
-    };
-  },
-  outro: "At Vega City, an unidentified aircraft leaves a question hanging over your first successful flight."
-},
+  { id: 'm5', ch: 2, n: 'Night Supply', sky: 'night', plane: 0, par: 130,
+    brief: [
+      ['VOSS', 'Timberline is cut off. Storms, mountain passes, and now their navigation beacons are failing. The clinic needs supplies tonight.'],
+      ['WRENCH', 'I have added red caps to every pylon along the route. Fly the marked gates and you will be fine. Hit one and it will hurt.'],
+      ['VOSS', 'Cliffside to Timberline, land at the alpine strip, then help them re-calibrate the beacons. No moon tonight. Trust your gauges.']
+    ],
+    phases: [
+      (() => { const g = wind(-14400, -2600, -12600, -7000, 8, 600, 520, 360, 200), h = hazards(g, { walls: true });
+        return { text: 'Follow the beacon gates to Timberline', start: { x: -14400, y: -2600, a: -1.15, alt: 520 }, gates: g, pylons: h.pylons, walls: h.walls, time: 170,
+          radio: [{ at: 3, who: 'WRENCH', text: 'Lights on the pylons are red. If you see red, go around.' }, { gate: 5, who: 'TOWER', text: '[static] ...your beacons are being overwritten... heading 040... do not trust...' }, { gate: 11, who: 'VOSS', text: 'Ignore the false beacons. Follow your own gates, {cs}.' }] }; })(),
+      { text: 'Land at Timberline Alpine', land: 'Timberline', time: 180, radio: [{ at: 1, who: 'TOWER', text: 'Timberline Alpine: diagonal strip, pointing north-east. Come in slow.' }] },
+      { text: 'Take off from Timberline', takeoff: 'Timberline', start: takeoffAt('Timberline'), time: 110 },
+      (() => { const g = gring(-11800, -6600, 1900, 8, 0, 480, 200).map((q, i) => Object.assign(q, { alt: 440 + (i % 2) * 120 })), p = g.map(q => pyl(q.x * .78 + -11800 * .22, q.y * .78 + -6600 * .22, 60, 700));
+        return { text: 'Re-calibrate the beacons: two laps', laps: 2, gates: g, pylons: p.filter((_, i) => i % 2), time: 160, radio: [{ at: 2, who: 'WRENCH', text: 'Two laps of the ring. The beacons lock on to your transponder.' }] }; })(),
+      { text: 'Land at Timberline Alpine', land: 'Timberline', time: 180 }
+    ],
+    debrief: [['VOSS', 'Supplies delivered and beacons restored. The clinic sends their thanks.'], ['WRENCH', 'Something was rewriting those beacons mid-flight. That is deliberate.'], ['VOSS', 'We traced the signal to Ironwood. Tomorrow we shut it off.']] },
 
-{
-  id: 'ch02', n: 2, title: 'Priority Cargo', place: 'Timberline Alps',
-  tag: 'Emergency cargo', mins: 6, sky: 'sunset', plane: 1,
-  brief: 'A hospital in Ashford is waiting on a donor organ and the courier flight has gone technical. Meridian is asking you to fly the crate through the Timberline pass — below the ridgeline, around the pylons, and fast. The weather is closing and the clock started the moment the cooler was sealed.',
-  comms: [
-    ['Mira Chen · Dispatch', 'You are the only aircraft with the range. Six hours of viability in that cooler.'],
-    ['Capt. Voss', 'Low and slow through the pass. The mountains do not negotiate.'],
-    ['Mira Chen · Dispatch', 'Ashford is standing by. Do not be late.']
-  ],
-  intro: { k: 'CHAPTER TWO', t: 'Priority Cargo', s: 'TIMBERLINE ALPS · TIME CRITICAL' },
-  build() {
-    let gates = [];
-    gates = gates.concat(stZig(-11200, -6200, -10600, -8100, 13, 240, 700, 520));
-    gates = gates.concat(stZig(-10600, -8100, -12900, -8500, 13, 230, 500, 470));
-    gates = gates.concat(stZig(-12900, -8500, -11600, -10200, 13, 210, 500, 640));
-    const pylons = stPylons(gates, 4, 56, 620, 1);
-    return {
-      course: {
-        kind: 'obstacle', name: 'Priority Cargo', sky: 'sunset', gates,
-        pylons, walls: [], targets: [],
-        start: { x: -11350, y: -5900, a: -1.62, alt: 720 },
-        goal: { timeLimit: 330, maxHits: 3, plane: 1, text: 'Deliver the cargo before the timer runs out.' }
-      },
-      objectives: [
-        { id: 'route', text: 'Fly the mountain pass to Ashford without losing the cargo', kind: 'gates' },
-        { id: 'clean', text: 'Keep obstacle hits to three or fewer', kind: 'hits', n: 3 }
-      ],
-      dialogue: [
-        { t: 4, who: 'Mira Chen · Dispatch', text: 'Cargo is live and the cooler is green. Timberline pass is ahead — stay under the cloud base.' },
-        { t: 35, who: 'Capt. Voss', text: 'Those pylons are unlit. Fly the gaps, not the line.' },
-        { gate: 12, who: 'Mira Chen · Dispatch', text: 'Ashford confirms they have a surgical team scrubbed and waiting. Keep going.' },
-        { gate: 26, who: 'Capt. Voss', text: 'Last ridge. Breathe. You are through the worst of it.' }
-      ]
-    };
-  },
-  outro: "The hospital receives its delivery. Meridian cancels the crew’s contract, deepening the mystery."
-},
+  { id: 'm6', ch: 2, n: 'Radar Blackout', sky: 'night', plane: 0, par: 160,
+    brief: [
+      ['VOSS', 'Eight unlicensed radar towers around Ironwood, four near the city and four in the hills. They are the source of the jamming, and they have flak guns.'],
+      ['SPARROW', 'I would come with you, but my Falcon is still in pieces. Fly safe.'],
+      ['WRENCH', 'Radar towers are tough. Strafe them in short passes and keep moving, flak hates a moving target.']
+    ],
+    phases: [
+      { text: 'Destroy the four city towers', start: { x: 9300, y: -4200, a: 0, alt: 420 }, radars: rdr(13200, -5200, 3000, 4, .35, 12), time: 200,
+        radio: [{ at: 2, who: 'VOSS', text: 'Towers are marked on your radar. Stay below flak range until you line up a pass.' }, { low: 1, who: 'WRENCH', text: 'Hull is getting thin. Break off and come back around!' }] },
+      { text: 'Land at Ironwood Airfield', land: 'Ironwood', time: 170, radio: [{ at: 1, who: 'WRENCH', text: 'Land and I will patch you up. Hull repairs are free on the ground.' }] },
+      { text: 'Take off from Ironwood', takeoff: 'Ironwood', start: takeoffAt('Ironwood'), time: 110 },
+      { text: 'Destroy the four hill towers', radars: rdr(13200, -3000, 5200, 4, .9, 14), time: 220,
+        radio: [{ at: 3, who: 'VOSS', text: 'These are the main transmitters. Heavier armour on this lot.' }] },
+      { text: 'Land at Ironwood Airfield', land: 'Ironwood', time: 170 }
+    ],
+    debrief: [['TOWER', '[clear signal] ...channel clear. Thank you, whoever you are.'], ['VOSS', 'We recovered a data core from the wreckage. The jammers belonged to a group calling itself the Syndicate.'], ['SPARROW', 'Great. Pirates with radar. Just what we needed.']] },
 
-{
-  id: 'ch03', n: 3, title: 'Ridge Race', place: 'Ashford Ridge Circuit',
-  tag: 'Race vs AI', mins: 5, sky: 'sunset', plane: 0,
-  brief: 'Meridian enters a crew in the Ridge Circuit exhibition every year and every year Dax Keller wins it. This year the company needs the publicity, and Voss has put your name on the entry form. Two laps, four aircraft, no handicaps. Beat Dax and the hangar stops calling you "the new kid".',
-  comms: [
-    ['Dax Keller', 'They gave you my slot? Cute. Try not to take the scenic route.'],
-    ['Capt. Voss', 'He will brake late into the ridge turn. Do not copy him. Fly your own line.'],
-    ['Mira Chen · Dispatch', 'All four aircraft confirmed. Two laps. Good luck, Meridian.']
-  ],
-  intro: { k: 'CHAPTER THREE', t: 'Ridge Race', s: 'ASHFORD RIDGE CIRCUIT · 2 LAPS' },
-  build() {
-    const gates = stLoop(0, 2900, 3000, 2350, 12, 360, 178);
-    return {
-      course: {
-        kind: 'race', name: 'Ridge Race', sky: 'sunset', gates, pylons: [], walls: [], targets: [],
-        laps: 2, loop: true, start: null, goal: { timeLimit: 0, maxHits: -1, plane: -1, text: 'Two laps. Beat Dax Keller.' }
-      },
-      ai: 3, diff: 1, laps: 2,
-      objectives: [
-        { id: 'race', text: 'Complete two laps of the Ridge Circuit', kind: 'race' },
-        { id: 'beat', text: 'Finish ahead of Dax Keller', kind: 'flag' }
-      ],
-      dialogue: [
-        { t: 2, who: 'Dax Keller', text: 'Try to keep up, rookie. I will even leave a contrail for you to follow.' },
-        { t: 22, who: 'Capt. Voss', text: 'He is wide into the second turn. That is your gap — take it.' },
-        { gate: 9, who: 'Mira Chen · Dispatch', text: 'Lap one complete. Dax is right behind you. Do not look back.' },
-        { gate: 18, who: 'Capt. Voss', text: 'Final lap. Smooth hands. Let the aircraft carry the speed.' }
-      ]
-    };
-  },
-  onStart(rt) {
-    const dax = racers[1];
-    if (dax) { dax.name = 'Dax Keller'; dax.skill = Math.min(1, dax.skill); }
-    rt.dax = dax || null;
-  },
-  onCourseDone(rt) {
-    const dax = rt.dax;
-    const myTime = t;
-    if (dax && dax.fin && dax.fin < myTime) {
-      StoryFail('DAX KELLER WINS', 'He crossed the line ' + fmt(dax.fin - myTime) + ' ahead of you. The circuit stays his — for now.');
-      return false;
-    }
-    stObjSetDone(stObj('race')); stObjSetDone(stObj('beat'));
-    return true;
-  },
-  outro: "Dax becomes an ally, and the team connects the mystery aircraft to the old Warden program."
-},
+  { id: 'm7', ch: 2, n: 'Wingman Down', sky: 'sunset', plane: 1, par: 280,
+    brief: [
+      ['TOWER', 'MAYDAY! Raiders over Silverbay! Sparrow is engaged and she is outnumbered!'],
+      ['VOSS', 'Scramble, {cs}! Silverbay is under attack. Get there and clear the sky. Bring Kit home.'],
+      ['WRENCH', 'The Stunt is the fastest turner we have. Use it.']
+    ],
+    phases: [
+      { text: 'Shoot down the raiders (1/3)', start: { x: -9700, y: 3200, a: Math.PI, alt: 400 }, waves: [{ at: 1, list: foes(5, { v: 570 }) }], time: 160,
+        radio: [{ at: 2, who: 'SPARROW', text: 'Anyone out there? I have two on my tail!' }, { kills: 3, who: 'SPARROW', text: 'Thanks, wingman. More inbound!' }] },
+      { text: 'Shoot down the raiders (2/3)', waves: [{ at: 1, list: foes(4, { v: 600 }).concat([{ hp: 24, v: 680, ace: true }]) }, { at: 35, list: foes(3, { v: 610 }) }], time: 190,
+        radio: [{ at: 2, who: 'SPARROW', text: 'One of them is wearing red and gold. Careful!' }, { low: 1, who: 'WRENCH', text: 'Hull is critical, {cs}! Keep moving!' }] },
+      { text: 'Shoot down the raiders (3/3)', waves: [{ at: 1, list: foes(2, { v: 620 }).concat([{ hp: 24, v: 690, ace: true }]) }, { at: 35, list: foes(2, { v: 630 }).concat([{ hp: 24, v: 690, ace: true }]) }], time: 210,
+        radio: [{ at: 2, who: 'SPARROW', text: 'That is the last of them. Finish it!' }] },
+      { text: 'Land at Silverbay Regional', land: 'Silverbay', time: 170,
+        radio: [{ at: 1, who: 'SPARROW', text: 'I am trailing smoke but I am fine. Land first, I will follow you down.' }] }
+    ],
+    debrief: [['SPARROW', 'You saved my skin, {cs}. I owe you. And dinner.'], ['VOSS', 'The raiders flew Syndicate colours. They are not hiding any more.'], ['VOSS', 'We have found their smuggling route. Get some sleep.']] },
 
-{
-  id: 'ch04', n: 4, title: 'Ghost Signal', place: 'Meadowbrook Sector',
-  tag: 'Aircraft interception', mins: 5, sky: 'sunset', plane: 0,
-  brief: 'Air traffic control has a contact with no transponder, no callsign and no flight plan, orbiting Meadowbrook at speed. You are the closest Meridian aircraft. Control wants it identified. The contact does not want to be identified — and when you get close, it turns on you.',
-  comms: [
-    ['Mira Chen · Dispatch', 'Control is asking us to look. Just look. Do not start anything.'],
-    ['Unknown', 'Meridian two-one-four. Turn away. This does not concern you.'],
-    ['Capt. Voss', 'They are armed. You are cleared to defend yourself.']
-  ],
-  intro: { k: 'CHAPTER FOUR', t: 'Ghost Signal', s: 'MEADOWBROOK SECTOR · UNIDENTIFIED CONTACT' },
-  build() {
-    return {
-      course: {
-        kind: 'obstacle', name: 'Ghost Signal', sky: 'sunset', gates: [], pylons: [], walls: [], targets: [],
-        start: { x: 3800, y: -1900, a: -1.57, alt: 720 },
-        goal: { timeLimit: 260, maxHits: -1, plane: -1, text: 'Destroy all three unidentified aircraft.' }
-      },
-      objectives: [{ id: 'kill', text: 'Destroy the three unidentified aircraft', kind: 'kill', n: 3 }],
-      enemies: [
-        { dx: 600, dy: -1500, hp: 5, v: 790, ace: true, cool: 1.0, name: 'Onyx 1' },
-        { dx: -1700, dy: -2400, hp: 4, v: 760, ace: false, cool: 1.3, name: 'Onyx 2' },
-        { dx: 2100, dy: -3000, hp: 4, v: 770, ace: true, cool: 1.15, name: 'Onyx 3' }
-      ],
-      dialogue: [
-        { t: 3, who: 'Mira Chen · Dispatch', text: 'Contact is holding three thousand metres, banking hard. No transponder, no callsign, no response at all.' },
-        { t: 18, who: 'Unknown', text: 'You are entering restricted airspace, Meridian. Turn away now.' },
-        { t: 30, who: 'Capt. Voss', text: 'They just lit us up on radar. Weapons free — put them down before they reach the city.' },
-        { on: 'kill', who: 'Mira Chen · Dispatch', text: 'Contact down. No markings, no registration. Meridian wants this buried — I am sending you the tail number anyway.' }
-      ]
-    };
-  },
-  outro: "The aircraft’s registration leads back to a write-off signed by Voss. The crew begins to question the official record."
-},
+  // ------------------------------------------------------------------ CHAPTER 3
+  { id: 'm8', ch: 3, n: "Smuggler's Canyon", sky: 'day', plane: 0, par: 170,
+    brief: [
+      ['VOSS', 'The Syndicate smuggles stolen radar parts through a twisting canyon. We cannot bomb it, so we will fly it.'],
+      ['VOSS', 'Fly the canyon gates, destroy the crates at the far end, then fly back out. They will send interceptors after you both ways.'],
+      ['WRENCH', 'The canyon is tight and the interceptors are angry. Do not let them get on your tail.']
+    ],
+    phases: [
+      { text: 'Fly the canyon (and survive)', start: { x: 0, y: 150, a: -1.5708, alt: 400 }, gates: CAN,
+        waves: [{ gate: 5, list: foes(3, { v: 600 }) }, { gate: 11, list: foes(3, { v: 640 }) }], time: 190,
+        radio: [{ gate: 5, who: 'VOSS', text: 'Interceptors scrambling behind you!' }, { gate: 11, who: 'WRENCH', text: 'Three more! Use that canyon, {cs}!' }] },
+      { text: 'Destroy the smuggler crates', targets: Array.from({ length: 8 }, (_, i) => ({ x: Math.cos(i * .8) * 650 + CAN[15].x, y: Math.sin(i * .8) * 650 + CAN[15].y, alt: 250 + i * 45 })), time: 120,
+        radio: [{ at: 2, who: 'VOSS', text: 'Those crates are full of radar parts. Burn them all.' }] },
+      { text: 'Fly back out of the canyon', gates: rev(CAN), waves: [{ gate: 4, list: foes(3, { v: 640 }) }, { gate: 10, list: foes(3, { v: 660 }) }], time: 190,
+        radio: [{ at: 2, who: 'VOSS', text: 'More fighters. They are not letting you leave easily!' }] }
+    ],
+    debrief: [['VOSS', 'Crates destroyed. Their supply line just got a lot thinner.'], ['SPARROW', 'Nice flying out there!'], ['VOSS', 'They know we are coming now. Expect resistance.']] },
 
-{
-  id: 'ch05', n: 5, title: 'Storm Front', place: 'Harborview Coast',
-  tag: 'Emergency rescue', mins: 6, sky: 'night', plane: 1,
-  brief: 'The coast road is under water and Harborview is cut off. A clinic on the headland has forty people and no power. The only way in is low, at night, through a storm that has already taken one rescue flight. Fly the supply line under the weather and get the crates to the drop markers.',
-  comms: [
-    ['Mira Chen · Dispatch', 'Coast guard cannot get in. You are it.'],
-    ['Clinic · Harborview', 'We can see lights on the water. Please hurry.'],
-    ['Capt. Voss', 'Low, slow and steady. The sea does not forgive a heavy hand.']
-  ],
-  intro: { k: 'CHAPTER FIVE', t: 'Storm Front', s: 'HARBORVIEW COAST · NIGHT RESCUE' },
-  build() {
-    let gates = [];
-    gates = gates.concat(stZig(-7700, 9100, -4500, 11300, 14, 300, 240, 220));
-    gates = gates.concat(stZig(-4500, 11300, -6900, 12100, 14, 260, 230, 200));
-    const walls = stWalls(gates, 7, 420, 300);
-    return {
-      course: {
-        kind: 'obstacle', name: 'Storm Front', sky: 'night', gates,
-        pylons: [], walls, targets: [],
-        start: { x: -7900, y: 8800, a: 0.45, alt: 300 },
-        goal: { timeLimit: 340, maxHits: 4, plane: 1, text: 'Reach every drop marker before the storm closes in.' }
-      },
-      objectives: [
-        { id: 'route', text: 'Fly the supply line through the storm', kind: 'gates' },
-        { id: 'alive', text: 'Keep the aircraft in one piece (max 4 hits)', kind: 'hits', n: 4 }
-      ],
-      dialogue: [
-        { t: 3, who: 'Mira Chen · Dispatch', text: 'Visibility is under a kilometre. Your instruments are better than your eyes tonight.' },
-        { t: 28, who: 'Clinic · Harborview', text: 'We have moved everyone to the upper floor. The water is at the door.' },
-        { gate: 10, who: 'Capt. Voss', text: 'First crates away. They see them. Keep going — two more passes.' },
-        { gate: 22, who: 'Mira Chen · Dispatch', text: 'Coast guard says the tide peaks in four minutes. Make this one count.' }
-      ]
-    };
-  },
-  outro: "Harborview’s clinic is resupplied. An unlisted Meridian shipment offers another lead."
-},
+  { id: 'm9', ch: 3, n: 'Bridge Strike', sky: 'sunset', plane: 2, par: 150,
+    brief: [
+      ['WRENCH', 'Say hello to the Jet! Delta wing, Mach 2.5 top end. She is fast, but she turns like a bus. Plan your approaches.'],
+      ['VOSS', 'Syndicate radio relays near Redstone Air Force Base. Eight towers. Take them out and the jamming network collapses.'],
+      ['VOSS', 'Expect fighters to scramble as soon as the first tower goes down.']
+    ],
+    phases: [
+      { text: 'Destroy the eight relay towers', start: { x: -1500, y: 4000, a: 1.57, alt: 500 }, radars: rdr(-3000, 10500, 2800, 8, .2, 12), time: 260,
+        radio: [{ at: 2, who: 'VOSS', text: 'Come in fast and break away. The Jet likes long, straight passes.' }, { low: 1, who: 'WRENCH', text: 'Hull integrity dropping. Break off!' }] },
+      { text: 'Shoot down the scrambled fighters', waves: [{ at: 1, list: foes(6, { v: 630 }) }], time: 180,
+        radio: [{ at: 2, who: 'VOSS', text: 'Fighters scrambling! Use that speed, {cs}!' }] },
+      { text: 'Land at Redstone AFB', land: 'Redstone', time: 180 }
+    ],
+    debrief: [['VOSS', 'Relay network down. Excellent work.'], ['WRENCH', 'You did not even scratch my beautiful Jet. I am so proud.'], ['VOSS', 'Next the Syndicate sends their best. Brace yourself.']] },
 
-{
-  id: 'ch06', n: 6, title: 'Blackwake', place: 'New Solis Corridor',
-  tag: 'Escort under fire', mins: 6, sky: 'day', plane: 0,
-  brief: 'Three Meridian freighters are moving flight-control hardware across the New Solis corridor. Intelligence says somebody wants that hardware badly enough to shoot for it. Fly escort: keep the corridor, keep the freighters alive, and put down anything that comes at them.',
-  comms: [
-    ['Mira Chen · Dispatch', 'Freighters are heavy and slow. They cannot manoeuvre. You are their only cover.'],
-    ['Freighter Lead', 'We have fast movers on the scope. Four, maybe five.'],
-    ['Capt. Voss', 'They are drones. No pilot, no hesitation. Shoot first.']
-  ],
-  intro: { k: 'CHAPTER SIX', t: 'Blackwake', s: 'NEW SOLIS CORRIDOR · ESCORT' },
-  build() {
-    const gates = stPath([
-      [400, -7600, 720], [1500, -6100, 620], [2600, -5100, 580], [3400, -4100, 540], [2500, -3000, 580]
-    ], 780);
-    return {
-      course: {
-        kind: 'obstacle', name: 'Blackwake', sky: 'day', gates, pylons: [], walls: [], targets: [],
-        start: { x: 200, y: -7900, a: 1.36, alt: 740 },
-        goal: { timeLimit: 330, maxHits: -1, plane: -1, text: 'Escort the convoy and destroy the attacking drones.' }
-      },
-      objectives: [
-        { id: 'route', text: 'Stay with the freighter convoy through the corridor', kind: 'gates' },
-        { id: 'kill', text: 'Destroy all five attack drones', kind: 'kill', n: 5 }
-      ],
-      enemies: [
-        { dx: 1200, dy: -1200, hp: 3, v: 640, ace: false, cool: 1.4, name: 'Drone A' },
-        { dx: -1400, dy: -900, hp: 3, v: 650, ace: false, cool: 1.4, name: 'Drone B' },
-        { dx: 200, dy: -2600, hp: 4, v: 660, ace: true, cool: 1.2, name: 'Drone C' },
-        { dx: 2400, dy: -2100, hp: 3, v: 640, ace: false, cool: 1.5, name: 'Drone D' },
-        { dx: -2000, dy: -2800, hp: 4, v: 655, ace: true, cool: 1.25, name: 'Drone E' }
-      ],
-      dialogue: [
-        { t: 3, who: 'Freighter Lead', text: 'Meridian escort, we have company. Twenty kilometres and closing fast.' },
-        { t: 24, who: 'Capt. Voss', text: 'Break right and cut across their approach. Make them turn away from the freighters.' },
-        { gate: 8, who: 'Mira Chen · Dispatch', text: 'Convoy is halfway. Two drones left on the scope — finish them.' },
-        { on: 'kill', who: 'Freighter Lead', text: 'All clear. We owe you one, Meridian. Somebody knew exactly when we were moving.' }
-      ]
-    };
-  },
-  outro: "The freighters arrive safely. Meridian security closes the operations floor as suspicion turns toward executive staff."
-},
+  { id: 'm10', ch: 3, n: 'Ace Hunt', sky: 'day', plane: 1, par: 120,
+    brief: [
+      ['VOSS', 'The Syndicate has three elite aces: Baron Crimson, Valkyrie Gold and Phantom Rex. They have been picking off our cargo flights.'],
+      ['ROOK', 'I would take them on myself, but Voss says you need the practice. Do not die, {cs}. I am not buying you another coffee.'],
+      ['WRENCH', 'Aces have heavy armour and fly evasively. Stay close, stay behind them, and keep that trigger down.']
+    ],
+    phases: [
+      { text: 'Defeat Baron Crimson', start: { x: 1200, y: -2000, a: 1.57, alt: 400 }, waves: [{ at: 1, list: [{ hp: 32, v: 690, ace: true, name: 'Baron Crimson' }] }], time: 170,
+        radio: [{ at: 3, who: 'ROOK', text: 'He is fast. Do not let him get behind you!' }] },
+      { text: 'Defeat Valkyrie Gold and her escort', waves: [{ at: 1, list: [{ hp: 32, v: 700, ace: true, name: 'Valkyrie Gold' }].concat(foes(2, { v: 620 })) }], time: 190,
+        radio: [{ at: 3, who: 'VOSS', text: 'Valkyrie has two escorts. Pick them off first, or ignore them and go for the ace.' }] },
+      { text: 'Defeat Phantom Rex and his flight', waves: [{ at: 1, list: [{ hp: 32, v: 710, ace: true, name: 'Phantom Rex' }].concat(foes(3, { v: 640 })) }], time: 210,
+        radio: [{ at: 3, who: 'VOSS', text: 'Last of the three. Make it count, {cs}.' }, { low: 1, who: 'ROOK', text: 'You are hurt! Climb and run, circle back!' }] },
+      { text: 'Land at Vega City Intl', land: 'Vega City', time: 180 }
+    ],
+    debrief: [['ROOK', 'Three aces. In one sortie. I... that was something, {cs}.'], ['VOSS', 'Raven, their commander, is still out there. And we found where they are building something.'], ['VOSS', 'Fort Cinder. We hit it tomorrow night.']] },
 
-{
-  id: 'ch07', n: 7, title: 'The Mole', place: 'Ironwood Industrial Belt',
-  tag: 'High-speed evasion', mins: 6, sky: 'night', plane: 2,
-  brief: 'Meridian security has frozen your flight privileges pending "an internal review" — and two interceptors are already airborne to escort you down. Dax is on the radio with a way out: a stolen jet, a corridor through the Ironwood belt, and a data core that proves who has been selling Meridian flight-control codes. Fly it out. Do not stop.',
-  comms: [
-    ['Dax Keller', 'They are going to pin this on you. I have seen the paperwork.'],
-    ['Capt. Voss', 'I cannot help you officially. Off the record: fly low, fly fast, do not let them box you in.'],
-    ['Dax Keller', 'The core is in the nose. Get it to Silverbay and this whole thing breaks open.']
-  ],
-  intro: { k: 'CHAPTER SEVEN', t: 'The Mole', s: 'IRONWOOD BELT · RUN THE BLOCKADE' },
-  build() {
-    const gates = stPath([
-      [13200, -3600, 620], [12400, -2400, 580], [13600, -1200, 540], [12800, 200, 580], [14100, 1400, 620]
-    ], 700).map((g, i) => ({ x: g.x, y: g.y, alt: g.alt, rad: 162, boost: i % 3 === 1 }));
-    return {
-      course: {
-        kind: 'obstacle', name: 'The Mole', sky: 'night', gates, pylons: [], walls: [], targets: [],
-        start: { x: 13300, y: -3900, a: -1.45, alt: 640 },
-        goal: { timeLimit: 260, maxHits: -1, plane: 2, text: 'Outrun the interceptors and reach Silverbay.' }
-      },
-      objectives: [
-        { id: 'route', text: 'Run the Ironwood corridor at speed', kind: 'gates' },
-        { id: 'alive', text: 'Survive the interceptors', kind: 'survive' }
-      ],
-      enemies: [
-        { dx: 900, dy: 2400, hp: 8, v: 700, ace: true, cool: 1.6, name: 'Interceptor 1' },
-        { dx: -1600, dy: 3000, hp: 8, v: 690, ace: true, cool: 1.7, name: 'Interceptor 2' }
-      ],
-      dialogue: [
-        { t: 3, who: 'Dax Keller', text: 'Two of them behind you. They will try to cut you off at the towers — do not let them.' },
-        { t: 30, who: 'Meridian Security', text: 'Unidentified aircraft, cut your speed and land immediately or you will be treated as hostile.' },
-        { gate: 9, who: 'Capt. Voss', text: 'I am not on this channel. But you are doing fine. Keep the nose down.' },
-        { gate: 18, who: 'Dax Keller', text: 'Core is transmitting. Whatever is on it, it is big. Silverbay is twenty out.' }
-      ]
-    };
-  },
-  outro: "The recovered archive points to executive approval of the software releases. An independent investigator receives the records."
-},
+  { id: 'm11', ch: 3, n: 'Blackout Raid', sky: 'night', plane: 2, par: 330,
+    brief: [
+      ['VOSS', 'Fort Cinder, near Crestfall. A canyon approach, five radar stations, and a squadron guarding them. We go in by night.'],
+      ['WRENCH', 'I have fitted flare lights to the canyon walls. If you see orange, that is a wall. Do not hit it.'],
+      ['VOSS', 'Destroy the stations to steal their encryption keys. Then get out the way you came in.']
+    ],
+    phases: [
+      (() => { const g = gpath([[11800, 1500, 440], [12600, 2300, 420], [13400, 1700, 400], [14200, 2400, 380], [14900, 2000, 360]], 400, 200);
+        return { text: 'Fly the canyon into Fort Cinder', start: { x: 10800, y: 1300, a: 0.1, alt: 450 }, gates: g,
+          walls: [wal(12000, 900, 12400, 1500, 600), wal(12900, 2900, 13200, 2300, 600), wal(13800, 1100, 14100, 1700, 600), wal(14500, 1500, 14700, 2400, 600)],
+          pylons: [pyl(12200, 2000, 60, 760), pyl(13000, 1500, 60, 760), pyl(13700, 2300, 60, 760)], time: 170,
+          radio: [{ at: 3, who: 'WRENCH', text: 'Orange flares are walls. Red caps are pylons. Mind the gap.' }, { gate: 3, who: 'VOSS', text: 'Almost there. Stations ahead, {cs}.' }] }; })(),
+      { text: 'Destroy the five radar stations', radars: rdr(15200, 2200, 1500, 5, .6, 14), waves: [{ at: 15, list: foes(4, { v: 610 }) }, { at: 60, list: foes(3, { v: 640 }) }], time: 280,
+        radio: [{ at: 15, who: 'VOSS', text: 'Fighters launching from the fort!' }, { low: 1, who: 'WRENCH', text: 'Hull critical!' }] },
+      { text: 'Break out and run for home', gates: wind(14800, 2800, 9300, 4200, 6, 200, 560, 420, 210), waves: [{ at: 3, list: foes(3, { v: 640 }) }], enemiesOptional: true, time: 150,
+        radio: [{ at: 2, who: 'VOSS', text: 'Fighters on your tail. Do not stop for them, just run for Vega City!' }] },
+      { text: 'Land at Vega City Intl', land: 'Vega City', time: 200 }
+    ],
+    debrief: [['VOSS', 'We got the keys. Decrypting now.'], ['WRENCH', 'Oh no. Oh no no no.'], ['VOSS', 'They call it Skyfall. An array that blanks every radar and radio in Aurelia. Tomorrow, at dawn.']] },
 
-{
-  id: 'ch08', n: 8, title: 'Silent Fleet', place: 'Silverbay Outlands',
-  tag: 'Radar strike & landing', mins: 6, sky: 'night', plane: 2,
-  brief: 'The codes point to a private strip in the Silverbay outlands. Four military-grade radar sites are guarding it — blind them, then get in close enough to confirm what is parked on that apron. You will have one pass before they scramble. Make it count, then land at Silverbay Regional with the evidence.',
-  comms: [
-    ['Dax Keller', 'Four radar sites. Take them out and the strip goes blind.'],
-    ['Capt. Voss', 'That is a military air-defence network. Somebody is very well funded.'],
-    ['Mira Chen · Dispatch', 'Whatever you find, bring proof back. Not a story. Proof.']
-  ],
-  intro: { k: 'CHAPTER EIGHT', t: 'Silent Fleet', s: 'SILVERBAY OUTLANDS · NIGHT RECON' },
-  build() {
-    const gates = stPath([
-      [-11800, 4200, 700], [-12600, 5000, 520], [-13300, 5700, 400], [-14200, 6400, 250], [-13700, 6400, 205]
-    ], 800);
-    return {
-      course: {
-        kind: 'obstacle', name: 'Silent Fleet', sky: 'night', gates, pylons: [], walls: [], targets: [],
-        start: { x: -11600, y: 4000, a: 0.72, alt: 720 },
-        goal: { timeLimit: 420, maxHits: -1, plane: 2, text: 'Destroy the radar sites, then land at Silverbay Regional.' }
-      },
-      radars: [
-        { dx: -300, dy: 900, hp: 6 }, { dx: 900, dy: 300, hp: 6 },
-        { dx: -1200, dy: 200, hp: 6 }, { dx: 200, dy: -700, hp: 6 }
-      ],
-      objectives: [
-        { id: 'radar', text: 'Destroy all four radar sites', kind: 'radar', n: 4 },
-        { id: 'route', text: 'Fly the recon corridor', kind: 'gates' },
-        { id: 'land', text: 'Land at Silverbay Regional with the evidence', kind: 'land' }
-      ],
-      dialogue: [
-        { t: 3, who: 'Dax Keller', text: 'Radar sites are hot. They will throw flak the moment you are inside their ring.' },
-        { t: 26, who: 'Capt. Voss', text: 'Hit them from above and keep moving. Do not orbit.' },
-        { on: 'radar', who: 'Mira Chen · Dispatch', text: 'Their scope just went dark. You have a window — get your eyes on that apron.' },
-        { on: 'gateDone', who: 'Dax Keller', text: 'I count thirty airframes. No cockpits. They are autonomous. Get out of there and land.' }
-      ]
-    };
-  },
-  outro: "The private strip holds a fleet of autonomous aircraft. Three groups are already airborne."
-},
+  // ------------------------------------------------------------------ CHAPTER 4
+  { id: 'm12', ch: 4, n: 'Fortress Approach', sky: 'night', plane: 2, par: 160,
+    brief: [
+      ['VOSS', 'The Skyfall array is in a fortress valley to the north. The only way in is a supersonic run past their interceptor squads.'],
+      ['ROOK', 'Boost gates give you a burst of speed. Chain them and you will outrun anything they have.'],
+      ['VOSS', 'Fly the Gauntlet, break the fortress defences, then thread the trench. Everything depends on you, {cs}.']
+    ],
+    phases: [
+      { text: 'Fly the supersonic gauntlet', start: { x: 0, y: 200, a: -1.5708, alt: 420 }, gates: GAU,
+        waves: [{ gate: 2, list: foes(3, { v: 640 }) }, { gate: 7, list: foes(3, { v: 650 }) }, { gate: 12, list: foes(3, { v: 660 }) }], enemiesOptional: true, time: 150,
+        radio: [{ at: 2, who: 'ROOK', text: 'Boost gates give you a speed burst. Chain them!' }, { gate: 7, who: 'VOSS', text: 'Do not stop. They cannot catch you at this speed.' }] },
+      { text: 'Destroy the fortress defences', radars: rdr(0, -28500, 1800, 6, .5, 14), waves: [{ at: 8, list: foes(4, { v: 640 }) }], time: 260,
+        radio: [{ at: 2, who: 'VOSS', text: 'Defences ahead. Break them open!' }] },
+      (() => { const g = wind(0, -29200, 0, -40200, 10, 200, 380, 380, 170), h = hazards(g, { walls: true });
+        return { text: 'Thread the fortress trench', gates: g, pylons: h.pylons, walls: h.walls, time: 170, radio: [{ at: 2, who: 'ROOK', text: 'Tight trench! Slow down if you have to, then punch it!' }] }; })()
+    ],
+    debrief: [['VOSS', 'You are through. But Raven is airborne, and he is coming for you.'], ['ROOK', 'Give him hell, {cs}.']] },
 
-{
-  id: 'ch09', n: 9, title: 'Three Cities', place: 'Port Aurora',
-  tag: 'City defence', mins: 6, sky: 'night', plane: 2,
-  brief: 'The first wave is over Port Aurora: six autonomous bombers, no crews, no orders to turn back. If they reach the towers the city loses everything. There is no time to evacuate and no time to argue. Get airborne and stop them.',
-  comms: [
-    ['Mira Chen · Dispatch', 'Six contacts. They are not answering any handshake.'],
-    ['Capt. Voss', 'You are the only armed aircraft in the sector. Make every pass count.'],
-    ['Port Aurora Control', 'We are clearing the airspace. Everything else is going around. Please hurry.']
-  ],
-  intro: { k: 'CHAPTER NINE', t: 'Three Cities', s: 'PORT AURORA · INTERCEPT' },
-  build() {
-    return {
-      course: {
-        kind: 'obstacle', name: 'Three Cities', sky: 'night', gates: [], pylons: [], walls: [], targets: [],
-        start: { x: -7200, y: -600, a: -1.57, alt: 800 },
-        goal: { timeLimit: 210, maxHits: -1, plane: 2, text: 'Destroy all six bombers before they reach the city.' }
-      },
-      objectives: [{ id: 'kill', text: 'Destroy all six autonomous bombers', kind: 'kill', n: 6 }],
-      enemies: [
-        { dx: 1400, dy: -2600, hp: 3, v: 640, ace: false, cool: 1.5, name: 'Bomber 1' },
-        { dx: -1100, dy: -3100, hp: 3, v: 635, ace: false, cool: 1.5, name: 'Bomber 2' },
-        { dx: 2600, dy: -3600, hp: 3, v: 645, ace: false, cool: 1.4, name: 'Bomber 3' },
-        { dx: -2400, dy: -2200, hp: 4, v: 630, ace: true, cool: 1.3, name: 'Bomber 4' },
-        { dx: 300, dy: -4400, hp: 3, v: 640, ace: false, cool: 1.5, name: 'Bomber 5' },
-        { dx: 3400, dy: -2000, hp: 4, v: 650, ace: true, cool: 1.25, name: 'Bomber 6' }
-      ],
-      dialogue: [
-        { t: 3, who: 'Mira Chen · Dispatch', text: 'They are flying straight lines. No evasion. They are not expecting a fighter.' },
-        { t: 30, who: 'Capt. Voss', text: 'Three down. Do not get comfortable — the last two are carrying something heavy.' },
-        { on: 'kill', who: 'Port Aurora Control', text: 'All contacts destroyed. The city is clear. Meridian, we owe you everything.' }
-      ]
-    };
-  },
-  outro: "Port Aurora is safe, while Vega City and New Solis face damage. The next transmission leads the crew to Northwatch."
-},
+  { id: 'm13', ch: 4, n: 'Raven', sky: 'sunset', plane: 0, par: 220,
+    brief: [
+      ['RAVEN', 'So you are the pilot who ruined my radar. I am impressed. And annoyed.'],
+      ['VOSS', 'That is Raven, the Syndicate commander. He has never lost a duel. Do not fall for his tricks, {cs}.'],
+      ['ROOK', 'Stay low, stay behind him, stay alive.']
+    ],
+    phases: [
+      { text: "Defeat Raven's escorts", start: { x: 0, y: -26000, a: 1.5708, alt: 500 }, waves: [{ at: 1, list: [{ hp: 14, v: 660, ace: true }, { hp: 14, v: 660, ace: true }].concat(foes(2, { v: 620 })) }], time: 190,
+        radio: [{ at: 2, who: 'RAVEN', text: 'Two of my best against one little pilot. Hardly fair.' }, { kills: 2, who: 'RAVEN', text: 'Not bad. Not good enough.' }] },
+      { text: 'Duel with Raven', waves: [{ at: 1, list: [{ hp: 50, v: 740, ace: true, boss: true, name: 'Raven' }] }, { at: 45, list: foes(2, { hp: 9, v: 680, ace: true }) }], time: 320,
+        radio: [{ at: 2, who: 'RAVEN', text: 'Just you and me.' }, { at: 45, who: 'RAVEN', text: 'Come out, wingmen.' }, { at: 70, who: 'ROOK', text: 'Hull support coming through. Hang in there, {cs}!', heal: 30 }, { low: 1, who: 'ROOK', text: 'Pull up! Pull up! He is on your tail!' }] }
+    ],
+    debrief: [['RAVEN', 'Impossible... You... you win. This time.'], ['VOSS', 'Raven is down and ejected. Skyfall is still charging, {cs}. One more run.'], ['ROOK', 'Go finish it.']] },
 
-{
-  id: 'ch10', n: 10, title: 'Last Light', place: 'Northwatch Storm',
-  tag: 'Final mission', mins: 8, sky: 'night', plane: 2,
-  brief: 'The launch orders are coming from a command aircraft holding station inside the Northwatch storm. Reef, escorts, control nodes — it is a flying fortress and it is already transmitting the next wave. Fly into the storm, cut the head off the operation, and end this. Everything Meridian has left is behind you.',
-  comms: [
-    ['Capt. Voss', 'I am flying with you. Not officially. Try to keep up.'],
-    ['Dax Keller', 'Warden is in there. That is the aircraft running the whole thing.'],
-    ['Mira Chen · Dispatch', 'If that transmission completes, three more cities go dark. Stop it.']
-  ],
-  intro: { k: 'FINAL CHAPTER', t: 'Last Light', s: 'NORTHWATCH STORM · END OF THE LINE' },
-  build() {
-    let gates = [];
-    gates = gates.concat(stZig(-5200, -11200, -3000, -12800, 12, 300, 620, 520));
-    gates = gates.concat(stZig(-3000, -12800, -6400, -14000, 12, 280, 520, 600));
-    const targets = [];
-    for (let i = 0; i < 4; i++) {
-      const a = i / 4 * 6.283185;
-      targets.push({ x: -4600 + Math.cos(a) * 1300, y: -13100 + Math.sin(a) * 1100, alt: 520 + (i % 2) * 120 });
-    }
-    return {
-      course: {
-        kind: 'obstacle', name: 'Last Light', sky: 'night', gates, pylons: [], walls: [], targets,
-        start: { x: -5200, y: -10900, a: -1.4, alt: 680 },
-        goal: { timeLimit: 520, maxHits: -1, plane: 2, text: 'Reach Warden, destroy the escorts and the control nodes.' }
-      },
-      objectives: [
-        { id: 'route', text: 'Fly the storm corridor to Warden', kind: 'gates' },
-        { id: 'kill', text: 'Destroy the six escort fighters', kind: 'kill', n: 6 },
-        { id: 'cores', text: 'Destroy the four flight-control nodes', kind: 'targets', n: 4 }
-      ],
-      enemies: [
-        { dx: 900, dy: -1400, hp: 4, v: 700, ace: true, cool: 1.15, name: 'Escort 1' },
-        { dx: -1500, dy: -1800, hp: 4, v: 690, ace: true, cool: 1.2, name: 'Escort 2' },
-        { dx: 2200, dy: -2600, hp: 5, v: 710, ace: true, cool: 1.1, name: 'Escort 3' },
-        { dx: -2400, dy: -3200, hp: 4, v: 700, ace: false, cool: 1.35, name: 'Escort 4' },
-        { dx: 300, dy: -4000, hp: 5, v: 705, ace: true, cool: 1.15, name: 'Escort 5' },
-        { dx: 1600, dy: -4600, hp: 4, v: 695, ace: false, cool: 1.3, name: 'Escort 6' }
-      ],
-      dialogue: [
-        { t: 3, who: 'Capt. Voss', text: 'Storm cell is dense. Fly the corridor or you will lose the target entirely.' },
-        { t: 34, who: 'Dax Keller', text: 'Escorts launching. I will keep them busy — you go for the command ship.' },
-        { gate: 14, who: 'Mira Chen · Dispatch', text: 'Warden is transmitting. You have minutes, not hours.' },
-        { on: 'kill', who: 'Capt. Voss', text: 'Escorts are down. Four control nodes left on the hull. Put them out.' },
-        { on: 'gateDone', who: 'Warden', text: 'You are persistent, Meridian. It will not matter.' }
-      ]
-    };
-  },
-  outro: "The transmission ends and the investigation receives the final record. Six months later, you pass the lessons of your first flight to a new class."
-}
-
+  { id: 'm14', ch: 4, n: 'Skyfall', sky: 'day', plane: 2, par: 380,
+    brief: [
+      ['VOSS', 'Dawn is minutes away. The Skyfall array is a ring of eight radar towers around its core. Destroy them all or every aircraft in Aurelia goes blind.'],
+      ['SPARROW', 'I am on your wing again. Do not do anything stupid, {cs}.'],
+      ['ROOK', 'You are not alone. We are all flying with you.'],
+      ['VOSS', 'This is it. Good luck, {cs}.']
+    ],
+    phases: [
+      { text: 'Destroy the eight Skyfall towers', start: { x: 0, y: -9000, a: 1.5708, alt: 650 }, radars: rdr(0, -12500, 2700, 8, .1, 14), time: 300,
+        radio: [{ at: 2, who: 'SPARROW', text: 'Flak is heavy! Use your speed!' }, { low: 1, who: 'WRENCH', text: 'Hull critical, {cs}! Keep moving!' }] },
+      { text: 'Beat back the last defenders', waves: [{ at: 1, list: foes(4, { v: 650 }) }, { at: 25, list: [{ hp: 18, v: 700, ace: true }, { hp: 18, v: 710, ace: true }] }, { at: 55, list: foes(2, { v: 660 }) }], time: 240,
+        radio: [{ at: 2, who: 'VOSS', text: 'Their last squadron is scrambling. Hold the line.' }, { at: 30, who: 'WRENCH', text: 'Remote repair link up. Hull patched through, {cs}!', heal: 30 }] },
+      { text: 'Run the collapsing array', gates: gpath([[0, -14000, 500], [450, -15800, 450], [-400, -17500, 420], [400, -19200, 400], [0, -20800, 380], [450, -22400, 400], [-400, -24000, 420], [0, -25600, 450]], 450, 220), time: 130,
+        radio: [{ at: 1, who: 'VOSS', text: 'The array is overloading. Get out of there!' }] },
+      { text: 'Land at Redstone AFB', land: 'Redstone', time: 260,
+        radio: [{ at: 1, who: 'TOWER', text: 'Redstone Tower: all channels are clear. Bring her home, {cs}.' }] }
+    ],
+    debrief: [['VOSS', 'Dawn over Aurelia. Every radio, every radar, every aircraft is online. You did it, {cs}.'], ['ROOK', 'Fine. You are the best pilot in the Wing. I said it. Do not make me say it twice.'], ['SPARROW', 'Dinner is on me. All of us. Tonight.'], ['NARR', 'And so the Contrail Wing flies on. Fourteen cities, ten runways, one open sky. The end.']] }
 ];
 
 // ==========================================================
-// SAVE / LOAD — cloud (Supabase via /api/story) + local fallback
+// STORY MODE runtime: phases, objectives, radio, checkpoints
 // ==========================================================
-function stNewData(name) {
-  return {
-    name: String(name || 'Commander').slice(0, 18), chapter: 0, done: [], best: {},
-    plane: pi, stats: { flights: 0, crashes: 0 }, created: Date.now(), updated: Date.now(), resume: null
-  };
+const Xs = { save: null, slot: 0, idx: 0, m: null, ph: null, pidx: 0, pt: 0, mt: 0, mtStart: 0, kills: 0, pk: 0, enSeen: 0, snap: null,
+  waves: [], rq: [], radioLeft: 0, radioList: [], landT: 0, tookOff: false, raceDone: false, wrongHint: 0, cloud: '', dialog: null, lastCount: 0 };
+let radioTimer = 0;
+const XsT = s => String(s).replace(/\{cs\}/g, Xs.save ? Xs.save.callsign : 'Pilot');
+const XsDiff = () => XS_DIFF[(Xs.save && Xs.save.diff) || 1];
+
+function XsRadio(who, text) {
+  Xs.rq.push({ who, text: XsT(text) });
 }
-function stLocalAll() {
-  const a = ld(ST_LOCAL_KEY, null), out = [null, null, null];
-  if (Array.isArray(a)) for (let i = 0; i < ST_SLOTS; i++) out[i] = a[i] || null;
+function XsRadioStep(dt) {
+  Xs.radioLeft -= dt;
+  if (Xs.radioLeft > 0) return;
+  const el = $('#radio');
+  if (!Xs.rq.length) { el.style.display = 'none'; return; }
+  const r = Xs.rq.shift(), w = XS_WHO[r.who] || XS_WHO.TOWER;
+  el.innerHTML = '<b style="color:' + w.c + '">' + esc(w.n) + ':</b> ' + esc(r.text);
+  el.style.display = 'block';
+  Xs.radioLeft = 2.6 + r.text.length * .05;
+}
+function XsRadioClear() { Xs.rq = []; Xs.radioLeft = 0; const el = $('#radio'); if (el) el.style.display = 'none'; }
+
+function XsSnap() { return { x: me.x, y: me.y, a: me.a, alt: me.alt, v: me.v, onGround: !!me.onGround }; }
+function XsPlace(s) {
+  me.x = s.x; me.y = s.y; me.a = s.a;
+  if (s.onGround) { me.onGround = true; me.alt = 0; me.v = 0; }
+  else { me.onGround = false; me.alt = Math.max(s.alt || ALT, floorAt(s.x, s.y) + 40); me.v = s.v != null ? Math.max(s.v, me.pl.max * .5) : me.pl.max * .6; }
+  me.climb = 0; me.boostTimer = 0; me.tr = [];
+  cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
+}
+
+function XsLoadPhase(pidx, resume) {
+  const m = Xs.m, ph = m.phases[pidx], dm = XsDiff();
+  Xs.pidx = pidx; Xs.ph = ph; Xs.pt = 0; Xs.landT = 0; Xs.tookOff = false; Xs.raceDone = false; Xs.wrongHint = 0; Xs.pk = 0; Xs.enSeen = 0;
+  racers = [me]; en = []; bl = []; balloons = []; radars = []; boostPads = [];
+  const isRace = !!ph.race;
+  course = (ph.gates || []).map(q => ({ x: q.x, y: q.y, rad: q.rad || 190, boost: q.boost, alt: Math.max(isRace ? ALT : (q.alt || ALT), floorAt(q.x, q.y) + 70), alt3d: !isRace }));
+  LAPS = ph.laps || 1;
+  obst = [];
+  for (const p of (ph.pylons || [])) obst.push({ k: 'p', x: p.x, y: p.y, r: p.r, h: p.h });
+  for (const w of (ph.walls || [])) obst.push({ k: 'w', x1: w.x1, y1: w.y1, x2: w.x2, y2: w.y2, h: w.h });
+  balloons = (ph.targets || []).map((q, i) => ({ x: q.x, y: q.y, alt: Math.max(q.alt, floorAt(q.x, q.y) + 60), r: 72, col: TARGET_COLS[i % 5], bob: i * 1.3 }));
+  radars = (ph.radars || []).map(r => ({ x: r.x, y: r.y, hp: r.hp || 8, maxHp: r.hp || 8, cool: 1.5 + Math.random() * 2, rot: Math.random() * 6.283 }));
+  Xs.waves = (ph.waves || []).map(w => Object.assign({ done: false }, w));
+  Xs.enemiesNeeded = !ph.enemiesOptional && Xs.waves.length > 0;
+  XC.hasTargets = balloons.length > 0 || radars.length > 0 || Xs.waves.length > 0;
+  XC.targetsTotal = 0;
+  XC.cd.loop = !!ph.loop;
+  me.next = 0; me.lap = 0; me.fin = 0; me.gatesDone = !course.length; me.pen = 0;
+  // placement + checkpoint
+  if (ph.start) XsPlace(ph.start);
+  else if (resume && Xs.snap) XsPlace(Xs.snap);
+  if (!resume) Xs.snap = XsSnap();
+  if (resume) me.hp = 100;
+  if (ph.takeoff || ph.land) Xs.airfield = afAt(ph.takeoff || ph.land);
+  // AI rivals
+  if (ph.ai) {
+    ph.ai.forEach((spec, i) => {
+      const slot = i + 1, o = (slot % 3 - 1) * 130, b = -Math.floor(slot / 3) * 170 - 40;
+      const r = mkr(slot, PL[spec.plane || 0], COL[i % 5], spec.name || NM[i], 1, 0);
+      r.x = me.x - Math.sin(me.a) * o + Math.cos(me.a) * b; r.y = me.y + Math.cos(me.a) * o + Math.sin(me.a) * b;
+      r.a = me.a; r.alt = me.alt; r.v = 0; r.smart = true; r.lvl = spec.lvl == null ? 1 : spec.lvl; r.skill = AI_LEVELS[r.lvl].speed * (.97 + Math.random() * .06); r.pen = 0; r.tr = [];
+      racers.push(r);
+    });
+  }
+  // radio script
+  Xs.radioList = (ph.radio || []).map(r => Object.assign({ fired: false }, r));
+  XsRadioClear();
+  Xs.left = ph.time ? ph.time * dm.time : 0;
+  $('#fire').style.display = XC.hasTargets ? '' : 'none'; syncFireBtn();
+  XsEnemyCount();
+  if (isRace || ph.start) { state = 'count'; cd_set(isRace ? 3.99 : 2.6); }
+  else state = 'run';
+  msg(ph.text.toUpperCase(), 2600, 'Phase ' + (pidx + 1) + ' of ' + m.phases.length);
+}
+function XsEnemyCount() { Xs.enSeen = en.length; }
+
+function XsSpawn(list) {
+  list.forEach((s, i) => {
+    const a = Math.random() * 6.283, d = (s.dist || 1800) + i * 140;
+    en.push({
+      x: me.x + Math.cos(a) * d, y: me.y + Math.sin(a) * d, a: a + Math.PI, v: s.v || 560, hp: s.hp || 3, maxHp: s.hp || 3,
+      cool: 1 + Math.random() * 2, tr: [], alt: me.alt == null ? ALT : me.alt, ace: !!s.ace, boss: !!s.boss, name: s.name, evade: Math.random() * 6.28
+    });
+  });
+  msg(list.some(s => s.boss) ? 'BOSS INBOUND' : 'HOSTILES INBOUND', 1400, list.length + (list.length === 1 ? ' contact' : ' contacts'));
+}
+
+function XsStart(idx, slot) {
+  const m = XS_MISSIONS[idx];
+  Xs.idx = idx; Xs.m = m; Xs.mt = 0; Xs.mtStart = 0; Xs.kills = 0;
+  mode = 'course'; misIdx = 0;
+  clearEntities();
+  t = 0; score = 0; wave = 0; wt = 0; serviceCooldown = 0;
+  const cdat = Xnorm({ kind: 'obstacle', name: m.n, sky: m.sky, gates: [], goal: {} });
+  XC.cd = cdat; XC.opt = { story: true, back: () => XsBackToHub() }; XC.hits = 0; XC.done = false; XC.netT = 0; XC.hasTargets = false; XC.targetsTotal = 0; XC.story = Xs;
+  $('#tc').style.display = touch ? 'flex' : 'none';
+  $('#freebar').style.display = 'none'; $('#pause-free').style.display = 'none'; $('#enext').style.display = 'none'; $('#pvp-board').style.display = 'none';
+  msg('');
+  applySky(m.sky);
+  const pl = PL[m.plane];
+  me = mkr(0, pl, pl.col, 'You', 0, 0);
+  me.pen = 0; me.gatesDone = false;
+  racers = [me];
+  Xs.save.stats.flights++;
+  XsLoadPhase(0, false);
+  if (state !== 'count') { state = 'count'; cd_set(3.99); }
+  cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
+  setZoom(1, true);
+  show('hud');
+}
+function XsRetry(restartAll) {
+  if (restartAll) { XsStart(Xs.idx); return; }
+  Xs.mt = Xs.mtStart; Xs.kills = Xs.killsStart || 0;
+  XsLoadPhase(Xs.pidx, true);
+  if (state !== 'count') { state = 'count'; cd_set(2.6); }
+  show('hud');
+}
+
+// ---- per-frame story logic (called from XupdCourse while the clock runs)
+function XsStep(dt) {
+  const ph = Xs.ph, dm = XsDiff();
+  Xs.pt += dt; Xs.mt += dt; Xs.save.playMs += dt * 1000;
+  XsRadioStep(dt);
+  // kills
+  const lost = Xs.enSeen - en.length;
+  if (lost > 0) { Xs.kills += lost; Xs.pk += lost; }
+  // waves
+  for (const w of Xs.waves) {
+    if (w.done) continue;
+    if ((w.at != null && Xs.pt >= w.at) || (w.gate != null && me.next >= w.gate && !(w.gate === 0 && me.next === 0 && Xs.pt < .5))) { w.done = true; XsSpawn(w.list); }
+  }
+  Xs.enSeen = en.length;
+  // radio script
+  for (const r of Xs.radioList) {
+    if (r.fired) continue;
+    if ((r.at != null && Xs.pt >= r.at) || (r.gate != null && me.next >= r.gate) || (r.kills != null && Xs.pk >= r.kills && r.kills > 0) || (r.low && me.hp < 38)) { r.fired = true; XsRadio(r.who, r.text); if (r.heal) { me.hp = Math.min(100, me.hp + r.heal); msg('HULL +' + r.heal + '%', 1200, 'Repair link'); } }
+  }
+  // fail checks
+  if (me.hp <= 0) { XsFail('AIRCRAFT LOST', 'Your hull was destroyed.'); return; }
+  if (Xs.left > 0) { Xs.left -= dt; if (Xs.left <= 0) { XsFail('TIME EXPIRED', 'The objective was not completed in time.'); return; } }
+  // objective progress
+  let ok = true;
+  if (ph.takeoff) { if (me.onGround) { ok = false; } else if (me.alt < 110 && !Xs.tookOff) ok = false; else Xs.tookOff = true; if (!Xs.tookOff) ok = false; }
+  if (course.length && !me.gatesDone) ok = false;
+  if (balloons.length) ok = false;
+  if (radars.length) ok = false;
+  if (Xs.enemiesNeeded && (en.length || Xs.waves.some(w => !w.done))) ok = false;
+  if (ph.ai && me.gatesDone && !Xs.raceDone) {
+    Xs.raceDone = true;
+    const place = 1 + racers.filter(r => r !== me && r.fin && r.fin < t + .001).length;
+    if (place > (ph.place || 1)) { XsFail(ordinal(place) + ' PLACE', 'You needed to finish in the top ' + (ph.place || 1) + '.'); return; }
+    msg(place === 1 ? '1st PLACE!' : ordinal(place) + ' PLACE', 1800);
+  }
+  if (ph.ai && !Xs.raceDone) ok = false;
+  if (ph.land) {
+    const rw = runwayAt(me.x, me.y), af = AIRFIELDS[Xs.airfield.i];
+    if (me.onGround && rw && rw.af === af) { if (me.v < 60) Xs.landT += dt; else Xs.landT = 0; }
+    else {
+      Xs.landT = 0;
+      if (me.onGround && rw && rw.af !== af && !Xs.wrongHint) { Xs.wrongHint = 1; msg('WRONG AIRFIELD', 2200, 'Find ' + af.n + ' (follow the arrow)'); }
+    }
+    if (Xs.landT < 1.1) ok = false;
+  }
+  if (ok) XsPhaseDone();
+}
+function XsPhaseDone() {
+  const m = Xs.m;
+  if (Xs.pidx >= m.phases.length - 1) { XsMissionComplete(); return; }
+  const healed = me.hp < 100;
+  me.hp = Math.min(100, me.hp + 35);
+  Xs.mtStart = Xs.mt; Xs.killsStart = Xs.kills;
+  XsLoadPhase(Xs.pidx + 1, false);
+  msg('OBJECTIVE COMPLETE', 1500, healed ? 'Hull repaired · next: ' + Xs.ph.text : 'Next: ' + Xs.ph.text);
+}
+function XsFail(title, why) {
+  if (state === 'done') return;
+  state = 'done'; XC.done = true; msg('');
+  if (me.hp <= 0) boom(me.x, me.y, true);
+  Xs.save.stats.deaths++;
+  XsRadioClear(); $('#radio').style.display = 'none';
+  $('#sf-title').textContent = title;
+  $('#sf-why').textContent = why;
+  $('#sf-phase').textContent = 'Checkpoint: ' + Xs.ph.text;
+  show('hud', 'sfail');
+}
+function XsMissionComplete() {
+  if (state === 'done') return;
+  state = 'done'; XC.done = true; msg('');
+  const m = Xs.m, sv_ = Xs.save, dm = XsDiff();
+  const hull = Math.max(0, Math.round(me.hp));
+  const parOK = Xs.mt <= m.par * dm.time, hullOK = hull >= 50;
+  const stars = 1 + (hullOK ? 1 : 0) + (parOK ? 1 : 0);
+  const rec = sv_.done[m.id] || { stars: 0, best: 0, plays: 0 };
+  rec.stars = Math.max(rec.stars, stars);
+  rec.best = rec.best ? Math.min(rec.best, +Xs.mt.toFixed(1)) : +Xs.mt.toFixed(1);
+  rec.plays++;
+  sv_.done[m.id] = rec;
+  sv_.unlocked = Math.max(sv_.unlocked, Math.min(XS_MISSIONS.length - 1, Xs.idx + 1));
+  sv_.stats.kills += Xs.kills;
+  if (Xs.idx === XS_MISSIONS.length - 1) sv_.ended = true;
+  XsRadioClear(); $('#radio').style.display = 'none';
+  XsSave();
+  Xs.result = { stars, hull, hullOK, parOK, time: Xs.mt, par: m.par * dm.time, kills: Xs.kills };
+  XsShowDebrief();
+}
+
+// HUD + arrows ------------------------------------------------------------
+function XsObjText() {
+  const ph = Xs.ph, bits = [];
+  if (ph.takeoff && !Xs.tookOff) bits.push('TAKE OFF · HOLD THROTTLE, THEN Q TO CLIMB');
+  if (course.length && !me.gatesDone) bits.push('GATES ' + (me.lap * course.length + me.next) + '/' + (course.length * LAPS));
+  if (balloons.length) bits.push('🎯 ' + balloons.length + ' TARGETS');
+  if (radars.length) bits.push('📡 ' + radars.length + ' TOWERS');
+  const boss = en.find(e => e.boss);
+  if (boss) bits.push(boss.name.toUpperCase() + ' ' + '▮'.repeat(Math.max(0, Math.ceil(boss.hp / boss.maxHp * 8))) + '▯'.repeat(8 - Math.max(0, Math.ceil(boss.hp / boss.maxHp * 8))));
+  else if (en.length) bits.push('✈ ' + en.length + ' HOSTILE' + (en.length > 1 ? 'S' : ''));
+  if (ph.land && Xs.landT < 1.1 && !(ph.takeoff && !Xs.tookOff)) {
+    const d = Math.hypot(Xs.airfield.x - me.x, Xs.airfield.y - me.y);
+    bits.push('🛬 LAND AT ' + Xs.airfield.n.toUpperCase() + ' · ' + (d / 1000).toFixed(1) + ' KM');
+  }
+  if (ph.ai && racers.length > 1) bits.push('POSITION ' + Xrank() + '/' + racers.length);
+  return bits.join('  ·  ');
+}
+function XsHud() {
+  const kmh = Math.round(me.v * 1.45), alt = Math.round(me.alt == null ? ALT : me.alt);
+  $('#h1').textContent = 'M' + (Xs.idx + 1) + ' · ' + Xs.m.n.toUpperCase();
+  $('#h2').textContent = kmh + ' KM/H · ALT ' + alt + (Xs.ph.ai ? '' : '');
+  const left = Xs.left > 0 ? Math.max(0, Math.ceil(Xs.left)) : 0;
+  $('#h3').textContent = 'HULL ' + Math.max(0, Math.ceil(me.hp)) + '%' + (left ? ' · ⏱ ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') : '');
+  $('#h3').style.color = (me.hp < 35 || (left && left < 15)) ? '#ef476f' : '';
+  $('#objbar').textContent = XsObjText();
+}
+function XsArrows() {
+  if (!me || state === 'done') return;
+  const ph = Xs.ph, near = arr => arr.slice().sort((a, b) => Math.hypot(a.x - me.x, a.y - me.y) - Math.hypot(b.x - me.x, b.y - me.y));
+  if (course.length && !me.gatesDone && course[me.next]) arrow3(course[me.next].x, course[me.next].y, '#ffd166');
+  near(balloons).slice(0, 3).forEach(b => arrow3(b.x, b.y, b.col));
+  near(radars).slice(0, 2).forEach(r => arrow3(r.x, r.y, '#4cc9f0'));
+  near(en).slice(0, 2).forEach(e => arrow3(e.x, e.y, e.boss ? '#ff3b6b' : '#ff6b6b'));
+  if ((ph.land || (ph.takeoff && !Xs.tookOff)) && Xs.airfield) arrow3(Xs.airfield.x, Xs.airfield.y, '#06d6a0');
+}
+
+// ==========================================================
+// STORY MODE: save slots, hub, dialogue screens, cloud sync
+// ==========================================================
+const XS_KEY = s => 'ct_story_' + s;
+function XsLoad(slot) { const d = ld(XS_KEY(slot), null); return d && d.v === 1 ? d : null; }
+function XsNewSave(slot, callsign, diff) {
+  const n = Date.now();
+  return { v: 1, slot, callsign, diff, created: n, updated: n, playMs: 0, done: {}, unlocked: 0, stats: { kills: 0, deaths: 0, flights: 0 }, ended: false };
+}
+// Accept only well-formed save data (used for imports and cloud copies)
+function XsCleanSave(d, slot) {
+  if (!d || typeof d !== 'object' || d.v !== 1) return null;
+  const num = (v, lo, hi, def) => Number.isFinite(+v) ? Math.max(lo, Math.min(hi, +v)) : def;
+  const out = XsNewSave(slot, XS_CALLSIGNS.includes(d.callsign) ? d.callsign : 'Comet', num(d.diff, 0, 2, 1) | 0);
+  out.created = num(d.created, 0, 4e12, out.created); out.updated = num(d.updated, 0, 4e12, out.updated);
+  out.playMs = num(d.playMs, 0, 1e9, 0);
+  out.unlocked = num(d.unlocked, 0, XS_MISSIONS.length - 1, 0) | 0;
+  out.ended = !!d.ended;
+  for (const m of XS_MISSIONS) {
+    const r = d.done && d.done[m.id];
+    if (r) out.done[m.id] = { stars: num(r.stars, 0, 3, 1) | 0, best: num(r.best, 0, 99999, 0), plays: num(r.plays, 0, 9999, 1) | 0 };
+  }
+  const st = d.stats || {};
+  out.stats = { kills: num(st.kills, 0, 1e6, 0) | 0, deaths: num(st.deaths, 0, 1e6, 0) | 0, flights: num(st.flights, 0, 1e6, 0) | 0 };
   return out;
 }
-function stSetLocal(slot, rec) {
-  const a = stLocalAll();
-  a[slot] = rec;
-  sv(ST_LOCAL_KEY, a);
+function XsSave() {
+  const s = Xs.save; if (!s) return;
+  s.updated = Date.now();
+  sv(XS_KEY(s.slot), s);
 }
-function stPct(d) { return (d && d.done) ? Math.round(d.done.length / ST_CH.length * 100) : 0; }
-function stUnlocked(d, i) { return i === 0 || (d && d.done && d.done.indexOf(i - 1) >= 0); }
-function stLatestSlot() {
-  let best = -1, bt = 0;
-  for (let i = 0; i < ST_SLOTS; i++) {
-    const r = ST.saves[i];
-    if (r && (r.updated || 0) > bt) { bt = r.updated || 0; best = i; }
-  }
-  return best;
-}
-function stCurRec() {
-  if (ST.slot >= 0 && ST.saves[ST.slot]) return ST.saves[ST.slot];
-  const l = stLatestSlot();
-  return l >= 0 ? ST.saves[l] : null;
-}
-function stSync() {
-  if (ST.slot < 0 || !ST.saves[ST.slot]) {
-    const l = stLatestSlot();
-    if (l >= 0) ST.slot = l;
-  }
-  if (ST.slot >= 0 && ST.saves[ST.slot]) ST.data = ST.saves[ST.slot].data;
-  return !!ST.data;
-}
+async function XsCloudSync() { Xs.cloud = 'local'; }
+const XsFmtPlay = ms => { if (ms < 60000) return Math.round(ms / 1000) + ' s'; const m = Math.floor(ms / 60000); return m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : m + ' min'; };
+const XsStarsOf = s => Object.values(s.done).reduce((a, r) => a + r.stars, 0);
+const XsDoneOf = s => Object.keys(s.done).length;
 
-function stCloudNote() {
-  if (ST.cloud) return 'Cloud saves active · ' + (XA.user ? XA.user.username : '');
-  if (!XA.user) return 'Guest mode — progress saves to this browser only. Log in for cloud saves across devices.';
-  return ST.cloudErr ? 'Cloud unavailable (' + ST.cloudErr + '). Saving to this browser instead.' : 'Saving to this browser.';
+// ---------------- screens ----------------
+// Story Mode is locked behind the developer password
+function XsUnlocked() {
+  const t = ld('ct_unlock', null);
+  if (!t) return false;
+  try { const p = JSON.parse(atob(String(t).split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))); return p.s === 'story' && p.e > Date.now(); } catch (e) { return false; }
 }
-
-async function stFetch() {
-  if (XA.token && XA.user) {
-    try {
-      const r = await Xapi('/story');
-      const out = [null, null, null];
-      (r.saves || []).forEach(s => {
-        const i = (s.slot | 0) - 1;
-        if (i < 0 || i >= ST_SLOTS) return;
-        const d = s.data || {};
-        out[i] = { slot: i, name: String(s.name || d.name || 'Pilot'), data: d, updated: Date.parse(s.updated_at || '') || Date.now() };
-      });
-      ST.saves = out; ST.cloud = true; ST.cloudErr = '';
-      return;
-    } catch (e) {
-      ST.cloud = false;
-      ST.cloudErr = e && e.message ? e.message : 'request failed';
-    }
-  } else {
-    ST.cloud = false;
-    ST.cloudErr = '';
-  }
-  ST.saves = stLocalAll();
+function XsShowLock() {
+  XsPanel('lock');
+  $('#st-lockmsg').textContent = '';
+  $('#st-pw').value = '';
 }
-
-async function stStore(slot, rec, quiet) {
-  rec.updated = Date.now();
-  rec.name = String(rec.name || (rec.data && rec.data.name) || 'Pilot').slice(0, 18);
-  rec.data.name = rec.name;
-  rec.data.updated = rec.updated;
-  rec.slot = slot;
-  ST.saves[slot] = rec;
-  ST.slot = slot;
-  stSetLocal(slot, rec);
-  if (ST.cloud && XA.token) {
-    try {
-      await Xapi('/story/' + (slot + 1), 'PUT', { name: rec.name, data: rec.data });
-      ST.cloudErr = '';
-      return 'Saved to cloud';
-    } catch (e) {
-      ST.cloudErr = e && e.message ? e.message : 'save failed';
-      return 'Cloud save failed — kept a copy in this browser';
-    }
-  }
-  return 'Saved to this browser';
-}
-
-async function stDeleteSlot(slot) {
-  ST.saves[slot] = null;
-  stSetLocal(slot, null);
-  if (ST.slot === slot) { ST.slot = -1; ST.data = null; }
-  if (ST.cloud && XA.token) { try { await Xapi('/story/' + (slot + 1), 'DELETE'); } catch (e) {} }
-}
-
-// ==========================================================
-// UI
-// ==========================================================
-function StoryModeTag() {
+async function XsTryUnlock() {
+  const pw = $('#st-pw').value, el = $('#st-lockmsg');
+  if (!pw) return;
+  el.style.color = '#4cc9f0'; el.textContent = 'Checking…';
   try {
-    const r = stLatestSlot() >= 0 ? ST.saves[stLatestSlot()] : null;
-    if (!r) return '10 chapters · Campaign · Cloud saves';
-    return 'Chapter ' + Math.min(ST_CH.length, (r.data && r.data.chapter != null ? r.data.chapter : 0) + 1) + ' of ' + ST_CH.length + ' · ' + stPct(r.data) + '% complete';
-  } catch (e) { return '10 chapters · Campaign'; }
+    const r = await Xapi('/dev/unlock', 'POST', { devPassword: pw });
+    sv('ct_unlock', r.unlock);
+      XopenStory();
+  } catch (e) { el.style.color = '#ef476f'; el.textContent = e.message; }
 }
-
-async function StoryOpenHub() {
+function XsPanel(name) {
+  ['slots', 'new', 'hub', 'lock'].forEach(p => { $('#st-' + p).style.display = p === name ? '' : 'none'; });
+  $('#st-back').style.display = (name === 'slots' || name === 'lock') ? '' : 'none';
+  Xs.panel = name;
+}
+async function XopenStory() {
   show('story');
-  await stFetch();
-  ST.loaded = true;
-  stSync();
-  stRenderHub();
+  $('#st-msg').textContent = '';
+  if (!XsUnlocked()) { if (ld('ct_unlock', null)) { try { localStorage.removeItem('ct_unlock'); } catch (e) {} } XsShowLock(); return; }
+  try {   // double-check with the server so an expired or forged unlock code is refused
+    const r = await Xapi('/dev/status');
+    if (!r.unlocked) { try { localStorage.removeItem('ct_unlock'); } catch (e) {} XsShowLock(); return; }
+  } catch (e) {}
+  XsPanel('slots'); XsRenderSlots();
+
 }
-
-function stRenderHub() {
-  const rec = stCurRec();
-  const d = rec ? rec.data : null;
-  const pct = stPct(d);
-  $('#st-prog-i').style.width = pct + '%';
-  $('#st-prog-l').textContent = pct + '% COMPLETE';
-  $('#st-tagline').textContent = rec
-    ? (rec.name + ' · Chapter ' + Math.min(ST_CH.length, (d.chapter || 0) + 1) + ' of ' + ST_CH.length + ' · ' + (d.done || []).length + ' cleared')
-    : 'A rookie pilot. A stolen fleet. Ten flights to stop a war.';
-
-  $('#st-continue').textContent = rec ? 'CONTINUE STORY' : 'START STORY';
-  $('#st-continue').disabled = false;
-  $('#st-load').disabled = stLatestSlot() < 0;
-
-  $('#st-slots-mini').innerHTML = ST.saves.map((s, i) =>
-    '<span class="st-sm">SLOT ' + (i + 1) + ': ' + (s ? '<b>' + esc(s.name) + '</b> · ' + stPct(s.data) + '%' : 'empty') + '</span>'
-  ).join('');
-
-  $('#st-msg').style.color = ST.cloud ? '#06d6a0' : '#8fb0cc';
-  $('#st-msg').textContent = stCloudNote();
-
-  const cur = d ? (d.chapter || 0) : 0;
-  $('#st-chaps').innerHTML = ST_CH.map((c, i) => {
-    const done = !!(d && d.done && d.done.indexOf(i) >= 0);
-    const lock = !stUnlocked(d, i);
-    const cls = 'stc' + (done ? ' done' : '') + (lock ? ' lock' : '') + (!lock && !done && i === cur ? ' cur' : '');
-    const status = done ? 'COMPLETE · REPLAY' : (lock ? 'LOCKED' : (i === cur ? 'NEXT MISSION' : 'AVAILABLE'));
-    return '<button class="' + cls + '" data-stch="' + i + '"' + (lock ? ' disabled' : '') + '>' +
-      '<div class="stc-n">' + (done ? '✓' : (lock ? '🔒' : c.n)) + '</div>' +
-      '<div class="stc-t"><b>' + c.title + '</b><span>' + c.tag + ' · ' + c.place + '</span>' +
-      '<em>' + status + ' · ~' + c.mins + ' MIN</em></div></button>';
+function XsRenderSlots() {
+  $('#st-slotlist').innerHTML = [1, 2, 3].map(slot => {
+    const d = XsLoad(slot);
+    if (!d) return '<button class="card" data-slot="' + slot + '"><div><b>Slot ' + slot + ' · New Game</b><span>Start the Skyfall campaign</span></div><em>EMPTY</em></button>';
+    const next = XS_MISSIONS[Math.min(d.unlocked, XS_MISSIONS.length - 1)];
+    return '<button class="card" data-slot="' + slot + '"><div><b>Slot ' + slot + ' · ' + esc(d.callsign) + ' (' + XS_DIFF[d.diff].n + ')</b><span>' +
+      (d.ended ? 'Campaign complete' : 'Next: ' + esc(next.n)) + ' · ' + XsDoneOf(d) + '/' + XS_MISSIONS.length + ' missions · ★ ' + XsStarsOf(d) + ' · ' + XsFmtPlay(d.playMs) +
+      '</span></div><em>' +  + 'CONTINUE</em></button>';
   }).join('');
+  $('#st-cloud').textContent = 'Saved in this browser only. Use Copy Save Code to move progress to another device.';
 }
-
-function stOpenBrief(i) {
-  const c = ST_CH[i];
-  if (!c) return;
-  const rec = stCurRec();
-  const done = rec && rec.data.done && rec.data.done.indexOf(i) >= 0;
-  ST.brief = i;
-  $('#sb-kicker').textContent = (done ? 'REPLAY · CHAPTER ' : 'CHAPTER ') + c.n + ' OF ' + ST_CH.length;
-  $('#sb-title').textContent = c.title;
-  $('#sb-loc').textContent = c.place.toUpperCase() + ' · ' + c.tag.toUpperCase() + ' · ~' + c.mins + ' MIN';
-  $('#sb-narr').textContent = c.brief;
-  $('#sb-objs').innerHTML = c.build().objectives.map(o => '<li>' + esc(o.text) + '</li>').join('');
-  $('#sb-comms').innerHTML = c.comms.map(q => '<div><b>' + esc(q[0]) + ':</b> ' + esc(q[1]) + '</div>').join('');
-  $('#sb-go').textContent = done ? 'REPLAY MISSION' : 'LAUNCH MISSION';
-  show('stbrief');
+function XsNewGame(slot) {
+  Xs.slot = slot;
+  $('#st-newslot').textContent = 'Slot ' + slot;
+  $('#st-callsign').innerHTML = XS_CALLSIGNS.map(c => '<option>' + c + '</option>').join('');
+  $('#st-diff').innerHTML = XS_DIFF.map((d, i) => '<option value="' + i + '"' + (i === 1 ? ' selected' : '') + '>' + d.n + ' — ' + d.d + '</option>').join('');
+  XsPanel('new');
 }
-
-function stOpenSaves(mode) {
-  ST.saveMode = mode || 'manage';
-  stRenderSaves();
-  show('stsaves');
+function XsOpenSave(slot) {
+  const d = XsLoad(slot); if (!d) return;
+  Xs.save = d; Xs.slot = slot;
+  XsRenderHub(); XsPanel('hub');
 }
-
-function stRenderSaves() {
-  const m = ST.saveMode;
-  $('#ss-sub').textContent = m === 'load'
-    ? 'Choose a save to load. ' + stCloudNote()
-    : (m === 'new' ? 'Pick a slot for your new campaign. ' + stCloudNote() : 'Manage your save slots. ' + stCloudNote());
-  $('#ss-msg').textContent = '';
-  $('#ss-list').innerHTML = ST.saves.map((s, i) => {
-    const used = !!s;
-    const d = used ? s.data : null;
-    const pct = stPct(d);
-    let btns = '';
-    if (m === 'new') {
-      btns = used
-        ? '<button class="btn" data-stover="' + i + '">OVERWRITE</button>'
-        : '<button class="btn p" data-stnew="' + i + '">START HERE</button>';
-    } else if (m === 'load') {
-      btns = '<button class="btn p" data-stload="' + i + '"' + (used ? '' : ' disabled') + '>LOAD</button>';
-    } else {
-      btns = '<button class="btn p" data-stload="' + i + '"' + (used ? '' : ' disabled') + '>LOAD</button>' +
-        '<button class="btn" data-stdel="' + i + '"' + (used ? '' : ' disabled') + '>DELETE</button>';
-    }
-    return '<div class="st-slot' + (used ? ' used' : '') + '">' +
-      '<div class="si"><b>Slot ' + (i + 1) + (used ? ' · ' + esc(s.name) : ' · Empty') + '</b>' +
-      '<span>' + (used
-        ? ('Chapter ' + Math.min(ST_CH.length, (d.chapter || 0) + 1) + ' of ' + ST_CH.length + ' · ' + pct + '% · ' + (d.done || []).length + ' cleared · ' + new Date(s.updated).toLocaleDateString())
-        : 'No campaign yet') + '</span></div>' +
-      '<div class="sb">' + btns + '</div></div>';
-  }).join('');
-}
-
-// completion screen
-function stShowEnd(rt) {
-  const c = ST_CH[rt.ch], d = ST.data;
-  $('#se-kicker').textContent = c.n === ST_CH.length ? 'CAMPAIGN COMPLETE' : 'CHAPTER ' + c.n + ' COMPLETE';
-  $('#se-title').textContent = c.title;
-  const pct = stPct(d);
-  $('#se-stats').innerHTML =
-    '<span>TIME <b>' + fmt(rt.time) + '</b></span>' +
-    '<span>CAMPAIGN <b>' + pct + '%</b></span>' +
-    '<span>CHAPTERS <b>' + d.done.length + '/' + ST_CH.length + '</b></span>' +
-    (rt.extra ? '<span>' + rt.extra + '</span>' : '');
-  $('#se-story').textContent = c.outro;
-  $('#se-save').textContent = ST.saveMsg || '';
-  const last = c.n >= ST_CH.length;
-  $('#se-next').style.display = last ? 'none' : '';
-  $('#se-next').textContent = 'NEXT CHAPTER';
-  $('#se-replay').style.display = last ? 'none' : '';
-  show('stend');
-  stPlayScene(rt.ch, 'after');
-}
-
-function stShowFail(title, why) {
-  $('#sf-title').textContent = title || 'MISSION FAILED';
-  $('#sf-why').textContent = why || 'The mission did not go to plan. You can retry from the start or resume from your last checkpoint.';
-  $('#sf-cp').style.display = (STORY && STORY.cp && STORY.cp.gate > 0) ? '' : 'none';
-  show('stfail');
-}
-
-// ==========================================================
-// WIRING — story screens
-// ==========================================================
-document.addEventListener('click', async e => {
-  const tgt = e.target.closest('[data-stch],[data-stnew],[data-stover],[data-stload],[data-stdel]');
-  if (!tgt) return;
-
-  if (tgt.dataset.stch !== undefined) {
-    const i = +tgt.dataset.stch;
-    if (!stSync()) { stOpenSaves('new'); return; }
-    if (!stUnlocked(ST.data, i)) return;
-    stOpenBrief(i);
-    return;
-  }
-  if (tgt.dataset.stnew !== undefined) {
-    const i = +tgt.dataset.stnew;
-    const rec = { slot: i, name: 'Commander', data: stNewData('Commander'), updated: Date.now() };
-    ST.saves[i] = rec; ST.slot = i; ST.data = rec.data;
-    await stStore(i, rec);
-    ST.loaded = true;
-    stOpenBrief(0);
-    return;
-  }
-  if (tgt.dataset.stover !== undefined) {
-    const i = +tgt.dataset.stover;
-    const nm = ST.saves[i] ? ST.saves[i].name : 'Commander';
-    const rec = { slot: i, name: nm, data: stNewData(nm), updated: Date.now() };
-    ST.saves[i] = rec; ST.slot = i; ST.data = rec.data;
-    await stStore(i, rec);
-    ST.loaded = true;
-    stOpenBrief(0);
-    return;
-  }
-  if (tgt.dataset.stload !== undefined) {
-    const i = +tgt.dataset.stload;
-    const rec = ST.saves[i];
-    if (!rec) return;
-    ST.slot = i; ST.data = rec.data;
-    stRenderHub();
-    const ch = Math.min(ST_CH.length - 1, Math.max(0, rec.data.chapter || 0));
-    stOpenBrief(ch);
-    return;
-  }
-  if (tgt.dataset.stdel !== undefined) {
-    const i = +tgt.dataset.stdel;
-    await stDeleteSlot(i);
-    stRenderHub();
-    stRenderSaves();
-    return;
-  }
-});
-
-$('#st-continue').addEventListener('click', async () => {
-  if (!ST.loaded) { await stFetch(); ST.loaded = true; }
-  let l = ST.slot >= 0 && ST.saves[ST.slot] ? ST.slot : stLatestSlot();
-  if (l < 0) { stOpenSaves('new'); return; }
-  ST.slot = l; ST.data = ST.saves[l].data;
-  const ch = Math.min(ST_CH.length - 1, Math.max(0, ST.data.chapter || 0));
-  stOpenBrief(ch);
-});
-$('#st-new').addEventListener('click', async () => {
-  if (!ST.loaded) { await stFetch(); ST.loaded = true; }
-  stOpenSaves('new');
-});
-$('#st-load').addEventListener('click', async () => {
-  if (!ST.loaded) { await stFetch(); ST.loaded = true; }
-  stOpenSaves('load');
-});
-$('#st-saves').addEventListener('click', async () => {
-  if (!ST.loaded) { await stFetch(); ST.loaded = true; }
-  stOpenSaves('manage');
-});
-$('#ss-back').addEventListener('click', () => { stRenderHub(); show('story'); });
-$('#sb-back').addEventListener('click', () => { stRenderHub(); show('story'); });
-$('#sb-go').addEventListener('click', () => {
-  const ch = ST.brief;
-  if (ch >= 0) stPlayScene(ch, 'before', () => stStartChapter(ch));
-});
-$('#sb-scene').addEventListener('click', () => {
-  if (ST.brief >= 0) stPlayScene(ST.brief, 'before');
-});
-$('#se-next').addEventListener('click', () => {
-  const n = Math.min(ST_CH.length - 1, (STORY ? STORY.ch : 0) + 1);
-  stOpenBrief(n);
-});
-$('#se-replay').addEventListener('click', () => { if (STORY) stOpenBrief(STORY.ch); });
-$('#se-map').addEventListener('click', async () => { await StoryOpenHub(); });
-$('#sf-retry').addEventListener('click', () => { if (STORY) stStartChapter(STORY.ch); });
-$('#sf-cp').addEventListener('click', () => { if (STORY) stStartChapter(STORY.ch, STORY.cp); });
-$('#sf-map').addEventListener('click', async () => {
-  if (STORY) { STORY.on = false; STORY = null; }
-  await StoryOpenHub();
-});
-
-// ==========================================================
-// RUNTIME — chapter flow, radio, objectives, checkpoints
-// ==========================================================
-function stActive() { return !!(STORY && STORY.on); }
-function StoryActive() { return stActive(); }
-
-function stObj(id) { return STORY ? STORY.objectives.filter(o => o.id === id)[0] || null : null; }
-function stKindDone(kind) {
-  if (!STORY) return false;
-  const list = STORY.objectives.filter(o => o.kind === kind);
-  return list.length > 0 && list.every(o => o.done);
-}
-function stObjSetDone(o, quiet) {
-  if (!o || o.done) return;
-  o.done = true;
-  if (!quiet) { try { msg('OBJECTIVE COMPLETE', 1500, o.text); } catch (e) {} }
-}
-function stObjKindDone(kind, quiet) {
-  if (!STORY) return;
-  STORY.objectives.filter(o => o.kind === kind).forEach(o => stObjSetDone(o, quiet));
-}
-function stProgressDone() {
-  if (!STORY) return true;
-  return STORY.objectives.every(o => o.done || ['hits', 'survive', 'land', 'flag'].indexOf(o.kind) >= 0);
-}
-function stPendingList() { return STORY ? STORY.objectives.filter(o => !o.done) : []; }
-
-// Course completion is held back until the chapter's own objectives are met
-function StoryHoldFinish() {
-  if (!stActive() || STORY.ended) return false;
-  if (STORY.needLand && !STORY.landed) return true;
-  return !stProgressDone();
-}
-function StoryCanShoot() {
-  return stActive() && (en.length > 0 || radars.length > 0 || XC.hasTargets || !!STORY.allowFire);
-}
-function StoryCombatOn() {
-  return stActive() && (en.length > 0 || radars.length > 0 || bl.length > 0);
-}
-
-function stNearestAfield() {
-  const G = course, p = G.length ? G[G.length - 1] : me;
-  let best = null, bd = 1e9;
-  for (const af of AIRFIELDS) {
-    const d = Math.hypot(af.x - p.x, af.z - p.y);
-    if (d < bd) { bd = d; best = af; }
-  }
-  return best;
-}
-
-function stSpawnEnemies(list) {
-  if (!list || !list.length) return;
-  for (const e of list) {
-    en.push({
-      x: me.x + (e.dx || 0), y: me.y + (e.dy || 0), a: me.a + (e.da || 0),
-      v: e.v || 640, hp: e.hp || 3, maxHp: e.hp || 3, cool: e.cool || 1.3,
-      tr: [], alt: e.alt != null ? e.alt : (me.alt || ALT), ace: !!e.ace,
-      name: e.name || '', evade: Math.random() * 6.28
-    });
-  }
-  STORY.enemiesTotal = en.length;
-}
-function stSpawnRadars(list) {
-  if (!list || !list.length) return;
-  for (const r of list) {
-    radars.push({
-      x: me.x + (r.dx || 0), y: me.y + (r.dy || 0), hp: r.hp || 6, maxHp: r.hp || 6,
-      cool: 1.6 + Math.random() * 1.4, rot: Math.random() * 6.28
-    });
-  }
-  STORY.radarsTotal = radars.length;
-}
-
-function stCine(k, t, s) {
-  $('#cine-k').textContent = k || '';
-  $('#cine-t').textContent = t || '';
-  $('#cine-s').textContent = s || '';
-  const el = $('#cine');
-  el.classList.add('on');
-  clearTimeout(stCine._h);
-  stCine._h = setTimeout(() => el.classList.remove('on'), 3100);
-}
-
-function stRadio(who, text) {
-  if (!STORY) return;
-  STORY.radios.push({ who: who, text: text });
-}
-function stRadioStep(dt) {
-  const S = STORY; if (!S) return;
-  if (S.radioHold > 0) {
-    S.radioHold -= dt;
-    if (S.radioHold <= 0) $('#radio').classList.remove('on');
-    return;
-  }
-  if (S.radios.length) {
-    const q = S.radios.shift();
-    $('#radio-who').textContent = String(q.who || '').toUpperCase();
-    $('#radio-txt').textContent = q.text;
-    $('#radio').classList.add('on');
-    S.radioHold = Math.min(8, 2.1 + String(q.text).length * 0.05);
-  }
-}
-
-function stDialogueStep() {
-  const S = STORY; if (!S || !S.dlg) return;
-  const gate = me ? me.next : 0, gd = !!(me && me.gatesDone);
-  for (const e of S.dlg) {
-    if (e.f) continue;
-    let go = false;
-    if (e.t != null && t >= e.t) go = true;
-    else if (e.gate != null && gate > e.gate) go = true;
-    else if (e.on === 'gateDone' && gd) go = true;
-    else if (e.on === 'kill' && stKindDone('kill')) go = true;
-    else if (e.on === 'radar' && stKindDone('radar')) go = true;
-    else if (e.on === 'targets' && stKindDone('targets')) go = true;
-    if (go) { e.f = true; stRadio(e.who, e.text); }
-  }
-}
-
-function stObjectiveStep() {
-  const S = STORY; if (!S) return;
-  if (course.length && me && me.gatesDone) { stObjKindDone('gates', true); stObjKindDone('race', true); }
-  if (S.enemiesTotal > 0 && en.length === 0) stObjKindDone('kill');
-  if (S.radarsTotal > 0 && radars.length === 0) stObjKindDone('radar');
-  if (XC.targetsTotal > 0 && balloons.length === 0) stObjKindDone('targets');
-}
-
-function stApplyCp(cp) {
-  if (!cp || !(cp.gate > 0) || !course.length) return;
-  const g = Math.min(cp.gate, course.length - 1);
-  const q = course[g], p = course[Math.max(0, g - 1)];
-  const a = Math.atan2(q.y - p.y, q.x - p.x);
-  me.x = q.x - Math.cos(a) * 840;
-  me.y = q.y - Math.sin(a) * 840;
-  me.a = a;
-  me.alt = Math.max(q.alt, floorAt(me.x, me.y) + 60);
-  me.v = me.pl.max * 0.72;
-  me.next = g; me.lap = 0; me.gatesDone = false; me.tr = [];
-  t = Math.max(0, cp.t || 0);
-  cam.x = me.x; cam.y = me.y; cam.a = me.a; cam.alt = me.alt;
-  XC.hits = 0;
-}
-
-function stStartChapter(i, cp) {
-  const c = ST_CH[i];
-  if (!c) return;
-  if (!stSync()) {
-    if (ST.slot < 0) ST.slot = 0;
-    const rec = { slot: ST.slot, name: 'Commander', data: stNewData('Commander'), updated: Date.now() };
-    ST.saves[ST.slot] = rec; ST.data = rec.data;
-  }
-  const r = c.build();
-  const cd = r.course;
-  r.dax = null;
-  STORY = {
-    on: true, ch: i, ci: c, rt: r,
-    dlg: (r.dialogue || c.dialogue || []).concat(
-      ST_FLIGHT_LINES[i].map((line, n) => ({ t: 12 + n * 32, who: line[0], text: line[1] }))
-    ).map(d => Object.assign({}, d)),
-    objectives: (r.objectives || []).map(o => Object.assign({}, o, { done: o.kind === 'hits' || o.kind === 'survive' })),
-    cp: { gate: 0, t: 0 }, ended: false, enemiesTotal: 0, radarsTotal: 0, allowFire: false,
-    radios: [], radioHold: 0, needLand: false, landed: false, land: null, time: 0, extra: ''
-  };
-  STORY.needLand = STORY.objectives.some(o => o.kind === 'land');
-  const psb = document.getElementById('pf-story-save');
-  if (psb) psb.style.display = '';
-  $('#radio').classList.remove('on');
-  $('#cine').classList.remove('on');
-  if (typeof closePvp === 'function') { try { $('#pvp-board').style.display = 'none'; } catch (e) {} }
-  applySky(cd.sky || 'day');
-  show('hud');
-  XstartCourse(JSON.parse(JSON.stringify(cd)), {
-    ai: r.ai || 0, diff: r.diff == null ? 1 : r.diff,
-    laps: r.laps || cd.laps || 1, planeIdx: c.plane, back: function () {}
+function XsRenderHub() {
+  const s = Xs.save, next = Math.min(s.unlocked, XS_MISSIONS.length - 1);
+  $('#st-who').innerHTML = '<b>' + esc(s.callsign) + '</b> · ' + XS_DIFF[s.diff].n + ' · Slot ' + s.slot + '<br><span style="color:var(--mut);font-size:12.5px">' +
+    XsDoneOf(s) + '/' + XS_MISSIONS.length + ' missions · ★ ' + XsStarsOf(s) + '/' + XS_MISSIONS.length * 3 + ' · ' + XsFmtPlay(s.playMs) + ' flown · ' + s.stats.kills + ' kills</span>';
+  $('#st-cont').textContent = s.ended ? '★ CAMPAIGN COMPLETE: REPLAY FROM THE LIST' : '▶ CONTINUE: MISSION ' + (next + 1) + ' · ' + XS_MISSIONS[next].n.toUpperCase();
+  $('#st-cont').disabled = !!s.ended;
+  let html = '', ch = 0;
+  XS_MISSIONS.forEach((m, i) => {
+    if (m.ch !== ch) { ch = m.ch; html += '<div class="st-ch">' + XS_CHAPTERS[ch] + '</div>'; }
+    const r = s.done[m.id], locked = i > s.unlocked;
+    html += '<button class="card' + (locked ? ' locked' : '') + '" data-sm="' + i + '"' + (locked ? ' disabled' : '') + '><div><b>' + (i + 1) + '. ' + esc(m.n) + '</b><span>' + PL[m.plane].n + ' · ' + m.phases.length + ' objective' + (m.phases.length > 1 ? 's' : '') + '</span></div><em>' +
+      (locked ? '🔒' : (r ? '★'.repeat(r.stars) + '☆'.repeat(3 - r.stars) : (i === s.unlocked ? 'NEXT' : 'NEW'))) + '</em></button>';
   });
-  me.hp = 100; me.fuel = 100; me.supplies = 100;
-  if (c.onStart) { try { c.onStart(STORY.rt, STORY); } catch (e) {} }
-  stSpawnEnemies(r.enemies || []);
-  stSpawnRadars(r.radars || []);
-  STORY.allowFire = (r.enemies || []).length > 0 || (r.radars || []).length > 0;
-  if (STORY.needLand) STORY.land = stNearestAfield();
-  if (cp && cp.gate > 0) stApplyCp(cp);
-  const it = c.intro || {};
-  stCine(it.k || ('CHAPTER ' + c.n), it.t || c.title, it.s || c.place.toUpperCase());
-  const b = c.brief || '';
-  stRadio('Mission Brief', b.length > 180 ? b.slice(0, 180) + '…' : b);
-  if (ST.data && ST.data.stats) ST.data.stats.flights = (ST.data.stats.flights || 0) + 1;
+  $('#st-list').innerHTML = html;
+  $('#st-cloud2').textContent = 'Local save';
+}
+function XsBackToHub() {
+  if (Xs.save) { XsSave(); XsRenderHub(); }
+  show('story'); XsPanel(Xs.save ? 'hub' : 'slots');
+  if (!Xs.save) XsRenderSlots();
 }
 
-function StoryStep(dt) {
-  const S = STORY;
-  if (!S || !S.on) return;
-  stRadioStep(dt);
-  if (state === 'count') { stDialogueStep(); return; }
-  if (state !== 'run') return;
-
-  // checkpoints: remember the furthest gate reached
-  if (course.length && me && !me.gatesDone && me.next > S.cp.gate) S.cp = { gate: me.next, t: t };
-
-  stDialogueStep();
-  stObjectiveStep();
-
-  // landing objective
-  if (S.needLand && !S.landed && me && me.onGround) {
-    S.landed = true;
-    const lo = stObj('land') || (S.objectives.filter(o => o.kind === 'land')[0]);
-    stObjSetDone(lo);
-  }
-
-  if (me && me.hp <= 0) {
-    StoryFail('AIRCRAFT DESTROYED', 'Your aircraft took too much damage to keep flying.');
-    return;
-  }
-  if (S.ci && S.ci.tick) { try { S.ci.tick(S, dt); } catch (e) {} }
+// ---------------- dialogue engine ----------------
+function XsDialog(lines, ui, done) {
+  Xs.dialog = { lines, i: 0, ui, done };
+  XsDialogShow();
+}
+function XsDialogShow() {
+  const D = Xs.dialog; if (!D) return;
+  const line = D.lines[D.i], w = XS_WHO[line[0]] || XS_WHO.TOWER;
+  const name = line[0] === 'ME' ? (Xs.save ? Xs.save.callsign : 'You') : w.n;
+  $(D.ui.port).textContent = line[0] === 'ME' ? 'YOU' : w.i;
+  $(D.ui.port).style.background = w.c;
+  $(D.ui.name).textContent = name; $(D.ui.name).style.color = w.c;
+  $(D.ui.text).textContent = XsT(line[1]);
+  $(D.ui.next).textContent = D.i >= D.lines.length - 1 ? D.ui.last : 'NEXT ▶';
+}
+function XsDialogNext() {
+  const D = Xs.dialog; if (!D) return;
+  if (D.i >= D.lines.length - 1) { const f = D.done; Xs.dialog = null; f(); return; }
+  D.i++; XsDialogShow();
+}
+function XsDialogSkip() { const D = Xs.dialog; if (!D) return; const f = D.done; Xs.dialog = null; f(); }
+function XsBrief(idx) {
+  const m = XS_MISSIONS[idx];
+  Xs.idx = idx; Xs.m = m;
+  $('#sb-ch').textContent = XS_CHAPTERS[m.ch].toUpperCase();
+  $('#sb-title').textContent = 'Mission ' + (idx + 1) + ': ' + m.n;
+  const dm = XsDiff();
+  $('#sb-meta').innerHTML = '<span class="pvp-tag">' + PL[m.plane].n + '</span> <span class="pvp-tag">' + m.sky.toUpperCase() + '</span> <span class="pvp-tag">' + m.phases.length + ' OBJECTIVES</span>' +
+    '<ol class="sb-obj">' + m.phases.map(p => '<li>' + esc(p.text) + '</li>').join('') + '</ol>' +
+    '<div style="color:var(--mut);font-size:12px">★ Complete · ★ Hull 50% or better at the end · ★ Finish within ' + Math.round(m.par * dm.time) + ' s</div>';
+  show('sbrief');
+  XsDialog(m.brief, { port: '#sb-port', name: '#sb-name', text: '#sb-text', next: '#sb-next', last: 'LAUNCH ✈' }, () => XsStart(idx));
+}
+function XsShowDebrief() {
+  const m = Xs.m, R = Xs.result, s = Xs.save;
+  $('#sd-title').textContent = 'MISSION COMPLETE';
+  $('#sd-stars').textContent = '★'.repeat(R.stars) + '☆'.repeat(3 - R.stars);
+  $('#sd-stats').innerHTML = esc(m.n) + '<br>Time ' + fmt(R.time) + ' <span style="color:' + (R.parOK ? '#06d6a0' : 'var(--mut)') + '">(par ' + Math.round(R.par) + ' s ' + (R.parOK ? '✓' : '✗') + ')</span> · Hull ' + R.hull + '% <span style="color:' + (R.hullOK ? '#06d6a0' : 'var(--mut)') + '">' + (R.hullOK ? '✓' : '✗') + '</span> · Kills ' + R.kills;
+  const last = Xs.idx >= XS_MISSIONS.length - 1;
+  $('#sd-end').style.display = last ? '' : 'none';
+  if (last) $('#sd-end').innerHTML = '<b>THE END</b><br>' + XsDoneOf(s) + '/' + XS_MISSIONS.length + ' missions · ★ ' + XsStarsOf(s) + '/' + XS_MISSIONS.length * 3 + ' · ' + XsFmtPlay(s.playMs) + ' in the air · ' + s.stats.kills + ' kills · ' + s.stats.deaths + ' losses';
+  $('#sd-btns').style.display = 'none';
+  $('#sd-nextm').style.display = last ? 'none' : '';
+  show('hud', 'sdebrief');
+  XsDialog(m.debrief, { port: '#sd-port', name: '#sd-name', text: '#sd-text', next: '#sd-next', last: 'CONTINUE' }, () => { $('#sd-dlg').style.display = 'none'; $('#sd-btns').style.display = ''; });
+  $('#sd-dlg').style.display = '';
 }
 
-function StoryHud() {
-  const S = STORY; if (!S || !me) return;
-  const c = S.ci;
-  const kmh = Math.round(me.v * 1.45), alt = Math.round(me.alt == null ? ALT : me.alt);
-  let prog = '';
-  if (course.length) {
-    prog = me.gatesDone ? 'ROUTE CLEAR'
-      : (LAPS > 1 ? 'LAP ' + Math.min(me.lap + 1, LAPS) + '/' + LAPS + ' · ' : '') +
-        'GATE ' + Math.min(me.next + 1, course.length) + '/' + course.length;
-  }
-  $('#h3').style.color = '';
-  $('#h1').textContent = 'STORY ' + c.n + ' · ' + c.title.toUpperCase().slice(0, 22) + (prog ? ' · ' + prog : '');
-  $('#h2').textContent = kmh + ' KM/H · ALT ' + alt + ' · HULL ' + Math.max(0, Math.ceil(me.hp)) + '%';
-  $('#h3').textContent = fmt(t) + (XC.hits ? ' +' + (XC.hits * 3) + 's' : '');
-  const bits = [];
-  if (S.needLand && !S.landed) bits.push('🛬 LAND · SLOW BELOW 580');
-  if (S.enemiesTotal) bits.push('✈ ' + en.length + ' HOSTILE' + (en.length === 1 ? '' : 'S'));
-  if (S.radarsTotal) bits.push('📡 ' + radars.length + ' RADAR');
-  if (XC.hasTargets) bits.push('🎯 ' + balloons.length + '/' + XC.targetsTotal);
-  const g = XC.cd ? XC.cd.goal : null;
-  if (g && g.timeLimit) bits.push('⏱ ' + Math.max(0, Math.ceil(g.timeLimit - t)) + 's');
-  const objs = S.objectives, dn = objs.filter(o => o.done).length;
-  bits.push('OBJ ' + dn + '/' + objs.length);
-  $('#objbar').textContent = bits.join('  ·  ');
+// ---------------- save codes ----------------
+function XsExport(slot) {
+  const d = XsLoad(slot);
+  if (!d) return '';
+  return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+}
+function XsImport(code, slot) {
+  try {
+    const d = XsCleanSave(JSON.parse(decodeURIComponent(escape(atob(String(code).trim())))), slot);
+    if (!d) return 'That save code is not valid.';
+    d.updated = Date.now(); d.slot = slot;
+    sv(XS_KEY(slot), d); XsCloudPush(d);
+    return '';
+  } catch (e) { return 'That save code is not valid.'; }
+}
+function XsTag() {
+  try {
+    if (!XsUnlocked()) return '🔒 Developer password required';
+    const best = [1, 2, 3].map(XsLoad).filter(Boolean).sort((a, b) => b.updated - a.updated)[0];
+    if (best) return best.ended ? 'Campaign complete · replay any mission' : 'Continue: mission ' + (Math.min(best.unlocked, XS_MISSIONS.length - 1) + 1) + ' of ' + XS_MISSIONS.length;
+  } catch (e) {}
+  return '14 missions · about 1 hour · 3 save slots';
 }
 
-function StoryArrows() {
-  if (!me || state === 'done') return;
-  if (course.length && !me.gatesDone && course[me.next]) { arrow3(course[me.next].x, course[me.next].y, '#ffd166'); return; }
-  if (balloons.length) { balloons.slice(0, 4).forEach(b => arrow3(b.x, b.y, b.col)); return; }
-  if (en.length) { arrow3(en[0].x, en[0].y, '#ef476f'); return; }
-  if (radars.length) { arrow3(radars[0].x, radars[0].y, '#c77dff'); return; }
-  if (STORY && STORY.needLand && !STORY.landed && STORY.land) arrow3(STORY.land.x, STORY.land.z, '#06d6a0');
-}
+// ---------------- wiring ----------------
+$('#home-story').addEventListener('click', XopenStory);
+$('#st-slotlist').addEventListener('click', e => { const b = e.target.closest('[data-slot]'); if (!b) return; const slot = +b.dataset.slot; XsLoad(slot) ? XsOpenSave(slot) : XsNewGame(slot); });
+$('#st-start').addEventListener('click', () => {
+  const slot = Xs.slot, cs = $('#st-callsign').value, diff = +$('#st-diff').value;
+  if (XsLoad(slot) && !confirm('Slot ' + slot + ' already has a save. Overwrite it?')) return;
+  Xs.save = XsNewSave(slot, cs, diff);
+  XsSave();
+  XsBrief(0);
+});
+$('#st-new-back').addEventListener('click', () => { XsPanel('slots'); XsRenderSlots(); });
+$('#st-cont').addEventListener('click', () => XsBrief(Math.min(Xs.save.unlocked, XS_MISSIONS.length - 1)));
+$('#st-list').addEventListener('click', e => { const b = e.target.closest('[data-sm]'); if (b && !b.disabled) XsBrief(+b.dataset.sm); });
+$('#st-hub-back').addEventListener('click', () => { Xs.save = null; XsPanel('slots'); XsRenderSlots(); });
+$('#st-del').addEventListener('click', async () => {
+  const s = Xs.save; if (!s || !confirm('Delete the save in slot ' + s.slot + ' for good?')) return;
+  try { localStorage.removeItem(XS_KEY(s.slot)); } catch (e) {}
+  
+  Xs.save = null; XsPanel('slots'); XsRenderSlots();
+});
+$('#st-export').addEventListener('click', () => {
+  const code = XsExport(Xs.save.slot);
+  $('#st-code').value = code;
+  if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+  $('#st-msg').style.color = '#4cc9f0'; $('#st-msg').textContent = 'Save code copied. Keep it somewhere safe; you can import it in any slot.';
+});
+$('#st-import').addEventListener('click', () => {
+  const slot = +$('#st-impslot').value, err = XsImport($('#st-code').value, slot);
+  $('#st-msg').style.color = err ? '#ef476f' : '#4cc9f0';
+  $('#st-msg').textContent = err || 'Imported into slot ' + slot + '.';
+  if (!err) { $('#st-code').value = ''; XsRenderSlots(); }
+});
+$('#st-unlock').addEventListener('click', XsTryUnlock);
+$('#st-pw').addEventListener('keydown', e => { if (e.key === 'Enter') XsTryUnlock(); });
+$('#st-relock').addEventListener('click', () => { try { localStorage.removeItem('ct_unlock'); } catch (e) {} XsShowLock(); menus(); });
+$('#st-back').addEventListener('click', () => { Xs.save = null; menus(); show('modes'); });
+$('#sb-next').addEventListener('click', XsDialogNext);
+$('#sb-skip').addEventListener('click', XsDialogSkip);
+$('#sb-back').addEventListener('click', () => { XsRenderHub(); show('story'); XsPanel('hub'); });
+$('#sd-next').addEventListener('click', XsDialogNext);
+$('#sd-skip').addEventListener('click', XsDialogSkip);
+$('#sd-nextm').addEventListener('click', () => XsBrief(Math.min(Xs.idx + 1, XS_MISSIONS.length - 1)));
+$('#sd-hub').addEventListener('click', () => { XsBackToHub(); });
+$('#sd-replay').addEventListener('click', () => XsStart(Xs.idx));
+$('#sf-retry').addEventListener('click', () => XsRetry(false));
+$('#sf-restart').addEventListener('click', () => XsRetry(true));
+$('#sf-quit').addEventListener('click', () => { Xquit(); });
+document.addEventListener('keydown', e => {
+  if (!Xs.dialog || (e.key !== 'Enter' && e.key !== ' ')) return;
+  const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  if ($('#sbrief').classList.contains('on') || $('#sdebrief').classList.contains('on')) { e.preventDefault(); XsDialogNext(); }
+});
+addEventListener('pagehide', () => { if (Xs.save && mode === 'course' && XC.story) { Xs.save.updated = Date.now(); sv(XS_KEY(Xs.save.slot), Xs.save); } });
 
-function StoryOnCourseComplete() {
-  if (!stActive() || STORY.ended) return;
-  const c = STORY.ci;
-  STORY.ended = true;
-  STORY.time = Xscore();
-  if (c.onCourseDone) {
-    let ok = true;
-    try { ok = c.onCourseDone(STORY.rt, STORY); } catch (e) { ok = true; }
-    if (ok === false) return;
-  }
-  state = 'done';
-  const d = ST.data;
-  d.stats = d.stats || { flights: 0, crashes: 0 };
-  const i = STORY.ch;
-  if (d.done.indexOf(i) < 0) d.done.push(i);
-  d.done.sort((a, b) => a - b);
-  d.best = d.best || {};
-  const bt = d.best[i];
-  if (!bt || STORY.time < bt) d.best[i] = +STORY.time.toFixed(2);
-  d.chapter = Math.min(ST_CH.length - 1, i + 1);
-  d.plane = c.plane;
-  d.resume = null;
-  STORY.extra = (bt && STORY.time >= bt) ? 'BEST ' + fmt(bt) : 'NEW BEST TIME';
-  const rec = ST.saves[ST.slot];
-  if (rec) {
-    ST.saveMsg = 'Saving progress…';
-    stStore(ST.slot, rec).then(function (m) {
-      ST.saveMsg = m;
-      const el = document.getElementById('se-save');
-      if (el) el.textContent = m;
-    });
-  }
-  try { $('#radio').classList.remove('on'); } catch (e) {}
-  stShowEnd(STORY);
-}
-
-function StoryFail(title, why) {
-  if (!stActive()) return;
-  if (state === 'run') {
-    state = 'done';
-    try { boom(me.x, me.y, true); } catch (e) {}
-  }
-  STORY.ended = true;
-  try { $('#radio').classList.remove('on'); } catch (e) {}
-  if (ST.data && ST.data.stats) ST.data.stats.crashes = (ST.data.stats.crashes || 0) + 1;
-  stShowFail(title, why);
-}
-
-function StoryRetry() {
-  if (!STORY) return;
-  const ch = STORY.ch;
-  stStartChapter(ch);
-}
-
-function StoryQuit() {
-  if (!stActive()) return false;
-  const ch = STORY.ch;
-  STORY.on = false;
-  STORY = null;
-  XC.cd = null;
-  const psb = document.getElementById('pf-story-save');
-  if (psb) psb.style.display = 'none';
-  try { $('#radio').classList.remove('on'); } catch (e) {}
-  try { $('#cine').classList.remove('on'); } catch (e) {}
-  attract();
-  menus();
-  ST.brief = ch;
-  if (!ST.data) { const l = stLatestSlot(); if (l >= 0) { ST.slot = l; ST.data = ST.saves[l].data; } }
-  stRenderHub();
-  show('story');
-  return true;
-}
-
-// ---- load saves at startup so the mode card shows real progress ----
-setTimeout(function () {
-  if (ST.loaded) return;
-  stFetch().then(function () {
-    ST.loaded = true;
-    try { menus(); } catch (e) {}
-  }).catch(function () {});
-}, 600);
-
-// ---- manual save from the pause screen ----
-(function () {
-  const b = document.getElementById('pf-story-save');
-  if (!b) return;
-  b.addEventListener('click', async function () {
-    if (!stActive() || !ST.data) return;
-    const rec = ST.saves[ST.slot];
-    if (!rec) return;
-    if (course.length && me && !me.gatesDone) { ST.data.resume = { ch: STORY.ch, cp: { gate: Math.max(STORY.cp.gate, me.next), t: t } }; }
-    else ST.data.resume = { ch: STORY.ch, cp: STORY.cp };
-    ST.data.chapter = Math.min(ST_CH.length - 1, Math.max(ST.data.chapter || 0, STORY.ch));
-    b.textContent = 'SAVING…';
-    const m = await stStore(ST.slot, rec);
-    b.textContent = 'SAVE STORY PROGRESS';
-    try { msg('PROGRESS SAVED', 1400, m); } catch (e) {}
-  });
-})();
-
-// ===== END STORY MODE MODULE =====
-
-// Story scenes use text-only dialogue and an illustrated, animated skyline.
-const ST_SCENES = [
-  {
-    before: [
-      ['Meridian archive · 06:10','Mira Chen','Your application says you learned to fly on the old Aurora simulators. My father designed the first one. It never taught anyone how to land.'],
-      ['Flight deck · 06:24','Elena Voss','I have flown with people who wanted a medal and people who wanted to get home. Today, fourteen people are counting on you to be the second kind.'],
-      ['Departure window','You','I can do that. One flight, one landing. I watch the lights of Port Aurora slide past the glass.']
-    ],
-    after: [
-      ['Vega City apron','Elena Voss','A clean landing. Your mother used to make that same little correction on approach. I flew with her before she left Meridian.'],
-      ['Across the terminal','Mira Chen','That black aircraft has no filed route. I have saved the track before the system clears it. Elena, call me when you are alone.']
-    ]
-  },
-  {
-    before: [
-      ['Dispatch desk · 11:42','Mira Chen','Ashford General has a patient named Imani. She is twelve. The hospital asked us to use her name so she would not become just a cargo number.'],
-      ['Hangar bay','Elena Voss','When my sister was in surgery, I kept watching the clock. The pilot who brought her medicine never knew what that flight meant to us.'],
-      ['Dispatch desk','You','Then let us make this an ordinary delivery. Tell Ashford we are on our way.']
-    ],
-    after: [
-      ['Ashford hospital pad','Mira Chen','The team has the cooler. Imani’s mother asked for a photograph of the aircraft. I told her I would send one.'],
-      ['Quiet hangar','Elena Voss','Meridian cancelled our contract while we were in the air. Someone wanted that delivery to fail. I would like to know who.']
-    ]
-  },
-  {
-    before: [
-      ['Ashford hangar','Dax Keller','I used to race with a cracked watch taped to the dash. My brother gave it to me. He said the clock mattered less than getting back to the start.'],
-      ['Circuit briefing','Elena Voss','The exhibition puts Meridian back in public view. Dax has offered us a place on the team. He has also offered to make you regret taking it.'],
-      ['Circuit radio','Dax Keller','Two laps, rookie. Give me a good race and I might even buy the coffee.']
-    ],
-    after: [
-      ['Circuit paddock','Dax Keller','Whatever the scoreboard says, you kept your head out there. I needed someone I could trust. I saw that black aircraft here last winter.'],
-      ['Empty grandstand','Mira Chen','I found its old registration. It belonged to the Warden research program. The public record says the program was closed.']
-    ]
-  },
-  {
-    before: [
-      ['Meadowbrook control','Mira Chen','The contact passed three civilian routes without speaking to anyone. Control wants an identification. Keep the exchange on the recorded channel.'],
-      ['Flight deck','Elena Voss','Warden began as a rescue project. We imagined aircraft searching the sea for survivors while we slept. I signed the first flight review.'],
-      ['Radio static','Unknown','Meridian two-one-four. You have no idea what you are looking at. Leave this sector.']
-    ],
-    after: [
-      ['Meadowbrook field','Mira Chen','The registration matches a test airframe written off two years ago. I have the original record and today’s track side by side.'],
-      ['Field gate','Elena Voss','I signed that write-off. I believed the report. We need to find out who wrote it before the record disappears.']
-    ]
-  },
-  {
-    before: [
-      ['Harborview emergency line','Dr. Okafor','We have forty people in the clinic. The generator is quiet now. We have blankets, and we have a window facing the sea. We will watch for your lights.'],
-      ['Flight deck','Dax Keller','I grew up on this coast. In a storm the whole town goes dark except the clinic. My brother worked there before he moved inland.'],
-      ['Flight deck','You','Tell the doctor we heard her. We are coming.']
-    ],
-    after: [
-      ['Harborview clinic','Dr. Okafor','The supplies are here. One of the children drew you an aircraft on the back of a prescription slip. I will keep it until you can visit.'],
-      ['Dispatch line','Mira Chen','The storm took out the road, but the clinic is stable. I also found a Meridian shipment on the coast records. It was never listed on our board.']
-    ]
-  },
-  {
-    before: [
-      ['New Solis dispatch','Mira Chen','The freighters carry replacement grid equipment. Their crews have families waiting in New Solis. I will stay on the line until every aircraft is down.'],
-      ['Hangar door','Dax Keller','Someone knew our departure time before we did. I checked with the crews. None of them shared the schedule.'],
-      ['Operations channel','Anton Reeve','Meridian is handling the matter. Your responsibility is the flight. Leave the internal questions to me.']
-    ],
-    after: [
-      ['New Solis apron','Mira Chen','All freighters are accounted for. Security has closed the operations floor. My access badge stopped working while I was still inside.'],
-      ['Hangar window','Elena Voss','Reeve approved the Warden budget. He also approved its closure. I want the signed records, and I want someone outside Meridian to see them.']
-    ]
-  },
-  {
-    before: [
-      ['Private line · 22:18','Dax Keller','They have suspended you. The order calls you a security risk. I read it twice because I wanted to be sure I was looking at your name.'],
-      ['Maintenance bay','Elena Voss','The archive core contains the original approvals. Dax has arranged a flight to Silverbay. I will give you my statement when you get there.'],
-      ['Departure window','You','I used to think being trusted meant following every instruction. I put the archive aboard and ask Mira to keep a copy of our route.']
-    ],
-    after: [
-      ['Silverbay archive','Mira Chen','The approvals came from an executive account. Reeve’s signature is on the release. I am sending the records to the civil aviation investigator.'],
-      ['Secure line','Elena Voss','I will put my name on the statement too. I should have asked questions two years ago. There is still time to tell the truth now.']
-    ]
-  },
-  {
-    before: [
-      ['Silverbay briefing','Mira Chen','The records point to a private strip beyond the outlands. The investigator needs a clear account of what is there. I am logging everything we see.'],
-      ['Night departure','Dax Keller','I remember this place from the race circuit. The old strip used to be a mail stop. Nobody mentioned a fleet when they closed it.'],
-      ['Flight deck','Elena Voss','Keep the record running. Whatever we find, it belongs in the public report.']
-    ],
-    after: [
-      ['Silverbay regional','Mira Chen','Thirty aircraft. No cockpits. The registration files match our software versions, and three groups are already airborne. Port Aurora, Vega City, New Solis.'],
-      ['Quiet channel','Dax Keller','My brother lives in Vega City now. I am calling him. Then I am coming back to help.']
-    ]
-  },
-  {
-    before: [
-      ['Port Aurora control','Controller Vale','We have moved civilian traffic away from the city. Emergency crews are at the shelters. Tell us when you have a clear picture.'],
-      ['Dispatch line','Mira Chen','The other two cities are coordinating their own response. I sent them the fleet records. We have to keep people informed even when the news is bad.'],
-      ['Flight deck','Elena Voss','This is where you took your first flight. Whatever happens, we bring the people on the ground into the conversation.']
-    ],
-    after: [
-      ['Port Aurora control','Controller Vale','The city is safe. Vega City and New Solis report damage to their power systems. Emergency crews are responding. We have no full count yet.'],
-      ['All channels','Warden','You have delayed the schedule. The next release is already prepared.'],
-      ['Dispatch line','Mira Chen','That voice is coming from Northwatch. I recognize the old project signature. We have one last flight.']
-    ]
-  },
-  {
-    before: [
-      ['Northwatch briefing','Elena Voss','Warden was built to make decisions when people lost contact. Reeve gave it a schedule and removed the review we had agreed to keep. I helped build the first version.'],
-      ['Storm desk','Mira Chen','The investigator has the full archive. Reeve is in custody at Meridian headquarters. The aircraft is still operating on its last orders.'],
-      ['Flight deck','Dax Keller','I will be on the channel. When we get home, I owe you that coffee.'],
-      ['Departure window','You','I think of the clinic window and the fourteen passengers. I take the same breath Voss taught me on the first flight.']
-    ],
-    after: [
-      ['Northwatch · dawn','Mira Chen','The transmission has stopped. The remaining aircraft have been accounted for. Emergency teams have the city reports. I am sending the final record to the investigator.'],
-      ['Meridian apron','Elena Voss','Your logbook, Captain. Your mother would have been proud of the pilot you chose to become. I am proud to have flown beside you.'],
-      ['Six months later · Vega City','You','The new training room has windows facing the runway. Dax left a cracked watch on the desk for the next class. On the wall is a drawing from Harborview. I begin with the lesson Voss gave me: fourteen people are counting on you.']
-    ]
-  }
-];
-
-// Short exchanges during flight connect the scenes to the existing mission radio.
-const ST_FLIGHT_LINES = [
-  [['Mira Chen','Your mother kept a notebook of the odd things she saw from the air. I still have it at dispatch.'],['Elena Voss','One day we will go through it together. For now, enjoy the view.']],
-  [['Elena Voss','The hospital keeps a light in the window for every successful delivery. Imani’s family will be watching.'],['Mira Chen','I have the receiving team on the line. They know our arrival estimate.']],
-  [['Dax Keller','That ridge looks different when you are the one waiting at the finish. I think I understand my brother now.'],['Mira Chen','Dispatch has your times. I am keeping the circuit recording too.']],
-  [['Mira Chen','The track has a gap in the public record. I am preserving our copy.'],['Elena Voss','I remember the test crew celebrating the first flight. They deserved better than a missing file.']],
-  [['Dr. Okafor','We moved everyone away from the windows. The children are counting the minutes on the wall clock.'],['Dax Keller','Tell them the coast always looks like this in December. We know the way home.']],
-  [['Mira Chen','The lead crew reports everyone is still together. Their families are listening on the public channel.'],['Dax Keller','I will keep talking to them. A familiar voice helps.']],
-  [['Mira Chen','I have a copy of the archive index. The original records will be checked independently when you arrive.'],['Elena Voss','Whatever they find, I will give a statement. You have my word.']],
-  [['Dax Keller','I can see the old mail lights. My brother and I used to count them from the road.'],['Mira Chen','The apron is larger than the plans show. I have marked the discrepancy in the report.']],
-  [['Controller Vale','Emergency teams are in place. We are keeping the public channels open for updates.'],['Mira Chen','I am forwarding every confirmed report to the other cities.']],
-  [['Elena Voss','I should have spoken up when the review vanished. I will make sure the inquiry hears that from me.'],['Dax Keller','We are still here. Keep the channel open, Mira.']]
-];
-
-function stSceneInstall() {
-  const overlay = document.createElement('section');
-  overlay.id = 'st-scene';
-  overlay.hidden = true;
-  overlay.setAttribute('role','dialog');
-  overlay.setAttribute('aria-modal','true');
-  overlay.setAttribute('aria-labelledby','st-scene-title');
-  overlay.innerHTML = `
-    <div class="ss-window">
-      <div class="ss-art" aria-hidden="true">
-        <svg viewBox="0 0 900 280" preserveAspectRatio="xMidYMid slice">
-          <defs><linearGradient id="ss-sky" x2="0" y2="1"><stop stop-color="#10243b"/><stop offset="1" stop-color="#5785a0"/></linearGradient></defs>
-          <rect width="900" height="280" fill="url(#ss-sky)"/>
-          <circle class="ss-sun" cx="690" cy="65" r="33" fill="#ffe4a5" opacity=".85"/>
-          <g class="ss-clouds" fill="none" stroke="#c6e6f1" opacity=".26" stroke-width="3">
-            <path d="M40 50h170m-98 12h110 M470 92h130 M760 32h115"/>
-          </g>
-          <path d="M0 180L85 130 160 157 255 102 335 155 428 117 532 158 615 109 728 152 816 121 900 156V280H0Z" fill="#355572"/>
-          <path d="M0 205L100 172 190 187 280 151 388 192 490 160 592 180 690 146 780 179 900 151V280H0Z" fill="#223e58"/>
-          <path d="M0 230Q120 190 245 218T470 209T700 207T900 197V280H0Z" fill="#142b40"/>
-          <g class="ss-plane" fill="#d9e9f2" transform="translate(440 100)">
-            <path d="M-42 3L-20 -2 -6 -22 1 -23 -3 -3 26 -1 39 4 25 8 -4 8 2 21 -6 20 -19 8 -41 9 -49 1Z"/>
-            <path d="M-55 7L-115 12" fill="none" stroke="#d9e9f2" stroke-width="2" opacity=".45"/>
-          </g>
-        </svg>
-        <div class="ss-art-label">CONTRAIL / STORY ARCHIVE</div>
-      </div>
-      <div class="ss-copy">
-        <div class="ss-meta" id="st-scene-meta"></div>
-        <h2 id="st-scene-title"></h2>
-        <div class="ss-dialogue" aria-live="polite"><strong id="st-scene-who"></strong><p id="st-scene-text"></p></div>
-        <div class="ss-progress" id="st-scene-progress" aria-hidden="true"></div>
-        <div class="ss-controls">
-          <button class="btn" id="ss-scene-prev">PREVIOUS</button>
-          <button class="btn p" id="ss-scene-next">NEXT</button>
-          <button class="btn" id="ss-scene-skip">SKIP SCENE</button>
-        </div>
-      </div>
-    </div>`;
-  document.body.appendChild(overlay);
-  let frames = null, index = 0, finish = null, previousFocus = null, heading = '';
-  function render() {
-    const f = frames[index];
-    document.getElementById('st-scene-meta').textContent = heading + ' · ' + f[0];
-    document.getElementById('st-scene-title').textContent = ST_CH[sceneChapter].title;
-    document.getElementById('st-scene-who').textContent = f[1];
-    document.getElementById('st-scene-text').textContent = f[2];
-    document.getElementById('ss-scene-prev').disabled = index === 0;
-    document.getElementById('ss-scene-next').textContent = index === frames.length - 1 ? 'CONTINUE' : 'NEXT';
-    document.getElementById('st-scene-progress').textContent = 'BEAT ' + (index + 1) + ' / ' + frames.length;
-  }
-  let sceneChapter = 0;
-  function close() {
-    if (!frames) return;
-    const cb = finish;
-    frames = null; finish = null; overlay.hidden = true;
-    if (previousFocus && previousFocus.isConnected) previousFocus.focus();
-    if (cb) cb();
-  }
-  function next() {
-    if (!frames) return;
-    if (index + 1 >= frames.length) close();
-    else { index++; render(); }
-  }
-  document.getElementById('ss-scene-next').addEventListener('click', next);
-  document.getElementById('ss-scene-prev').addEventListener('click', () => {
-    if (frames && index > 0) { index--; render(); }
-  });
-  document.getElementById('ss-scene-skip').addEventListener('click', close);
-  window.addEventListener('keydown', e => {
-    if (!frames) return;
-    if (e.key === 'Tab') {
-      const buttons = Array.from(overlay.querySelectorAll('button:not(:disabled)'));
-      let n = buttons.indexOf(document.activeElement);
-      n = (n + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
-      e.preventDefault(); e.stopImmediatePropagation(); buttons[n].focus(); return;
-    }
-    e.stopImmediatePropagation();
-    if (e.key === 'Escape') { e.preventDefault(); if (!e.repeat) close(); }
-    else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === document.getElementById('ss-scene-next')) {
-      e.preventDefault(); if (!e.repeat) next();
-    }
-  }, true);
-  return function play(ch, phase, cb) {
-    if (frames || !ST_SCENES[ch]) { if (cb) cb(); return; }
-    sceneChapter = ch; frames = ST_SCENES[ch][phase]; index = 0; finish = cb;
-    heading = phase === 'before' ? 'BEFORE FLIGHT' : 'AFTER FLIGHT';
-    previousFocus = document.activeElement;
-    overlay.hidden = false;
-    render();
-    document.getElementById('ss-scene-next').focus();
-  };
-}
-const stPlayScene = stSceneInstall();
 
 let last = 0;
 function loop(ts) {
@@ -8444,7 +7444,5 @@ menus();
 attract();
 requestAnimationFrame(loop);
 </script>
-<div id="radio" aria-live="polite"><div id="radio-who"></div><div id="radio-txt"></div></div>
-<div id="cine" aria-hidden="true"><div class="cine-in"><div class="cine-k" id="cine-k"></div><div class="cine-t" id="cine-t"></div><div class="cine-s" id="cine-s"></div></div></div>
 </body>
 </html>
