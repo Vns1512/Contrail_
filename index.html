@@ -6621,7 +6621,7 @@ $('#rl-back').addEventListener('click', () => { XrtLeave(); const b = XR.back; i
 $('#rl-start').addEventListener('click', () => XR.sock && XR.sock.emit('rt:start'));
 $('#rl-laps').addEventListener('change', e => XR.sock && XR.sock.emit('rt:settings', { laps: +e.target.value }));
 $('#rl-copy').addEventListener('click', () => { if (XR.code && navigator.clipboard) { navigator.clipboard.writeText(XR.code); $('#rl-copy').textContent = 'COPIED!'; setTimeout(() => { $('#rl-copy').textContent = 'COPY CODE'; }, 1400); } });
-XauMode('login');
+// Account UI removed: Contrail runs without user accounts.
 
 
 
@@ -7186,7 +7186,7 @@ function XsArrows() {
 }
 
 // ==========================================================
-// STORY MODE: save slots, hub, dialogue screens, cloud sync
+// STORY MODE: save slots, hub, dialogue screens, local browser saves
 // ==========================================================
 const XS_KEY = s => 'ct_story_' + s;
 function XsLoad(slot) { const d = ld(XS_KEY(slot), null); return d && d.v === 1 ? d : null; }
@@ -7216,7 +7216,6 @@ function XsSave() {
   s.updated = Date.now();
   sv(XS_KEY(s.slot), s);
 }
-async function XsCloudSync() { Xs.cloud = 'local'; }
 const XsFmtPlay = ms => { if (ms < 60000) return Math.round(ms / 1000) + ' s'; const m = Math.floor(ms / 60000); return m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : m + ' min'; };
 const XsStarsOf = s => Object.values(s.done).reduce((a, r) => a + r.stars, 0);
 const XsDoneOf = s => Object.keys(s.done).length;
@@ -7363,7 +7362,7 @@ function XsImport(code, slot) {
     const d = XsCleanSave(JSON.parse(decodeURIComponent(escape(atob(String(code).trim())))), slot);
     if (!d) return 'That save code is not valid.';
     d.updated = Date.now(); d.slot = slot;
-    sv(XS_KEY(slot), d); XsCloudPush(d);
+    sv(XS_KEY(slot), d);
     return '';
   } catch (e) { return 'That save code is not valid.'; }
 }
